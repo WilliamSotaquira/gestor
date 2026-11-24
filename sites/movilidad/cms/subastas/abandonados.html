@@ -35,6 +35,11 @@
         .subastas-abandonados details[open] summary::after { transform: rotate(180deg); }
         .subastas-abandonados summary:focus-visible { outline: 3px solid #1f1f1f; outline-offset: -3px; }
         .subastas-abandonados .panel-body { background: #fff; padding: 1rem 1.25rem; }
+        .subastas-abandonados .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .subastas-abandonados .badge-vigente { display: inline-block; background: #4D541F; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; margin-left: 0.5rem; vertical-align: middle; }
+        .subastas-abandonados .lista-pliegos { list-style: none; padding: 0; margin: 0; }
+        .subastas-abandonados .lista-pliegos li { padding: 0.5rem 0; border-bottom: 1px solid #e5e5e5; }
+        .subastas-abandonados .lista-pliegos li:last-child { border-bottom: 0; }
     </style>
 
     <div class="subastas-abandonados">
@@ -90,29 +95,31 @@
                     Antes de cada proceso, se publica el pliego definitivo en el que se detallan las condiciones técnicas, jurídicas, financieras y los requisitos indispensables para participar.
                 </p>
                 <p class="timeline-paso__desc mt-2">
-                    <a href="https://www.movilidadbogota.gov.co/sites/default/files/2026-11-13/131126%20revisado%20pliego%20de%20condiciones%20minimas%20subasta34%20sdm%20nov2026.pdf" target="_blank" rel="noopener noreferrer">Pliego de condiciones definitivo Subasta Pública N.º 34 – Lote 1 (PDF)</a>
+                    <a href="https://www.movilidadbogota.gov.co/sites/default/files/2026-11-13/131126%20revisado%20pliego%20de%20condiciones%20minimas%20subasta34%20sdm%20nov2026.pdf" target="_blank" rel="noopener noreferrer">Pliego de condiciones definitivo Subasta Pública N.º 34 – Lote 1 (PDF)<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a><span class="badge-vigente">Vigente</span>
                 </p>
-                <!--
-                    PENDIENTE (propuesta del área): listado histórico de pliegos.
-                    Publicar cuando el área entregue los enlaces. Estructura sugerida:
-                    <details>
-                        <summary>Histórico de pliegos de condiciones definitivos</summary>
-                        <div class="panel-body">
-                            <ul>
-                                <li><a href="URL_DEL_PLIEGO">Pliego definitivo Subasta N.º XX</a></li>
-                            </ul>
-                        </div>
-                    </details>
-                -->
+                <details>
+                    <summary>Pliegos de subastas anteriores</summary>
+                    <div class="panel-body">
+                        <!--
+                            Para agregar una subasta futura: cuando salga una nueva subasta, mueva el pliego vigente (el de arriba)
+                            como primer elemento de esta lista y coloque el nuevo pliego como vigente. Orden: de la más reciente a la más antigua.
+                        -->
+                        <ul class="lista-pliegos">
+                            <li><a href="https://www.movilidadbogota.gov.co/sites/default/files/2026-11-24/pliego%20de%20condiciones%20minimas%20subasta33%20sdm%20oct2026.pdf" target="_blank" rel="noopener noreferrer">Pliego de condiciones mínimas Subasta Pública N.º 33 (PDF)<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+                        </ul>
+                    </div>
+                </details>
 
                 <h3 class="timeline-paso__subtitulo">2. Pasos para participar en la subasta</h3>
                 <ol class="timeline-paso__lista">
                     <li data-list-item-id="e4fb10b393d7a021cdb6ef35b1176fdb2">
                         <strong>Registro:</strong> ingrese a la plataforma del intermediario comercial autorizado y complete sus datos.
+                        <br>
+                        <a href="https://naveltda.com.co/producto/mil-ochocientos-cincuenta-1-850-automotores-catalogados-como-chatarra-desintegracion-sdm/" target="_blank" rel="noopener noreferrer">Registro Subasta Pública N.º 34<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
                         <!--
                             Mostrar el siguiente botón SOLO mientras haya una subasta en curso; fuera de las fechas, mantenerlo comentado.
                             <br>
-                            <a href="URL_DE_LA_SUBASTA_VIGENTE" target="_blank" rel="noopener noreferrer" class="btn-sdm">Ir a la subasta vigente →</a>
+                            <a href="https://naveltda.com.co/producto/mil-ochocientos-cincuenta-1-850-automotores-catalogados-como-chatarra-desintegracion-sdm/" target="_blank" rel="noopener noreferrer" class="btn-sdm">Ir a la subasta vigente →</a>
                         -->
                     </li>
                     <li data-list-item-id="e1356bdce4dc01e84a75afde039897ca7">
