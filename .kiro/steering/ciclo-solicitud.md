@@ -18,6 +18,16 @@ Toda solicitud (correo, llamada, WhatsApp) sigue el mismo ciclo. Cambia la compl
 7. **Correo de confirmación al solicitante (opcional).** Ofrécelo como opción tras la confirmación de publicación, con todas las actividades realizadas. No siempre se hace desde aquí; no lo generes sin que el usuario lo acepte o lo pida.
 8. **Cierre en la plataforma de servicio.** Lo hace el usuario (evidencia y respuesta del caso).
 9. **Versionar.** Solo tras el cierre del caso: commit. El mensaje del commit sigue la convención del repositorio e incluye el número de servicio al final: `<tipo>: <descripción> (<número de servicio>)`. El push lo hace el usuario, porque el entorno bloquea subir a ramas remotas compartidas. Al entregar, indica la rama y el comando exacto.
+## Solicitudes sin desarrollo
+
+Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, una aclaración, una respuesta, un trámite), el ciclo se acorta:
+
+- Se mantienen: interpretar, ITIL sugerida, número de servicio, la respuesta para el solicitante y el cierre del caso en la plataforma de servicio.
+- El texto del historial del gestor de contenidos solo se entrega si hubo un cambio publicado.
+- **No hay commit ni push.** Un commit vacío no aporta trazabilidad y ensucia el historial. La trazabilidad queda en la plataforma de servicio, con el número de servicio.
+- Si en el camino surge un cambio de archivos, la solicitud pasa al ciclo completo.
+- Al cerrar el caso, marca la conversación como completada.
+
 ## Nombre de la conversación
 
 Nombra cada conversación al interpretar la solicitud, con este formato:
