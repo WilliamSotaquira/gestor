@@ -6,11 +6,11 @@ inclusion: always
 
 ## Cuándo generar una solicitud ITIL
 
-**No generes solicitudes ITIL de forma automática.** Genera una solicitud ITIL **solo cuando el usuario lo pida explícitamente** (por ejemplo: "genera la ITIL", "pásalo a ITIL", "arma la solicitud").
+**No generes la ITIL por tu cuenta.** Cada solicitud nueva (correo, chat de WhatsApp, mensaje reenviado, invitación, resumen de llamada o texto libre) normalmente necesita una ITIL para abrir el caso en la plataforma de servicio. Por eso, al interpretar la solicitud, **sugiérela** como opción (por ejemplo: "¿Genero la ITIL?") y espera la respuesta del usuario. Genérala solo si la acepta o la pide explícitamente.
 
-Si el usuario comparte un correo, chat de WhatsApp, mensaje reenviado, invitación, resumen de llamada o texto libre sin pedir la ITIL, atiende la solicitud de trabajo (edición de contenido, publicación, etc.) sin producir el bloque ITIL.
+Si el usuario pega material solo como contexto de una solicitud que ya tiene ITIL, no la sugieras.
 
-## Formato (cuando el usuario sí lo solicite)
+## Formato
 
 Al generar una solicitud ITIL (según los prompts en `storage/app/prompts/`):
 

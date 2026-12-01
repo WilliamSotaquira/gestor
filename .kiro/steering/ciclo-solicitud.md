@@ -1,0 +1,34 @@
+---
+inclusion: always
+---
+
+# Ciclo de una solicitud
+
+Toda solicitud (correo, llamada, WhatsApp) sigue el mismo ciclo. Cambia la complejidad, no las fases. Cada conversación atiende una sola solicitud.
+
+## Fases
+
+1. **Interpretar.** El usuario pega la solicitud. Identifica entidad (Movilidad o Culturas), plataforma de publicación (Drupal o SharePoint), solicitante y dependencia, fecha del correo, y qué se pide en concreto. Si algo cambia el alcance, pregunta antes de seguir.
+2. **ITIL (sugerida).** Sugiere generar la ITIL como opción al interpretar la solicitud. No la impongas ni la generes sin que el usuario acepte o la pida. Si la acepta, sigue `itil-output-format`. Sirve para abrir el caso en la plataforma de servicio.
+3. **Número de servicio.** Pídelo al usuario antes de entregar el código, porque el texto del historial lo lleva. No lo tienes tú. No inventes, deduzcas ni completes el prefijo: varía entre solicitudes y no es fijo por entidad. Usa el número exactamente como lo pegue el usuario. Al recibirlo, renombra la conversación con ese número y úsalo en el commit.
+4. **Ubicar y responder.** Busca la página en `sites/<entidad>/cms/`. Si no existe en el repositorio (varias páginas de Movilidad viven solo en Drupal), pide de entrada el HTML vigente y créalo con ese contenido como migración, no como vista nueva. Haz el cambio directamente, sin workflow, salvo que la tarea sea grande.
+5. **Entregar código y texto del historial, juntos.** El usuario reemplaza el código en SharePoint o Drupal y pega el texto del historial al publicar. Sin ese texto no puede publicar, así que entrégalo siempre en el mismo mensaje que el código y **antes** de pedir la confirmación de publicación. Formato del texto, breve:
+   `<número de servicio> | <pestaña o sección> > <bloque>: <cambio>. Solicitado por <nombre> (<dependencia>).`
+6. **Confirmación de publicación.** Solo después de entregar el código y el texto del historial, pregunta si el cambio ya quedó publicado.
+7. **Correo de confirmación al solicitante (opcional).** Ofrécelo como opción tras la confirmación de publicación, con todas las actividades realizadas. No siempre se hace desde aquí; no lo generes sin que el usuario lo acepte o lo pida.
+8. **Cierre en la plataforma de servicio.** Lo hace el usuario (evidencia y respuesta del caso).
+9. **Versionar.** Solo tras el cierre del caso: commit. El mensaje del commit sigue la convención del repositorio e incluye el número de servicio al final: `<tipo>: <descripción> (<número de servicio>)`. El push lo hace el usuario, porque el entorno bloquea subir a ramas remotas compartidas. Al entregar, indica la rama y el comando exacto.
+## Nombre de la conversación
+
+Nombra cada conversación al interpretar la solicitud, con este formato:
+
+`<Entidad> | <tema corto>`
+
+Ejemplo: `Movilidad | PQRSD petición anónima`.
+
+Cuando el usuario dé el número de servicio, antepónselo: `<número> | <Entidad> | <tema corto>`. Al cerrar el ciclo (commit hecho), marca la conversación como completada.
+
+## Reglas relacionadas
+
+- Una página que se incorpora al repositorio desde Drupal o SharePoint con su contenido vigente no cuenta como vista nueva para `vistas-vacias`.
+- Evita la palabra "CMS" en textos de cara al usuario (`terminologia-contenido`).
