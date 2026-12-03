@@ -1,0 +1,310 @@
+<style>
+/* Bloque de cuenta regresiva. Tamaños con clamp() sobre --u (1 % del ancho del bloque con container queries; 1 % de la ventana como respaldo). */
+.crm-bloque{box-sizing:border-box;position:relative;overflow:hidden;width:100%;max-width:1350px;margin-left:auto;margin-right:auto;background:radial-gradient(ellipse at 78% 120%,#e30613 0%,rgba(227,6,19,0) 55%),linear-gradient(100deg,#3d0505 0%,#6e0a0a 45%,#a8101a 100%);color:#fff;font-family:"Nunito Sans","Segoe UI",Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.2;letter-spacing:.03em;text-align:left;--u:1vw}
+@media (min-width:1350px){.crm-bloque{--u:13.5px}}
+.crm-bloque *,.crm-bloque *::before,.crm-bloque *::after{box-sizing:border-box}
+.crm-bloque p,.crm-bloque div{margin:0;padding:0;font-family:inherit;font-weight:inherit;color:inherit;line-height:inherit}
+.crm-bloque svg{display:block;max-width:none}
+.crm-bloque img{display:block;max-width:100%;height:auto;border:0}
+/* Base (< 760 px): apilado, alto automático */
+.crm-bloque .crm-interior{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 14px}
+.crm-bloque .crm-marca{display:none;align-items:center;gap:8px;flex:0 0 auto}
+.crm-bloque .crm-marca svg{width:26px;height:26px}
+.crm-bloque .crm-marca-texto{display:block;font-size:12px;line-height:1.2;letter-spacing:.04em}
+.crm-bloque .crm-marca-texto b{display:block;font-size:14px;font-weight:900}
+.crm-bloque .crm-titulo{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.crm-bloque .crm-titular{display:inline-block;white-space:nowrap;background:#ffc20e;color:#111;font-style:italic;font-weight:900;font-size:clamp(13px,calc(var(--u)*4.3),21px);line-height:1.2;padding:6px 14px;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.crm-bloque .crm-cinta{display:inline-block;white-space:nowrap;background:#b3121b;color:#fff;font-style:italic;font-weight:900;font-size:clamp(12px,calc(var(--u)*3.6),17px);line-height:1.2;padding:4px 16px;transform:rotate(-2deg);border:1px solid rgba(255,255,255,.6);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.crm-bloque .crm-descuento{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.crm-bloque .crm-destello{display:none;width:20px;height:32px;flex:0 0 auto}
+.crm-bloque .crm-numero{position:relative;display:block;flex:0 0 auto;width:clamp(120px,calc(var(--u)*34),150px);padding:5px 12px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.crm-bloque .crm-numero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 54%}
+.crm-bloque .crm-numero .crm-respaldo{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:36px;font-weight:900;font-style:italic;line-height:1;letter-spacing:0;white-space:nowrap;color:#c4000f}
+.crm-bloque .crm-numero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));opacity:0;transform:translateX(-150%) skewX(-15deg);pointer-events:none}
+.crm-bloque .crm-numero.crm-sin-img .crm-respaldo{display:flex}
+.crm-bloque .crm-numero.crm-sin-img img{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.crm-bloque .crm-detalle{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:0 0 auto;border-left:3px solid #ffc20e;padding-left:12px}
+.crm-bloque .crm-interes{display:block;white-space:nowrap;font-size:16px;font-weight:900;line-height:1.2;letter-spacing:.04em}
+.crm-bloque .crm-texto{display:block;font-size:14px;font-weight:700;text-transform:none;letter-spacing:.01em;word-spacing:.05em;line-height:1.25}
+.crm-bloque .crm-linea{display:block;white-space:nowrap}
+.crm-bloque .crm-reloj{display:flex;gap:8px;flex:0 0 auto}
+.crm-bloque .crm-celda{min-width:clamp(56px,calc(var(--u)*16),70px);text-align:center;background:rgba(0,0,0,.5);border-bottom:3px solid #fff;border-radius:4px 4px 0 0;padding:5px 4px 4px;overflow:hidden}
+.crm-bloque .crm-n{display:block;font-size:clamp(22px,calc(var(--u)*6.5),30px);font-weight:900;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.crm-bloque .crm-u{display:block;font-size:12px;line-height:1.2;letter-spacing:.04em;margin-top:2px}
+.crm-bloque .crm-accion{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.crm-bloque .crm-mega{position:relative;display:block;width:68px;height:68px;flex:0 0 auto}
+.crm-bloque .crm-mega-img{width:100%;height:100%;object-fit:contain;transform:scaleX(-1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.crm-bloque .crm-mega::before,.crm-bloque .crm-mega::after{content:"";position:absolute;top:50%;right:-3px;width:10px;height:22px;margin-top:-11px;border:3px solid #fff;border-left:0;border-radius:0 100% 100% 0/0 50% 50% 0;opacity:0;pointer-events:none;transform-origin:0 50%}
+.crm-bloque .crm-mega::after{right:-10px;width:12px;height:32px;margin-top:-16px}
+.crm-bloque .crm-boton{position:relative;display:block;flex:0 0 auto;width:104px;height:104px;border-radius:50%;color:#fff;text-decoration:none;text-align:center}
+.crm-bloque .crm-boton img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));transition:none}
+.crm-bloque .crm-boton:hover img{filter:brightness(1.1) drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.crm-bloque .crm-boton:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #3d0505,0 0 0 9px rgba(61,5,5,.55)}
+.crm-bloque .crm-boton{cursor:pointer}
+.crm-bloque .crm-boton::before{content:"";position:absolute;inset:0;border:2px solid #fff;border-radius:50%;opacity:0;pointer-events:none}
+.crm-bloque .crm-brillo{position:absolute;inset:3%;border-radius:50%;overflow:hidden;pointer-events:none}
+.crm-bloque .crm-brillo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));opacity:0;transform:translateX(-160%) skewX(-15deg)}
+.crm-bloque .crm-boton.crm-sin-img .crm-brillo{display:none}
+.crm-bloque .crm-boton .crm-respaldo{display:none;position:absolute;inset:0;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d3222a,#a80f18 75%);border:3px solid #fff;font-size:17px;font-weight:900;line-height:1.1;letter-spacing:.04em}
+.crm-bloque .crm-boton.crm-sin-img .crm-respaldo{display:flex}
+.crm-bloque .crm-boton.crm-sin-img img{display:none}
+.crm-bloque .crm-boton.crm-sin-img:hover .crm-respaldo{background:#fff;color:#8a0210}.crm-bloque .crm-cierre{width:100%;text-align:center;padding:14px 16px;font-size:16px;line-height:1.25;text-transform:none}
+.crm-bloque .crm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.crm-bloque.crm-urgente .crm-celda{background:rgba(0,0,0,.62);border-bottom-color:#ffc20e}
+.crm-bloque.crm-urgente .crm-n{color:#ffc20e}
+.crm-bloque[hidden],.crm-bloque [hidden]{display:none!important}
+@media (max-width:359px){.crm-bloque .crm-descuento{gap:10px}.crm-bloque .crm-reloj{gap:6px}}
+@supports (container-type:inline-size){.crm-bloque{container-type:inline-size;--u:1cqw}}
+/* 760-1099 px: una fila de 80 px, compacta. El megáfono aparece desde 900 px. */
+@container (min-width:760px){
+ .crm-bloque .crm-interior{flex-direction:row;justify-content:space-between;height:80px;padding:0 clamp(16px,calc(var(--u)*2),40px);gap:clamp(12px,calc(var(--u)*1.4),32px)}
+ .crm-bloque .crm-accion{display:contents}
+ .crm-bloque .crm-mega{display:none;order:-1;width:clamp(44px,calc(var(--u)*4.2),56px);height:clamp(44px,calc(var(--u)*4.2),56px)}
+ .crm-bloque .crm-titulo{align-items:flex-start;gap:clamp(4px,calc(var(--u)*.4),5px)}
+ .crm-bloque .crm-titular{font-size:clamp(13px,calc(var(--u)*1.55),17px);padding:3px clamp(10px,calc(var(--u)*1),15px)}
+ .crm-bloque .crm-cinta{font-size:clamp(12px,calc(var(--u)*1.3),14.5px);padding:2px clamp(10px,calc(var(--u)*1),15px)}
+ .crm-bloque .crm-descuento{gap:clamp(10px,calc(var(--u)*1),16px)}
+ .crm-bloque .crm-numero{width:clamp(104px,calc(var(--u)*8.6),124px);padding:3px 12px}
+  .crm-bloque .crm-numero .crm-respaldo{font-size:clamp(26px,calc(var(--u)*2.8),34px)}
+ .crm-bloque .crm-detalle{gap:clamp(3px,calc(var(--u)*.35),5px);padding-left:clamp(10px,calc(var(--u)*1),14px)}
+ .crm-bloque .crm-interes{font-size:clamp(14px,calc(var(--u)*1.45),17px)}
+ .crm-bloque .crm-texto{font-size:clamp(12px,calc(var(--u)*1.2),14px)}
+ .crm-bloque .crm-reloj{gap:clamp(4px,calc(var(--u)*.5),8px)}
+ .crm-bloque .crm-celda{min-width:clamp(46px,calc(var(--u)*4.9),60px);padding:3px 3px 2px}
+ .crm-bloque .crm-n{font-size:clamp(20px,calc(var(--u)*2.2),27px)}
+ .crm-bloque .crm-u{font-size:12px}
+ .crm-bloque .crm-boton{width:clamp(58px,calc(var(--u)*5.4),64px);height:clamp(58px,calc(var(--u)*5.4),64px)}
+  .crm-bloque .crm-boton .crm-respaldo{font-size:15px}
+}
+@container (min-width:760px) and (max-width:859px){.crm-bloque .crm-celda-s{display:none}.crm-bloque .crm-titular{letter-spacing:.02em}.crm-bloque .crm-numero{width:104px}}
+@container (min-width:900px){.crm-bloque .crm-mega{display:block}}
+/* >= 1100 px: composición completa */
+@container (min-width:1100px){
+ .crm-bloque .crm-destello{display:block;width:clamp(14px,calc(var(--u)*1.4),22px);height:auto;aspect-ratio:20/32}
+ .crm-bloque .crm-descuento{gap:clamp(10px,calc(var(--u)*.8),14px)}
+}
+@container (min-width:1500px){.crm-bloque .crm-marca{display:flex}}
+/* Respaldo sin container queries: mismos puntos por ancho de ventana */
+@supports not (container-type:inline-size){
+@media (min-width:760px){
+ .crm-bloque .crm-interior{flex-direction:row;justify-content:space-between;height:80px;padding:0 clamp(16px,calc(var(--u)*2),40px);gap:clamp(12px,calc(var(--u)*1.4),32px)}
+ .crm-bloque .crm-accion{display:contents}
+ .crm-bloque .crm-mega{display:none;order:-1;width:clamp(44px,calc(var(--u)*4.2),56px);height:clamp(44px,calc(var(--u)*4.2),56px)}
+ .crm-bloque .crm-titulo{align-items:flex-start;gap:clamp(4px,calc(var(--u)*.4),5px)}
+ .crm-bloque .crm-titular{font-size:clamp(13px,calc(var(--u)*1.55),17px);padding:3px clamp(10px,calc(var(--u)*1),15px)}
+ .crm-bloque .crm-cinta{font-size:clamp(12px,calc(var(--u)*1.3),14.5px);padding:2px clamp(10px,calc(var(--u)*1),15px)}
+ .crm-bloque .crm-descuento{gap:clamp(10px,calc(var(--u)*1),16px)}
+ .crm-bloque .crm-numero{width:clamp(104px,calc(var(--u)*8.6),124px);padding:3px 12px}
+  .crm-bloque .crm-numero .crm-respaldo{font-size:clamp(26px,calc(var(--u)*2.8),34px)}
+ .crm-bloque .crm-detalle{gap:clamp(3px,calc(var(--u)*.35),5px);padding-left:clamp(10px,calc(var(--u)*1),14px)}
+ .crm-bloque .crm-interes{font-size:clamp(14px,calc(var(--u)*1.45),17px)}
+ .crm-bloque .crm-texto{font-size:clamp(12px,calc(var(--u)*1.2),14px)}
+ .crm-bloque .crm-reloj{gap:clamp(4px,calc(var(--u)*.5),8px)}
+ .crm-bloque .crm-celda{min-width:clamp(46px,calc(var(--u)*4.9),60px);padding:3px 3px 2px}
+ .crm-bloque .crm-n{font-size:clamp(20px,calc(var(--u)*2.2),27px)}
+ .crm-bloque .crm-boton{width:clamp(58px,calc(var(--u)*5.4),64px);height:clamp(58px,calc(var(--u)*5.4),64px)}
+  .crm-bloque .crm-boton .crm-respaldo{font-size:15px}
+}
+@media (min-width:760px) and (max-width:859px){.crm-bloque .crm-celda-s{display:none}.crm-bloque .crm-titular{letter-spacing:.02em}.crm-bloque .crm-numero{width:104px}}
+@media (min-width:900px){.crm-bloque .crm-mega{display:block}}
+@media (min-width:1100px){.crm-bloque .crm-destello{display:block;width:clamp(14px,calc(var(--u)*1.4),22px);height:auto;aspect-ratio:20/32}.crm-bloque .crm-descuento{gap:clamp(10px,calc(var(--u)*.8),14px)}}
+@media (min-width:1500px){.crm-bloque .crm-marca{display:flex}}
+}
+/* Movimiento: solo con prefers-reduced-motion: no-preference. Todo es finito (sin bucles) y solo anima transform y opacity. */
+@media (prefers-reduced-motion:no-preference){
+ .crm-bloque .crm-boton{transition:transform .2s ease}
+ .crm-bloque .crm-boton:hover,.crm-bloque .crm-boton:focus-visible{transform:scale(1.05)}
+ .crm-bloque .crm-boton:hover img,.crm-bloque .crm-boton:focus-visible img{filter:drop-shadow(0 4px 7px rgba(0,0,0,.6))}
+ .crm-bloque.crm-vivo .crm-interior{animation:crm-entra .5s ease-out both}
+ .crm-bloque.crm-vivo .crm-numero{animation:crm-rebote .9s ease-out .25s both}
+ .crm-bloque.crm-vivo .crm-numero::after{animation:crm-barrido 1.1s ease-in-out 1s 1}
+ .crm-bloque.crm-vivo .crm-boton::before{animation:crm-pulso 1.8s ease-out .9s 2}
+ .crm-bloque.crm-vivo .crm-brillo::after{animation:crm-barrido 1.3s ease-in-out 1.1s 1}
+ .crm-bloque .crm-boton:hover::before,.crm-bloque .crm-boton:focus-visible::before,.crm-bloque .crm-boton:hover .crm-brillo::after,.crm-bloque .crm-boton:focus-visible .crm-brillo::after{animation:none}
+ .crm-bloque.crm-suena .crm-mega-img{animation:crm-balanceo 1.2s ease-in-out}
+ .crm-bloque.crm-suena .crm-mega::before{animation:crm-onda 1.2s ease-out}
+ .crm-bloque.crm-suena .crm-mega::after{animation:crm-onda 1.2s ease-out .15s}
+ .crm-bloque .crm-n.crm-cambia{animation:crm-digito .28s ease-out}
+ .crm-bloque.crm-pausa *,.crm-bloque.crm-pausa *::before,.crm-bloque.crm-pausa *::after{animation-play-state:paused!important}
+}
+@keyframes crm-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes crm-rebote{0%{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.08)}75%{transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+@keyframes crm-barrido{0%{opacity:1;transform:translateX(-160%) skewX(-15deg)}100%{opacity:1;transform:translateX(420%) skewX(-15deg)}}
+@keyframes crm-pulso{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+@keyframes crm-balanceo{0%,100%{transform:scaleX(-1) rotate(0)}20%{transform:scaleX(-1) rotate(-10deg)}40%{transform:scaleX(-1) rotate(8deg)}60%{transform:scaleX(-1) rotate(-6deg)}80%{transform:scaleX(-1) rotate(3deg)}}
+@keyframes crm-onda{0%{opacity:0;transform:scale(.6)}30%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+@keyframes crm-digito{from{opacity:.2;transform:translateY(-35%)}to{opacity:1;transform:none}}
+@media (forced-colors:active){.crm-bloque .crm-boton:focus-visible{outline-color:Highlight}}
+@media (max-width:759px){.crm-bloque{margin-bottom:40px}}
+.crm-bloque.crm-vencido{display:none!important}
+</style><!--
+  Al terminar el plazo (21 dic 2026 23:59:59, hora de Bogotá) el script oculta todo el bloque.
+  El contador queda oculto hasta que el script lo activa: sin JavaScript se ven el mensaje y el enlace.
+  El megáfono, el "-60 %" y el botón "Paga aquí" son imágenes de la campaña alojadas en Drupal (sites/default/files/2026-12/). La estrella y el destello son SVG decorativos incrustados.
+-->
+<section class="crm-bloque" id="crm-bloque" lang="es" aria-label="Descuento en multas de tránsito" data-fin="2026-12-21T23:59:59-05:00" data-cierre="ocultar" data-titular-urgente="¡Último día!" data-mensaje-cierre="El plazo para acceder a los descuentos en multas de tránsito ha finalizado.">
+    <div class="crm-interior" id="crm-activo">
+        <div class="crm-marca" aria-hidden="true">
+            <svg viewbox="0 0 24 24" focusable="false"><path fill="#fff" d="M12 1l3 7.2 7.8.6-6 5.1 1.9 7.6L12 17.4l-6.7 4.1 1.9-7.6-6-5.1L9 8.2z"></path></svg><span class="crm-marca-texto"><strong>Bogotá</strong>Mi ciudad</span><br>
+            <span class="crm-marca-texto">Mi casa</span>
+        </div>
+        <div class="crm-titulo">
+            <p class="crm-titular" id="crm-titular">
+                ¡Últimos días de descuento!
+            </p>
+            <p class="crm-cinta">
+                Hasta el 21 de diciembre
+            </p>
+        </div>
+        <div class="crm-descuento">
+            <svg class="crm-destello" viewbox="0 0 20 32" aria-hidden="true" focusable="false"><path d="M0 16h12M2 6l10 6M2 26l10-6" stroke="#ff6b73" stroke-width="3" stroke-linecap="round" fill="none"></path></svg>
+            <div class="crm-numero">
+                <img src="https://www.movilidadbogota.gov.co/sites/default/files/2026-12/menos-sesenta.png" alt="60 % de descuento en intereses de multas de tránsito" width="1254" height="1254" onerror="this.parentNode.className+=&apos; crm-sin-img&apos;"> <span class="crm-respaldo" aria-hidden="true">-60&nbsp;%</span>
+            </div>
+            <div class="crm-detalle">
+                <p class="crm-interes" aria-hidden="true">
+                    en intereses
+                </p>
+                <p class="crm-texto">
+                    <span class="crm-linea">Deudas anteriores al</span> <span class="crm-linea">30 de junio de 2024</span>
+                </p>
+            </div>
+        </div>
+        <div class="crm-reloj" id="crm-reloj" role="timer" aria-label="Tiempo restante para acceder al descuento" hidden="">
+            <div class="crm-celda" aria-hidden="true">
+                <span class="crm-n" data-u="d">00</span><span class="crm-u">Días</span>
+            </div>
+            <div class="crm-celda" aria-hidden="true">
+                <span class="crm-n" data-u="h">00</span><span class="crm-u">Horas</span>
+            </div>
+            <div class="crm-celda" aria-hidden="true">
+                <span class="crm-n" data-u="m">00</span><span class="crm-u">Min</span>
+            </div>
+            <div class="crm-celda crm-celda-s" aria-hidden="true">
+                <span class="crm-n" data-u="s">00</span><span class="crm-u">Seg</span>
+            </div>
+        </div>
+        <div class="crm-accion">
+            <span class="crm-mega" aria-hidden="true"><img class="crm-mega-img" src="https://www.movilidadbogota.gov.co/sites/default/files/2026-12/megafono.png" alt="" width="200" height="200" onerror="this.parentNode.style.display=&apos;none&apos;"></span> <a class="crm-boton" href="https://webfenix.movilidadbogota.gov.co/#/consulta-pagos" target="_blank" rel="noopener noreferrer"><img src="https://www.movilidadbogota.gov.co/sites/default/files/2026-12/boton.png" alt="" width="1254" height="1254" onerror="this.parentNode.className+=&apos; crm-sin-img&apos;"> <span class="crm-respaldo" aria-hidden="true">Paga aquí</span> <span class="crm-sr">Paga aquí, consulta de pagos (se abre en una pestaña nueva)</span>&nbsp;</a>
+        </div>
+    </div>
+    <div role="status" aria-live="polite">
+        <p class="crm-cierre" id="crm-cierre" hidden="">
+            &nbsp;
+        </p>
+    </div>
+</section>
+<script>
+(function () {
+  /* Fin: 21 dic 2026 23:59:59 hora de Bogota (UTC-5) */
+  var FIN = Date.UTC(2026, 11, 22, 4, 59, 59);
+  var TITULAR_URGENTE = '\u00a1\u00daltimo d\u00eda!';
+  var CIERRE = 'El plazo para acceder a los descuentos en multas de tr\u00e1nsito ha finalizado.';
+  function menor(a, b) { return a !== b ? Math.min(a, b) === a : false; }
+  function dos(n) { var s = String(n); return s.length === 1 ? '0' + s : s; }
+  function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+  function uno(raiz, clase, id) {
+    var el = raiz.querySelector('.' + clase);
+    if (el) { return el; }
+    return id ? document.getElementById(id) : null;
+  }
+  function iniciar(bloque) {
+    if (bloque.getAttribute('data-crm-listo') === '1') { return; }
+    bloque.setAttribute('data-crm-listo', '1');
+    var activo = uno(bloque, 'crm-interior', 'crm-activo');
+    var reloj = uno(bloque, 'crm-reloj', 'crm-reloj');
+    var cierre = uno(bloque, 'crm-cierre', 'crm-cierre');
+    var titular = uno(bloque, 'crm-titular', 'crm-titular');
+    var nodos = bloque.querySelectorAll('.crm-n');
+    var campos = [nodos[0], nodos[1], nodos[2], nodos[3]];
+    var sr = document.createElement('span');
+    var temporizador = null;
+    var ultimoMinuto = -1;
+    var urgente = false;
+    var reducir = false;
+    var vivo = false;
+    var sonidos = 0;
+    var intervaloMega = null;
+    var i;
+    for (i = 0; i !== 4; i++) { if (!campos[i]) { campos[i] = document.createElement('span'); } }
+    sr.className = 'crm-sr';
+    sr.setAttribute('role', 'status');
+    sr.setAttribute('aria-live', 'polite');
+    sr.textContent = ' ';
+    bloque.appendChild(sr);
+    try { reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches === true; } catch (e1) { reducir = false; }
+
+    function mostrar(el, valor) {
+      if (el.textContent === valor) { return; }
+      el.textContent = valor;
+      if (reducir) { return; }
+      if (!vivo) { return; }
+      el.classList.remove('crm-cambia');
+      void el.offsetWidth;
+      el.classList.add('crm-cambia');
+    }
+    function sonar() {
+      if (!menor(sonidos, 4)) { if (intervaloMega) { clearInterval(intervaloMega); intervaloMega = null; } return; }
+      sonidos = sonidos + 1;
+      bloque.classList.add('crm-suena');
+      setTimeout(function () { bloque.classList.remove('crm-suena'); }, 1400);
+    }
+    function terminar() {
+      if (temporizador) { clearInterval(temporizador); temporizador = null; }
+      if (intervaloMega) { clearInterval(intervaloMega); intervaloMega = null; }
+      bloque.classList.remove('crm-vivo');
+      bloque.classList.remove('crm-suena');
+      bloque.classList.remove('crm-urgente');
+      /* Plazo vencido: se oculta todo el bloque, sin depender de atributos que el editor pueda quitar */
+      bloque.hidden = true;
+      bloque.className = bloque.className + ' crm-vencido';
+      bloque.style.display = 'none';
+      bloque.setAttribute('aria-hidden', 'true');
+    }
+    function actualizar() {
+      var resto = FIN - new Date().getTime();
+      var t, d, h, m, s, minutoTotal;
+      if (menor(resto, 1)) { terminar(); return; }
+      t = Math.floor(resto / 1000);
+      d = Math.floor(t / 86400);
+      h = Math.floor(t % 86400 / 3600);
+      m = Math.floor(t % 3600 / 60);
+      s = t % 60;
+      mostrar(campos[0], dos(d));
+      mostrar(campos[1], dos(h));
+      mostrar(campos[2], dos(m));
+      mostrar(campos[3], dos(s));
+      if (reloj) { reloj.hidden = false; }
+      if (urgente ? false : menor(t, 86400)) {
+        urgente = true;
+        bloque.classList.add('crm-urgente');
+        if (titular) { titular.textContent = bloque.getAttribute('data-titular-urgente') || TITULAR_URGENTE; }
+      }
+      minutoTotal = Math.floor(t / 60);
+      if (minutoTotal !== ultimoMinuto) {
+        ultimoMinuto = minutoTotal;
+        sr.textContent = 'Quedan ' + plural(d, 'd\u00eda', 'd\u00edas') + ', ' + plural(h, 'hora', 'horas') + ' y ' + plural(m, 'minuto', 'minutos') + ' para acceder a los descuentos en multas de tr\u00e1nsito.';
+      }
+    }
+    actualizar();
+    if (bloque.hidden) { return; }
+    if (cierre ? cierre.hidden === false : false) { return; }
+    temporizador = setInterval(actualizar, 1000);
+    if (reducir) { return; }
+    try {
+      vivo = true;
+      bloque.classList.add('crm-vivo');
+      sonar();
+      intervaloMega = setInterval(sonar, 9000);
+    } catch (e2) { }
+  }
+  function buscar() {
+    var lista = document.querySelectorAll('.crm-bloque');
+    var i;
+    for (i = 0; i !== lista.length; i++) {
+      try { iniciar(lista[i]); } catch (e3) { if (window.console) { console.error('cuenta-regresiva-multas', e3); } }
+    }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', buscar); } else { buscar(); }
+})();
+</script>
