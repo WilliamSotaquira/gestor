@@ -1,0 +1,207 @@
+<style>
+/***
+ * Gov.co (https://www.gov.co) - Gobierno de Colombia
+ *  - Componente: barra accesibilidad
+ *  - Version: 4.0.0
+ */
+
+@font-face {
+    font-family: "govco-font";
+    src: url("../themes/custom_barrio/css/assets/icons/fonts/govco-font-icons.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'WorkSans-Medium';
+    src: url('../themes/custom_barrio/css/assets/fonts/Work_Sans/static/WorkSans-Medium.ttf');
+}
+
+@font-face {
+    font-family: 'WorkSans-Regular';
+    src: url('../themes/custom_barrio/css/assets/fonts/Work_Sans/static/WorkSans-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'WorkSans-SemiBold';
+    src: url('../themes/custom_barrio/css/assets/fonts/Work_Sans/static/WorkSans-SemiBold.ttf');
+}
+
+@font-face {
+    font-family: 'Montserrat-SemiBold';
+    src: url('../themes/custom_barrio/css/assets/fonts/Montserrat/Montserrat-SemiBold.ttf');
+}
+
+.content-example-barra {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Barra compacta */
+.barra-accesibilidad-govco {
+    width: 40px;
+    height: auto;
+    position: fixed;
+    right: 0;
+    top: 60%;
+    transform: translateY(-50%);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0;
+    background-color: #004884 !important;
+    border-radius: 8px 0 0 8px;
+}
+
+/* Botones: area tactil de 40x32 px (minimo WCAG 2.2: 24x24 px) */
+.barra-accesibilidad-govco button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    background: #004884;
+    border: none;
+    outline: none;
+    text-decoration: none;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.barra-accesibilidad-govco button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+}
+
+/* Iconos */
+.barra-accesibilidad-govco button::after {
+    content: "";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: #fff;
+    color: #004884;
+    border-radius: 4px;
+    font-family: "govco-font";
+    font-size: 18px;
+    line-height: 1;
+}
+
+.barra-accesibilidad-govco .icon-contraste::after { content: "\e803"; }
+.barra-accesibilidad-govco .icon-reducir::after   { content: "\ec2a"; }
+.barra-accesibilidad-govco .icon-aumentar::after  { content: "\ec29"; }
+
+.barra-accesibilidad-govco button:hover::after,
+.barra-accesibilidad-govco button:focus-visible::after,
+.barra-accesibilidad-govco button.active-barra-accesibilidad-govco::after {
+    color: #3366CC;
+}
+
+.active-barra-accesibilidad-govco {
+    background-color: #3366CC !important;
+}
+
+/* Etiquetas emergentes: blanco sobre #3366CC = contraste 5.4:1 (minimo 4.5:1) */
+.barra-accesibilidad-govco button span {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    background: #3366CC !important;
+    color: #fff !important;
+    border-radius: 8px 0 0 8px;
+    font-family: WorkSans-Medium, Arial, sans-serif !important;
+    font-size: 16px;
+    line-height: 1 !important;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.barra-accesibilidad-govco button:hover span,
+.barra-accesibilidad-govco button:focus-visible span {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 767.98px) {
+    .barra-accesibilidad-govco {
+        top: 70%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .barra-accesibilidad-govco button span { transition: opacity .15s ease; }
+}
+
+/* Modos de contraste */
+.barra-accesibilidad-letra,
+.modo_oscuro-govco,
+.modo_claro-govco {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+}
+
+.modo_oscuro-govco {
+    background-color: #000;
+    color: #fff;
+}
+
+.modo_claro-govco {
+    background-color: #fff;
+}
+
+.barra-accesibilidad-letra .titulo-barra-accesibilidad,
+.modo_oscuro-govco .titulo-barra-accesibilidad,
+.modo_claro-govco .titulo-barra-accesibilidad {
+    font-family: Montserrat-SemiBold;
+    font-size: 20px;
+    margin: 0;
+}
+
+.barra-accesibilidad-letra .descripcion-barra-accesibilidad,
+.modo_oscuro-govco .descripcion-barra-accesibilidad,
+.modo_claro-govco .descripcion-barra-accesibilidad {
+    font-family: WorkSans-Regular;
+    font-size: 16px;
+    margin: 0;
+}
+
+.barra-accesibilidad-letra .titulo-barra-accesibilidad,
+.modo_claro-govco .titulo-barra-accesibilidad {
+    color: #000;
+}
+
+.barra-accesibilidad-letra .descripcion-barra-accesibilidad,
+.modo_claro-govco .descripcion-barra-accesibilidad {
+    color: #4B4B4B;
+}
+</style>
+
+<div class="content-example-barra">
+    <div class="barra-accesibilidad-govco">
+        <button type="button" class="icon-contraste" id="botoncontraste" aria-label="Contraste" onclick="cambiarContexto()">
+            <span aria-hidden="true" id="titlecontraste">Contraste</span>
+        </button>
+        <button type="button" class="icon-reducir" id="botondisminuir" aria-label="Disminuir letra" onclick="disminuirTamanio('disminuir')">
+            <span aria-hidden="true" id="titledisminuir">Disminuir letra</span>
+        </button>
+        <button type="button" class="icon-aumentar" id="botonaumentar" aria-label="Aumentar letra" onclick="aumentarTamanio('aumentar')">
+            <span aria-hidden="true" id="titleaumentar">Aumentar letra</span>
+        </button>
+    </div>
+</div>
