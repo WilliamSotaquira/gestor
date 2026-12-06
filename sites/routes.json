@@ -60,6 +60,13 @@
           "localPath": "sites/movilidad/landings/sir/index.html",
           "publicPath": "/sir",
           "description": "Sistema Interoperable de Recaudo de Bogotá (SIR)"
+        },
+        {
+          "slug": "plan-navidad",
+          "type": "landings",
+          "localPath": "sites/movilidad/landings/plan-navidad/index.html",
+          "publicPath": "/plan-navidad",
+          "description": "Plan Navidad (#NavidadConPrudencia) - Recomendaciones, actividades y acciones de Movilidad"
         }
       ]
     },

@@ -1,0 +1,730 @@
+<div id="contenido-cms">
+<style>
+/***
+ * Canales de atencion (bloque flotante del home), estilo GOV.CO v5.
+ * La pestana comparte el lenguaje visual de barra-accesibilidad.html (columna de 40 px
+ * pegada al borde derecho, #004884, esquinas redondeadas solo a la izquierda, icono en
+ * ficha blanca de 24 px, etiqueta #3366CC). El panel conserva la tarjeta GOV.CO.
+ * Todo lleva el prefijo .canales-virtuales-bloque para que el tema de Drupal no cambie
+ * color ni tipografia. El enlace del titulo usa id + !important (solo color y subrayado).
+ */
+
+/* Variables del bloque */
+.canales-virtuales-bloque {
+    /* Colores (columna igual a la barra de accesibilidad) */
+    --canales-virtuales-color-columna: #004884;
+    --canales-virtuales-color-gov: #0943B5;
+    --canales-virtuales-color-activo: #3366CC;
+    --canales-virtuales-color-claro: #B5C7E9;
+    --canales-virtuales-color-cabecera: #E5ECF8;
+    --canales-virtuales-color-texto: #4B4B4B;
+    --canales-virtuales-color-blanco: #fff;
+    --canales-virtuales-color-foco: #000;
+
+    /* Radios */
+    --canales-virtuales-radio-columna: 8px 0 0 8px;
+    --canales-virtuales-radio-ficha: 4px;
+    --canales-virtuales-radio-gov: 5px;
+
+    /* Sombras (tarjeta GOV.CO) */
+    --canales-virtuales-sombra: 4px 4px 2px #4b4b4b1a;
+    --canales-virtuales-sombra-activa: 0 3px 2px #282c3424;
+
+    /* Tamanos */
+    --canales-virtuales-columna-ancho: 40px;
+    --canales-virtuales-pestana-alto: 44px;
+    --canales-virtuales-ficha: 24px;
+    --canales-virtuales-glifo: 18px;
+    --canales-virtuales-separacion: 8px;
+    --canales-virtuales-panel-ancho: 300px;
+    --canales-virtuales-arriba: 35%;
+
+    /* Capas */
+    --canales-virtuales-z-panel: 1040;
+    --canales-virtuales-z-pestana: 1045;
+
+    /* Tipografia */
+    --canales-virtuales-fuente-titulo: "Nunito_Sans-Bold", "Nunito Sans", "Montserrat-SemiBold", "WorkSans-SemiBold", Verdana, Arial, sans-serif;
+    --canales-virtuales-fuente-texto: "Verdana-Regular", "WorkSans-Regular", Verdana, Arial, sans-serif;
+    --canales-virtuales-fuente-etiqueta: "WorkSans-Medium", Arial, sans-serif;
+
+    font-synthesis: none;
+}
+
+/* Pestana: misma columna que la barra de accesibilidad (right: 0, 40 px, sin borde ni sombra) */
+.canales-virtuales-bloque button.canales-virtuales-toggle {
+    position: fixed;
+    right: 0;
+    top: var(--canales-virtuales-arriba);
+    z-index: var(--canales-virtuales-z-pestana);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--canales-virtuales-columna-ancho);
+    height: var(--canales-virtuales-pestana-alto);
+    margin: 0;
+    padding: 0;
+    background: var(--canales-virtuales-color-columna);
+    border: none;
+    border-radius: var(--canales-virtuales-radio-columna);
+    box-shadow: none;
+    outline: none;
+    cursor: pointer;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.canales-virtuales-bloque button.canales-virtuales-toggle[aria-expanded="true"] {
+    background: var(--canales-virtuales-color-activo);
+}
+
+/* Foco: contorno blanco interior, como la barra */
+.canales-virtuales-bloque button.canales-virtuales-toggle:focus-visible {
+    outline: 2px solid var(--canales-virtuales-color-blanco);
+    outline-offset: -3px;
+}
+
+/* Ficha blanca con el glifo; el color del glifo se logra con drop-shadow sobre el SVG */
+.canales-virtuales-bloque .canales-virtuales-toggle .canales-virtuales-icono-pestana {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--canales-virtuales-ficha);
+    height: var(--canales-virtuales-ficha);
+    overflow: hidden;
+    background: var(--canales-virtuales-color-blanco);
+    border-radius: var(--canales-virtuales-radio-ficha);
+}
+
+.canales-virtuales-bloque .canales-virtuales-toggle img {
+    width: var(--canales-virtuales-glifo);
+    height: var(--canales-virtuales-glifo);
+    transform: translateX(-18px);
+    clip-path: inset(0 -18px 0 18px);
+    filter: drop-shadow(18px 0 0 var(--canales-virtuales-color-columna));
+}
+
+.canales-virtuales-bloque .canales-virtuales-toggle:hover img,
+.canales-virtuales-bloque .canales-virtuales-toggle:focus-visible img,
+.canales-virtuales-bloque .canales-virtuales-toggle[aria-expanded="true"] img {
+    filter: drop-shadow(18px 0 0 var(--canales-virtuales-color-activo));
+}
+
+/* Etiqueta emergente: igual a las de la barra (#3366CC, texto blanco, pegada a la columna) */
+.canales-virtuales-bloque .canales-virtuales-toggle .canales-virtuales-etiqueta {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    white-space: nowrap;
+    background: var(--canales-virtuales-color-activo);
+    color: var(--canales-virtuales-color-blanco);
+    border-radius: var(--canales-virtuales-radio-columna);
+    font-family: var(--canales-virtuales-fuente-etiqueta);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.canales-virtuales-bloque .canales-virtuales-toggle:hover .canales-virtuales-etiqueta,
+.canales-virtuales-bloque .canales-virtuales-toggle:focus-visible .canales-virtuales-etiqueta {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Escape descarta la etiqueta sin mover el foco (WCAG 1.4.13) */
+.canales-virtuales-bloque button.canales-virtuales-toggle.canales-virtuales-sin-etiqueta .canales-virtuales-etiqueta {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.canales-virtuales-bloque .canales-virtuales-toggle[aria-expanded="true"] .canales-virtuales-etiqueta {
+    display: none;
+}
+
+/* Panel: tarjeta GOV.CO a la izquierda de la columna, con 8 px de separacion */
+.canales-virtuales-bloque div.canales-virtuales-panel {
+    position: fixed;
+    right: calc(var(--canales-virtuales-columna-ancho) + var(--canales-virtuales-separacion));
+    top: var(--canales-virtuales-arriba);
+    z-index: var(--canales-virtuales-z-panel);
+    box-sizing: border-box;
+    width: var(--canales-virtuales-panel-ancho);
+    max-width: calc(100% - 56px);
+    margin: 0;
+    padding: 0;
+    background: var(--canales-virtuales-color-blanco);
+    border: 1px solid var(--canales-virtuales-color-claro);
+    border-radius: var(--canales-virtuales-radio-gov);
+    box-shadow: var(--canales-virtuales-sombra), var(--canales-virtuales-sombra-activa);
+    font-family: var(--canales-virtuales-fuente-texto);
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 400;
+    text-decoration: none;
+    color: var(--canales-virtuales-color-texto);
+}
+
+.canales-virtuales-bloque div.canales-virtuales-panel[hidden] {
+    display: none;
+}
+
+.canales-virtuales-bloque .canales-virtuales-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 4px 4px 16px;
+    background: var(--canales-virtuales-color-cabecera);
+    border-radius: 4px 4px 0 0;
+}
+
+.canales-virtuales-bloque h2.canales-virtuales-titulo {
+    margin: 0;
+    padding: 0;
+    font-family: var(--canales-virtuales-fuente-titulo);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    text-decoration: none;
+    color: var(--canales-virtuales-color-gov);
+}
+
+/* Enlace del titulo. El tema de Drupal lo pintaba con su propio color (verde oliva), asi que
+   se usa el id del h2 (mayor especificidad) y !important solo en color y text-decoration. */
+.canales-virtuales-bloque #canales-virtuales-titulo a.canales-virtuales-titulo-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.canales-virtuales-bloque #canales-virtuales-titulo a.canales-virtuales-titulo-enlace:link,
+.canales-virtuales-bloque #canales-virtuales-titulo a.canales-virtuales-titulo-enlace:visited {
+    color: var(--canales-virtuales-color-gov) !important;
+    text-decoration: none !important;
+}
+
+.canales-virtuales-bloque #canales-virtuales-titulo a.canales-virtuales-titulo-enlace:hover,
+.canales-virtuales-bloque #canales-virtuales-titulo a.canales-virtuales-titulo-enlace:focus-visible,
+.canales-virtuales-bloque #canales-virtuales-titulo a.canales-virtuales-titulo-enlace:active {
+    background: transparent;
+    color: var(--canales-virtuales-color-activo) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+/* La flecha hereda el color del enlace */
+.canales-virtuales-bloque a.canales-virtuales-titulo-enlace svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Foco GOV.CO: contorno 2 px #000 con separacion de 2 px */
+.canales-virtuales-bloque button.canales-virtuales-cerrar:focus-visible,
+.canales-virtuales-bloque a.canales-virtuales-enlace:focus-visible,
+.canales-virtuales-bloque a.canales-virtuales-titulo-enlace:focus-visible {
+    outline: 2px solid var(--canales-virtuales-color-foco);
+    outline-offset: 2px;
+}
+
+/* Boton cerrar */
+.canales-virtuales-bloque button.canales-virtuales-cerrar {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--canales-virtuales-radio-gov);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--canales-virtuales-color-texto);
+    cursor: pointer;
+}
+
+.canales-virtuales-bloque button.canales-virtuales-cerrar span {
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+}
+
+.canales-virtuales-bloque button.canales-virtuales-cerrar:hover,
+.canales-virtuales-bloque button.canales-virtuales-cerrar:focus-visible {
+    background: var(--canales-virtuales-color-claro);
+    color: var(--canales-virtuales-color-texto);
+}
+
+.canales-virtuales-bloque button.canales-virtuales-cerrar:active {
+    background: var(--canales-virtuales-color-blanco);
+    outline: 1px solid var(--canales-virtuales-color-gov);
+    outline-offset: -1px;
+    box-shadow: var(--canales-virtuales-sombra-activa);
+}
+
+.canales-virtuales-bloque ul.canales-virtuales-lista {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+}
+
+.canales-virtuales-bloque ul.canales-virtuales-lista li {
+    position: relative;
+    margin: 0;
+    padding: 2px 8px;
+    background: transparent;
+    border: 0;
+    list-style: none;
+    text-decoration: none;
+}
+
+/* Fila (dropdown-item-govco): hover #B5C7E9, activo blanco con borde #0943B5 */
+.canales-virtuales-bloque a.canales-virtuales-enlace {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    margin: 0;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    background: transparent;
+    border-radius: var(--canales-virtuales-radio-gov);
+    text-decoration: none;
+    color: var(--canales-virtuales-color-texto);
+}
+
+.canales-virtuales-bloque a.canales-virtuales-enlace:hover,
+.canales-virtuales-bloque a.canales-virtuales-enlace:focus-visible {
+    background: var(--canales-virtuales-color-claro);
+    text-decoration: none;
+    color: var(--canales-virtuales-color-texto);
+}
+
+.canales-virtuales-bloque a.canales-virtuales-enlace:focus-visible {
+    position: relative;
+    z-index: 1;
+}
+
+.canales-virtuales-bloque a.canales-virtuales-enlace:active {
+    background: var(--canales-virtuales-color-blanco);
+    outline: 1px solid var(--canales-virtuales-color-gov);
+    outline-offset: -1px;
+    box-shadow: var(--canales-virtuales-sombra-activa);
+    text-decoration: none;
+    color: var(--canales-virtuales-color-texto);
+}
+
+/* Icono de fila: circulo de 42 px #0943B5 con glifo blanco de 24 px */
+.canales-virtuales-bloque a.canales-virtuales-enlace .canales-virtuales-icono {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--canales-virtuales-color-gov);
+    border-radius: 1.313rem;
+}
+
+.canales-virtuales-bloque .canales-virtuales-icono img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+.canales-virtuales-bloque a.canales-virtuales-enlace .canales-virtuales-nombre {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--canales-virtuales-fuente-titulo);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    color: var(--canales-virtuales-color-texto);
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+
+/* Texto solo para lectores de pantalla: "(abre en una ventana nueva)" */
+.canales-virtuales-bloque a.canales-virtuales-enlace .canales-virtuales-solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Ayuda de cada canal (tooltip GOV.CO): hermana del enlace. Aparece con hover de la fila o foco
+   del enlace, no se oculta sola y Escape la descarta (WCAG 1.4.13). El ::before cubre el hueco
+   para que el puntero pueda pasar a la ayuda. */
+.canales-virtuales-bloque ul.canales-virtuales-lista li span.canales-virtuales-ayuda {
+    position: absolute;
+    top: 2px;
+    right: calc(100% + 12px);
+    z-index: 1;
+    box-sizing: border-box;
+    min-width: 220px;
+    max-width: 280px;
+    margin: 0;
+    padding: 10px;
+    background: var(--canales-virtuales-color-blanco);
+    color: var(--canales-virtuales-color-texto);
+    border: 1px solid var(--canales-virtuales-color-claro);
+    border-radius: var(--canales-virtuales-radio-gov);
+    box-shadow: var(--canales-virtuales-sombra);
+    font-family: var(--canales-virtuales-fuente-texto);
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 400;
+    text-align: left;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.canales-virtuales-bloque ul.canales-virtuales-lista li span.canales-virtuales-ayuda::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 16px;
+}
+
+.canales-virtuales-bloque ul.canales-virtuales-lista li span.canales-virtuales-ayuda::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 100%;
+    width: 8px;
+    height: 8px;
+    margin-left: -5px;
+    background: var(--canales-virtuales-color-blanco);
+    border-top: 1px solid var(--canales-virtuales-color-claro);
+    border-right: 1px solid var(--canales-virtuales-color-claro);
+    transform: rotate(45deg);
+}
+
+.canales-virtuales-bloque ul.canales-virtuales-lista li:hover span.canales-virtuales-ayuda,
+.canales-virtuales-bloque ul.canales-virtuales-lista li a.canales-virtuales-enlace:focus-visible + span.canales-virtuales-ayuda {
+    opacity: 1;
+    visibility: visible;
+}
+
+.canales-virtuales-bloque div.canales-virtuales-panel.canales-virtuales-sin-ayuda ul.canales-virtuales-lista li span.canales-virtuales-ayuda {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Pantallas angostas o bajas: la ayuda sale debajo de la fila. Con foco de teclado en una fila,
+   las ayudas por hover de otras filas se ocultan para no tapar la fila enfocada (WCAG 2.4.11). */
+@media (max-width: 767.98px), (max-height: 520px) {
+    .canales-virtuales-bloque ul.canales-virtuales-lista li span.canales-virtuales-ayuda {
+        top: calc(100% + 6px);
+        right: 8px;
+        left: 8px;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .canales-virtuales-bloque ul.canales-virtuales-lista li span.canales-virtuales-ayuda::before {
+        top: auto;
+        bottom: 100%;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 10px;
+    }
+
+    .canales-virtuales-bloque ul.canales-virtuales-lista li span.canales-virtuales-ayuda::after {
+        top: -5px;
+        left: 28px;
+        margin-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        border-top: 1px solid var(--canales-virtuales-color-claro);
+        border-left: 1px solid var(--canales-virtuales-color-claro);
+    }
+
+    .canales-virtuales-bloque div.canales-virtuales-panel:has(a.canales-virtuales-enlace:focus-visible) ul.canales-virtuales-lista li:not(:has(a.canales-virtuales-enlace:focus-visible)) span.canales-virtuales-ayuda {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Alturas bajas (hasta 760 px): el panel (342 px) se ancla arriba para no cubrir el boton del chat
+   Prudencia del portal (fijo a la derecha, 78 px sobre el borde inferior, 68 px de alto). La
+   pestana conserva su 35%: sigue junto al panel y lejos de la barra de accesibilidad (60%). */
+@media (max-height: 760px) {
+    .canales-virtuales-bloque div.canales-virtuales-panel {
+        top: 8px;
+    }
+}
+
+/* Reflow (WCAG 1.4.10): en ventanas muy bajas la pestana tambien sube, el panel se desplaza por
+   dentro y se corre a la izquierda del boton del chat Prudencia (que ocupa 88 px desde el borde) */
+@media (max-height: 520px) {
+    .canales-virtuales-bloque button.canales-virtuales-toggle {
+        top: 8px;
+    }
+
+    .canales-virtuales-bloque div.canales-virtuales-panel {
+        top: 8px;
+        right: 96px;
+        max-width: calc(100% - 104px);
+        max-height: calc(100vh - 16px);
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .canales-virtuales-bloque .canales-virtuales-etiqueta,
+    .canales-virtuales-bloque .canales-virtuales-ayuda { transition: opacity .15s ease; }
+}
+
+/* Alto contraste de Windows: el circulo de cada fila conserva su azul y el glifo blanco (el
+   filtro del glifo ya no se ve sobre el fondo forzado) con borde del sistema; la pestana lleva
+   borde y el foco usa Highlight. */
+@media (forced-colors: active) {
+    .canales-virtuales-bloque button.canales-virtuales-toggle {
+        border: 1px solid ButtonText;
+    }
+
+    .canales-virtuales-bloque a.canales-virtuales-enlace .canales-virtuales-icono {
+        forced-color-adjust: none;
+        box-sizing: border-box;
+        border: 1px solid CanvasText;
+    }
+
+    .canales-virtuales-bloque button.canales-virtuales-toggle:focus-visible,
+    .canales-virtuales-bloque button.canales-virtuales-cerrar:focus-visible,
+    .canales-virtuales-bloque a.canales-virtuales-enlace:focus-visible,
+    .canales-virtuales-bloque a.canales-virtuales-titulo-enlace:focus-visible {
+        outline: 2px solid Highlight;
+    }
+}
+</style>
+
+<div class="canales-virtuales-bloque">
+    <button type="button" class="canales-virtuales-toggle" id="canales-virtuales-toggle" aria-expanded="false" aria-controls="canales-virtuales-panel" aria-label="Canales de atención">
+        <span class="canales-virtuales-icono-pestana"><img src="https://cdn.www.gov.co/layout-govco-v5/assets/icons/headset.svg" alt="" width="18" height="18"></span>
+        <span class="canales-virtuales-etiqueta" aria-hidden="true">Canales de atención</span>
+    </button>
+
+    <div class="canales-virtuales-panel" id="canales-virtuales-panel" hidden>
+        <div class="canales-virtuales-cabecera">
+            <h2 class="canales-virtuales-titulo" id="canales-virtuales-titulo"><a class="canales-virtuales-titulo-enlace" href="https://www.movilidadbogota.gov.co/puntos-de-atencion">Canales de atención<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></h2>
+            <button type="button" class="canales-virtuales-cerrar" id="canales-virtuales-cerrar" aria-label="Cerrar canales de atención"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <ul class="canales-virtuales-lista">
+            <li>
+                <a class="canales-virtuales-enlace" href="https://movilidad.ucontactcloud.com/WebChat/SdmForms/?form=wc" target="_blank" rel="noopener noreferrer" aria-describedby="canales-virtuales-desc-1">
+                    <span class="canales-virtuales-icono"><img src="https://cdn.www.gov.co/layout-govco-v5/assets/icons/comments.svg" alt="" width="24" height="24"></span>
+                    <span class="canales-virtuales-nombre">Chatea con nuestro equipo en línea</span>
+                    <span class="canales-virtuales-solo-lectores"> (abre en una ventana nueva)</span>
+                </a>
+                <span class="canales-virtuales-ayuda" id="canales-virtuales-desc-1">Conversa en línea con nuestro equipo y resuelve tus dudas en tiempo real a través de nuestro chat web.</span>
+            </li>
+            <li>
+                <a class="canales-virtuales-enlace" href="https://movilidad.ucontactcloud.com/WebChat/SdmForms/?form=c2c" target="_blank" rel="noopener noreferrer" aria-describedby="canales-virtuales-desc-2">
+                    <span class="canales-virtuales-icono"><img src="https://cdn.www.gov.co/layout-govco-v5/assets/icons/headset.svg" alt="" width="24" height="24"></span>
+                    <span class="canales-virtuales-nombre">Llámanos</span>
+                    <span class="canales-virtuales-solo-lectores"> (abre en una ventana nueva)</span>
+                </a>
+                <span class="canales-virtuales-ayuda" id="canales-virtuales-desc-2">Llama gratis a nuestro equipo desde tu navegador.</span>
+            </li>
+            <li>
+                <a class="canales-virtuales-enlace" href="https://movilidad.ucontactcloud.com/WebChat/SdmForms/?form=wcb" target="_blank" rel="noopener noreferrer" aria-describedby="canales-virtuales-desc-3">
+                    <span class="canales-virtuales-icono"><img src="https://cdn.www.gov.co/layout-govco-v5/assets/icons/phone-alt.svg" alt="" width="24" height="24"></span>
+                    <span class="canales-virtuales-nombre">Te regresamos la llamada</span>
+                    <span class="canales-virtuales-solo-lectores"> (abre en una ventana nueva)</span>
+                </a>
+                <span class="canales-virtuales-ayuda" id="canales-virtuales-desc-3">Déjanos tus datos para brindarte orientación telefónica.</span>
+            </li>
+            <li>
+                <a class="canales-virtuales-enlace" href="https://movilidad.ucontactcloud.com/WebChat/SdmForms/?form=vll" target="_blank" rel="noopener noreferrer" aria-describedby="canales-virtuales-desc-4">
+                    <span class="canales-virtuales-icono"><img src="https://cdn.www.gov.co/layout-govco-v5/assets/icons/video.svg" alt="" width="24" height="24"></span>
+                    <span class="canales-virtuales-nombre">Videollamada</span>
+                    <span class="canales-virtuales-solo-lectores"> (abre en una ventana nueva)</span>
+                </a>
+                <span class="canales-virtuales-ayuda" id="canales-virtuales-desc-4">Habla con nuestro equipo por video, desde donde estés.</span>
+            </li>
+            <li>
+                <a class="canales-virtuales-enlace" href="https://movilidad.ucontactcloud.com/WebChat/SdmForms/?form=vls" target="_blank" rel="noopener noreferrer" aria-describedby="canales-virtuales-desc-5">
+                    <span class="canales-virtuales-icono"><img src="https://cdn.www.gov.co/layout-govco-v5/assets/icons/american-sign-language-interpreting.svg" alt="" width="24" height="24"></span>
+                    <span class="canales-virtuales-nombre">Videollamada en Lengua de Señas Colombiana</span>
+                    <span class="canales-virtuales-solo-lectores"> (abre en una ventana nueva)</span>
+                </a>
+                <span class="canales-virtuales-ayuda" id="canales-virtuales-desc-5">Comunícate por video con intérpretes de Lengua de Señas Colombiana.</span>
+            </li>
+        </ul>
+    </div>
+
+    <noscript>
+        <style>
+            .canales-virtuales-bloque button.canales-virtuales-toggle { display: none; }
+            .canales-virtuales-bloque #canales-virtuales-sin-js:link,
+            .canales-virtuales-bloque #canales-virtuales-sin-js:visited {
+                position: fixed;
+                right: 0;
+                top: 35%;
+                z-index: 1045;
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                max-width: 120px;
+                margin: 0;
+                padding: 4px 12px;
+                background: #004884;
+                color: #fff !important;
+                border-radius: 8px 0 0 8px;
+                font-family: "WorkSans-Medium", Arial, sans-serif;
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 1.2;
+                text-decoration: none !important;
+            }
+            .canales-virtuales-bloque #canales-virtuales-sin-js:hover,
+            .canales-virtuales-bloque #canales-virtuales-sin-js:focus-visible {
+                background: #3366CC;
+                text-decoration: underline !important;
+            }
+            .canales-virtuales-bloque #canales-virtuales-sin-js:focus-visible {
+                outline: 2px solid #fff;
+                outline-offset: -3px;
+            }
+        </style>
+        <a id="canales-virtuales-sin-js" href="https://www.movilidadbogota.gov.co/puntos-de-atencion">Canales de atención</a>
+    </noscript>
+</div>
+
+<script>
+(function () {
+    var toggle = document.getElementById('canales-virtuales-toggle');
+    var panel = document.getElementById('canales-virtuales-panel');
+    var cerrar = document.getElementById('canales-virtuales-cerrar');
+    if (!toggle || !panel || !cerrar) { return; }
+
+    /* Doble inclusion: los ids repetidos apuntan a la primera copia, que ya esta activa. La segunda
+       copia no engancha eventos y se oculta para no dejar una pestana duplicada y sin respuesta. */
+    if (toggle.getAttribute('data-iniciado') === 'true') {
+        var duplicado = document.currentScript && document.currentScript.previousElementSibling;
+        if (duplicado && duplicado.classList.contains('canales-virtuales-bloque')) { duplicado.hidden = true; }
+        return;
+    }
+    toggle.setAttribute('data-iniciado', 'true');
+
+    var CLASE_SIN_AYUDA = 'canales-virtuales-sin-ayuda';
+    var CLASE_SIN_ETIQUETA = 'canales-virtuales-sin-etiqueta';
+    var filaActual = null;
+
+    function abrir() {
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function cerrarPanel(devolverFoco) {
+        panel.hidden = true;
+        panel.classList.remove(CLASE_SIN_AYUDA);
+        toggle.setAttribute('aria-expanded', 'false');
+        if (devolverFoco) { toggle.focus(); }
+    }
+
+    function ayudaVisible() {
+        var activo = document.activeElement;
+        if (activo && panel.contains(activo) && activo.classList.contains('canales-virtuales-enlace')) { return true; }
+        return !!panel.querySelector('li:hover');
+    }
+
+    function etiquetaVisible() {
+        return panel.hidden && (toggle.matches(':hover') || toggle.matches(':focus-visible'));
+    }
+
+    toggle.addEventListener('click', function () {
+        if (panel.hidden) { abrir(); } else { cerrarPanel(false); }
+    });
+    cerrar.addEventListener('click', function () { cerrarPanel(true); });
+
+    /* Escape (WCAG 1.4.13): primero descarta la ayuda o la etiqueta visible sin mover el foco.
+       Si no hay nada emergente, solo cierra el panel (y devuelve el foco a la pestana) cuando el
+       foco esta dentro del bloque; con el foco en otra parte de la pagina no hace nada, para no
+       interferir con el chat, un modal o el buscador. */
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' && e.key !== 'Esc') { return; }
+        var activo = document.activeElement;
+        var focoEnBloque = activo === toggle || panel.contains(activo);
+        if (!panel.hidden) {
+            if (!panel.classList.contains(CLASE_SIN_AYUDA) && ayudaVisible()) {
+                panel.classList.add(CLASE_SIN_AYUDA);
+            } else if (focoEnBloque) {
+                cerrarPanel(true);
+            }
+        } else if (etiquetaVisible()) {
+            toggle.classList.add(CLASE_SIN_ETIQUETA);
+        }
+    });
+
+    /* La ayuda descartada vuelve a estar disponible al cambiar de fila o de foco */
+    function restaurarAyuda() { panel.classList.remove(CLASE_SIN_AYUDA); }
+    function restaurarEtiqueta() { toggle.classList.remove(CLASE_SIN_ETIQUETA); }
+    panel.addEventListener('focusin', restaurarAyuda);
+    panel.addEventListener('mouseover', function (e) {
+        var fila = e.target.closest ? e.target.closest('li') : null;
+        if (fila !== filaActual) { filaActual = fila; restaurarAyuda(); }
+    });
+    panel.addEventListener('mouseleave', function () { filaActual = null; restaurarAyuda(); });
+    toggle.addEventListener('blur', restaurarEtiqueta);
+    toggle.addEventListener('mouseleave', restaurarEtiqueta);
+
+    document.addEventListener('click', function (e) {
+        if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) { cerrarPanel(false); }
+    });
+})();
+</script>
+</div>
