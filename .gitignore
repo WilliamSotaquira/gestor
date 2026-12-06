@@ -40,3 +40,5 @@ ltm/snapshots/*
 # Material temporal de solicitudes
 .tmp-solicitudes/
 .tmp-insumos-area-tecnica/
+# Notas de trabajo temporales
+.tmp-*/
