@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="es-CO">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="/_catalogs/masterpage/Gobierno/img/icons/favicon-white-32x32.png" sizes="32x32" type="image/png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7SBQV6YKFY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7SBQV6YKFY');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Mediciones (v2) | Observatorio de las economías en las culturas, las artes y los saberes</title>
+    <meta name="description" content="Mediciones del Observatorio: datos, indicadores y herramientas para el análisis del sector cultural en Colombia.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mediciones | Observatorio Minculturas">
+    <meta property="og:description" content="Consulta sistemas de información, indicadores, visualizaciones y herramientas de análisis relacionadas con las economías culturales.">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --obs-primary: #1a2744;
+            --obs-primary-dark: #0f1a2e;
+            --obs-accent: #5a2a83;
+            --obs-accent-dark: #3f1d60;
+            --obs-yellow: #f4c542;
+            --obs-ink: #1f2937;
+            --obs-muted: #536171;
+            --obs-surface-soft: #f4f6f8;
+            --obs-surface-blue: #eef5fb;
+            --obs-border: #d7dde5;
+            --obs-success: #146c43;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito Sans', Arial, Helvetica, sans-serif; color: var(--obs-ink); }
+        .bg-obs-govbar { background: #004884; }
+        .navbar-obs { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .navbar-obs .nav-link { color: var(--obs-primary); font-weight: 600; font-size: 0.9rem; }
+        .navbar-obs .nav-link:hover { color: var(--obs-accent); }
+        .navbar-obs .nav-link[aria-current="page"] { color: #fff; background: var(--obs-accent); border-radius: 6px; }
+        .text-obs-primary { color: var(--obs-primary); }
+        .footer-obs a:hover { color: #fff !important; }
+
+        .hero-obs {
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            min-height: 480px;
+            max-height: 620px;
+            padding: 5rem 0;
+            display: flex;
+            align-items: center;
+        }
+        .hero-obs__img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+        }
+        .hero-obs__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(26,39,68,.82) 0%, rgba(90,42,131,.55) 45%, rgba(26,39,68,.35) 100%);
+        }
+        @media (max-width: 768px) {
+            .hero-obs { min-height: auto; padding: 3rem 0; }
+        }
+        .hero-obs .eyebrow { color: var(--obs-yellow); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+        .hero-obs h1 { font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
+        .hero-obs .lead { color: #edf4fb; font-size: 1.1rem; }
+        .btn-obs-yellow { background: var(--obs-yellow); color: #1c2430; font-weight: 700; border-radius: 8px; }
+        .btn-obs-yellow:hover { background: #ffd869; color: #1c2430; }
+        .btn-obs-outline { border: 2px solid #fff; color: #fff; font-weight: 700; border-radius: 8px; background: transparent; }
+        .btn-obs-outline:hover { background: #fff; color: var(--obs-accent-dark); }
+        .btn-obs-secondary { color: var(--obs-accent); border: 2px solid var(--obs-accent); background: #fff; font-weight: 700; border-radius: 8px; }
+        .btn-obs-secondary:hover { background: var(--obs-accent); color: #fff; }
+        .section-obs { padding: 4rem 0; }
+        .section-obs-soft { background: var(--obs-surface-soft); }
+        .section-obs-blue { background: var(--obs-surface-blue); }
+        .section-heading h2 { font-weight: 800; color: var(--obs-primary); }
+        .section-heading p { color: var(--obs-muted); }
+
+        /* Resource cards */
+        .resource-card {
+            border: 1px solid var(--obs-border);
+            border-top: 6px solid var(--obs-accent);
+            border-radius: 16px;
+            padding: 1.5rem;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(22,34,51,.07);
+            height: 100%;
+            display: flex; flex-direction: column;
+        }
+        .resource-card:nth-child(2) { border-top-color: #004884; }
+        .resource-card:nth-child(3) { border-top-color: var(--obs-yellow); }
+        .resource-card__number {
+            width: 44px; height: 44px;
+            display: grid; place-items: center;
+            border-radius: 10px;
+            color: #fff; background: var(--obs-accent);
+            font-weight: 900; font-size: 0.85rem;
+        }
+        .resource-card:nth-child(2) .resource-card__number { background: #004884; }
+        .resource-card:nth-child(3) .resource-card__number { color: #111; background: var(--obs-yellow); }
+        .resource-card h3 { font-size: 1.2rem; font-weight: 700; margin-top: 1rem; }
+        .resource-card p { color: var(--obs-muted); font-size: 0.92rem; }
+        .resource-card .btn { margin-top: auto; }
+        .resource-meta { list-style: none; padding: 0; margin: .5rem 0 1rem; font-size: 0.9rem; }
+        .resource-meta li { display: grid; grid-template-columns: 90px 1fr; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--obs-border); }
+        .resource-meta strong { color: var(--obs-ink); }
+        .status-badge {
+            display: inline-flex; align-items: center; gap: .4rem;
+            padding: .25rem .6rem; border-radius: 999px;
+            font-size: .82rem; font-weight: 700;
+            color: var(--obs-success); background: #e8f5ee;
+            margin-bottom: .6rem; width: fit-content;
+        }
+        .status-badge::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+        .status-badge--info { color: #00325c; background: var(--obs-surface-blue); }
+
+        /* Intro */
+        .purpose-box {
+            padding: 1.5rem; border-radius: 16px;
+            color: #fff; background: #00325c;
+            box-shadow: 0 8px 24px rgba(22,34,51,.1);
+        }
+        .purpose-box h3 { color: var(--obs-yellow); font-size: 1.15rem; margin-top: 0; }
+        .purpose-box ul { margin: 0; padding-left: 1.2rem; }
+        .purpose-box li + li { margin-top: .4rem; }
+
+        /* Guide steps */
+        .guide-step {
+            padding: 1.5rem 1.25rem; border-radius: 14px;
+            background: #fff; box-shadow: 0 6px 18px rgba(22,34,51,.06);
+            height: 100%; position: relative;
+            counter-increment: steps;
+        }
+        .guide-step::before {
+            content: counter(steps);
+            width: 34px; height: 34px;
+            display: grid; place-items: center;
+            margin-bottom: .75rem;
+            color: #fff; border-radius: 50%; background: var(--obs-accent);
+            font-weight: 900; font-size: 0.85rem;
+        }
+        .guide-step h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; }
+        .guide-step p { margin: 0; color: var(--obs-muted); font-size: 0.9rem; }
+
+        /* Finance panel */
+        .finance-panel {
+            padding: 2rem; border: 1px solid var(--obs-border);
+            border-radius: 16px; background: #fff;
+            box-shadow: 0 8px 24px rgba(22,34,51,.07);
+        }
+        .finance-panel h2 { font-weight: 800; color: var(--obs-primary); margin-bottom: .5rem; }
+        .finance-panel p { color: var(--obs-muted); }
+        .finance-note {
+            padding: 1rem; border-left: 4px solid var(--obs-yellow);
+            border-radius: 8px; background: var(--obs-surface-soft);
+            font-size: 0.88rem;
+        }
+
+        /* Related */
+        .related-section {
+            color: #fff;
+            background: linear-gradient(115deg, var(--obs-accent), #004884);
+            padding: 3rem 0;
+        }
+        .related-section h2 { font-weight: 800; }
+        .related-section p { color: #edf4fb; }
+        .btn-obs-light { color: #00325c; background: #fff; font-weight: 700; border-radius: 8px; }
+        .btn-obs-light:hover { background: #edf4fb; }
+
+        a:focus-visible, button:focus-visible, summary:focus-visible {
+            outline: 3px solid var(--obs-yellow); outline-offset: 2px; border-radius: 4px;
+        }
+        @media print {
+            .bg-obs-govbar, .navbar-obs, .footer-obs, .related-section, [aria-label="Volver arriba"] { display: none !important; }
+            .hero-obs { color: #000; background: #fff !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+
+        /* ===== Mediciones v2 (según mockup 2) ===== */
+        :root { --med-purple: #4b2a9b; --med-purple-dark: #3a1f7a; --med-lilac: #b9a9e0; --med-bg: #f7f6fb; }
+        .nav-search-btn { width: 44px; height: 44px; border: 0; border-radius: 8px; background: #0f2a5c; color: #fff; display: grid; place-items: center; }
+        .nav-search-btn:hover { background: var(--med-purple); }
+        .hero-med { position: relative; overflow: hidden; color: #fff; background: #4a2379; border-radius: 16px; margin-top: 1rem; min-height: 276px; display: flex; align-items: center; }
+        .hero-med__img { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; object-position: center 35%; }
+        .hero-med__overlay { position: absolute; inset: 0; background: linear-gradient(90deg, #4a2379 0%, #4a2379 38%, rgba(74,35,121,.78) 55%, rgba(74,35,121,0) 85%); }
+        .hero-med__body { position: relative; z-index: 2; padding: 2rem 2.5rem; max-width: 640px; }
+        .hero-med .eyebrow { color: var(--obs-yellow); font-weight: 700; text-transform: uppercase; font-size: .8rem; margin-bottom: .6rem; }
+        .hero-med h1 { font-weight: 800; font-size: 2.6rem; margin: 0; padding-bottom: .5rem; border-bottom: 2px solid rgba(255,255,255,.7); display: inline-block; }
+        .hero-med p.lead { font-size: .95rem; line-height: 1.75; margin: 1rem 0 1.25rem; }
+        .hero-med .btn { font-size: .85rem; padding: .6rem 1.1rem; }
+        @media (max-width: 768px) { .hero-med__img { width: 100%; opacity: .35; } .hero-med__overlay { background: rgba(74,35,121,.8); } .hero-med__body { padding: 1.5rem; } }
+        .med-main { background: var(--med-bg); padding: 1.5rem 0 2rem; }
+        .med-que h2, .med-card h2 { color: var(--med-purple-dark); font-weight: 800; }
+        .med-que h2 { font-size: 1.4rem; }
+        .med-rule { display: block; width: 32px; height: 3px; background: var(--med-lilac); border-radius: 2px; margin: .35rem 0 .9rem; }
+        .med-que p { font-size: .88rem; line-height: 1.75; color: #1f2937; }
+        .med-card { background: #fff; border: 1px solid #e8e5f0; border-radius: 14px; box-shadow: 0 6px 20px rgba(58,31,122,.07); padding: 1.5rem 1.6rem; margin-top: 1.5rem; }
+        .med-card h2 { font-size: 1.35rem; margin: 0; }
+        .btn-med-fill { background: var(--med-purple); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 6px; padding: .6rem 1.1rem; border: 2px solid var(--med-purple); }
+        .btn-med-fill:hover { background: var(--med-purple-dark); color: #fff; }
+        .btn-med-outline { background: #fff; color: var(--med-purple); font-weight: 700; font-size: .85rem; border-radius: 6px; padding: .6rem 1.1rem; border: 2px solid var(--med-purple); }
+        .btn-med-outline:hover { background: var(--med-purple); color: #fff; }
+        .kpi { border: 1px solid #ece9f4; border-radius: 8px; padding: .8rem 1rem; height: 100%; box-shadow: 0 2px 8px rgba(58,31,122,.05); }
+        .kpi__label { font-size: .72rem; color: #4b5563; margin: 0 0 .3rem; }
+        .kpi__value { font-size: 1.5rem; font-weight: 800; color: var(--med-purple); margin: 0; line-height: 1.2; }
+        .kpi__value small { font-size: .72rem; font-weight: 700; }
+        .kpi__note { font-size: .72rem; color: #4b5563; margin: .3rem 0 0; }
+        .chart-box { border: 1px solid #ece9f4; border-radius: 8px; padding: .8rem 1rem; height: 100%; }
+        .chart-box h3 { font-size: .78rem; font-weight: 800; margin: 0; color: #111827; }
+        .chart-box .sub { font-size: .72rem; color: #4b5563; margin: 0 0 .4rem; }
+        .legend { list-style: none; padding: 0; margin: 0; font-size: .72rem; width: 100%; }
+        .legend li { display: flex; align-items: center; gap: .4rem; padding: .22rem 0; color: #1f2937; }
+        .legend .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+        .legend .pct { margin-left: auto; font-variant-numeric: tabular-nums; }
+        .chart-foot { font-size: .72rem; color: #4b5563; margin: .6rem 0 0; }
+        .med-cover { position: relative; z-index: 1; width: 192px; aspect-ratio: 192/258; background: linear-gradient(160deg,#1a8f9a,#0d5f6b); color: #fff; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+        .med-cover b { color: var(--obs-yellow); font-size: 1.15rem; line-height: 1.05; text-transform: uppercase; }
+        .med-cover span { color: var(--obs-yellow); font-weight: 700; font-size: .8rem; text-align: right; }
+        .med-blob { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 300px; height: 260px; background: #e6e0f6; border-radius: 50% 40% 45% 55%; }
+        .cover-wrap { position: relative; display: flex; justify-content: center; align-items: center; min-height: 270px; }
+        .band-med { background: #251a6b; color: #fff; border-radius: 16px; margin-top: 1.5rem; padding: 1.8rem 2.2rem; position: relative; overflow: hidden; }
+        .band-med .eyebrow { color: var(--obs-yellow); letter-spacing: .3em; font-size: .75rem; font-weight: 700; text-transform: uppercase; margin: 0 0 .4rem; }
+        .band-med h2 { font-size: 1.8rem; font-weight: 800; line-height: 1.1; max-width: 340px; }
+        .band-med p { font-size: .82rem; max-width: 380px; }
+        .band-art { display: flex; gap: 1rem; align-items: center; justify-content: center; font-size: 3rem; color: #c9bff0; }
+        .band-art i:nth-child(2) { font-size: 5rem; color: var(--obs-yellow); }
+        .med-pending { outline: 2px dashed #d97706; outline-offset: -2px; }
+    </style>
+</head>
+
+<body id="top">
+    <header>
+        <a href="#contenido-principal" class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-white text-dark fw-bold" style="z-index:9999;">Saltar al contenido principal</a>
+
+        <div class="bg-obs-govbar">
+            <div class="container d-flex align-items-center py-1">
+                <a href="https://www.gov.co/" rel="noopener noreferrer" aria-label="Ir al portal GOV.CO">
+                    <img src="https://cdn.www.gov.co/assets/images/logo.svg" height="30" width="90" alt="Logo GOV.CO" style="filter: brightness(2);">
+                </a>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-obs sticky-top" aria-label="Navegación principal">
+            <div class="container">
+                <div class="d-flex align-items-center gap-4 py-2">
+                    <a href="https://www.mincultura.gov.co/" aria-label="Ir al sitio del Ministerio de las Culturas">
+                        <img src="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/PublishingImages/logo-ministerio-culturas.png" height="80" alt="Logo Ministerio de las Culturas, las Artes y los Saberes">
+                    </a>
+                    <span class="d-none d-md-block" style="width:1px;height:50px;background:#ccc;" aria-hidden="true"></span>
+                    <a href="observatorio.html" class="text-decoration-none">
+                        <img src="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/PublishingImages/logo-observatorio-economias-culturales-alto.png" height="50" class="my-2" alt="Logo Observatorio de las economías en las culturas, las artes y los saberes">
+                    </a>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navObservatorio" aria-controls="navObservatorio" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navObservatorio">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="observatorio.html">Observatorio</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="mediciones-v2.html">Mediciones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="publicaciones.html">Publicaciones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="investigaciones.html">Investigaciones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="repositorio.html">Repositorio</a></li>
+                        <!-- PENDIENTE: destino del buscador no definido -->
+                        <li class="nav-item ms-lg-3"><a class="nav-search-btn" href="#" aria-label="Buscar en el sitio"><i class="bi bi-search" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido-principal">
+        <div class="container">
+            <!-- Hero -->
+            <section class="hero-med" aria-labelledby="titulo-mediciones">
+                <!-- PENDIENTE: imagen del mockup (dos mujeres frente a tablero "Medir la cultura es:") no existe en assets; se usa la hero de Mediciones disponible -->
+                <img src="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/PublishingImages/hero-mediciones-pescadores-wayuu.jpg" class="hero-med__img" alt="Pescadores wayuu en su actividad cotidiana">
+                <div class="hero-med__overlay"></div>
+                <div class="hero-med__body">
+                    <p class="eyebrow">Datos, indicadores y medición cultural</p>
+                    <h1 id="titulo-mediciones">Mediciones</h1>
+                    <p class="lead">Consulta sistemas de información, indicadores, visualizaciones y herramientas de análisis relacionadas con las economías culturales, creativas y de los saberes en Colombia.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <!-- PENDIENTE: URL de destino -->
+                        <a class="btn btn-obs-yellow" href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i>Consultar mediciones<span class="visually-hidden"> (abre en nueva ventana)</span></a>
+                        <a class="btn btn-obs-outline" href="observatorio.html">Volver al Observatorio</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="med-main">
+            <div class="container">
+                <!-- ¿Qué es? -->
+                <section class="med-que" aria-labelledby="titulo-que-es">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <h2 id="titulo-que-es">¿Qué es?</h2>
+                            <span class="med-rule" aria-hidden="true"></span>
+                            <p>Línea estratégica orientada a integrar sistemas de información, indicadores, visualizaciones y herramientas de análisis relacionadas con la medición de las economías culturales, creativas y de los saberes en Colombia.</p>
+                            <p class="mt-3">Este componente reúne contenidos asociados a la Cuenta Satélite de Economía Cultural y Creativa (CSECC), la Encuesta de Consumo Cultural (ECC) y otras mediciones estratégicas desarrolladas desde el Grupo de Gestión del Conocimiento, con el propósito de consolidar un espacio de consulta, análisis y visualización de información cultural de manera accesible, dinámica e interactiva.</p>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <svg viewBox="0 0 260 240" width="260" height="240" role="img" aria-label="Ilustración decorativa de barras con una línea ascendente">
+                                <circle cx="150" cy="130" r="95" fill="#ece8f8"/>
+                                <g fill="#d3c9ee"><circle cx="40" cy="12" r="2"/><circle cx="62" cy="12" r="2"/><circle cx="84" cy="12" r="2"/><circle cx="106" cy="12" r="2"/><circle cx="128" cy="12" r="2"/><circle cx="40" cy="34" r="2"/><circle cx="62" cy="34" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="106" cy="34" r="2"/><circle cx="128" cy="34" r="2"/><circle cx="40" cy="56" r="2"/><circle cx="62" cy="56" r="2"/><circle cx="84" cy="56" r="2"/><circle cx="106" cy="56" r="2"/><circle cx="128" cy="56" r="2"/></g>
+                                <rect x="30" y="160" width="30" height="55" fill="#b9a9e0"/>
+                                <rect x="76" y="125" width="30" height="90" fill="#4b2a9b"/>
+                                <rect x="122" y="140" width="30" height="75" fill="#fbb814"/>
+                                <rect x="168" y="95" width="30" height="120" fill="#b9a9e0"/>
+                                <polyline points="15,160 50,128 92,92 138,115 195,62" fill="none" stroke="#b9a9e0" stroke-width="3"/>
+                                <g fill="#b9a9e0"><circle cx="15" cy="160" r="5"/><circle cx="50" cy="128" r="5"/><circle cx="92" cy="92" r="5"/><circle cx="138" cy="115" r="5"/><circle cx="195" cy="62" r="5"/></g>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CSECC -->
+                <section class="med-card" id="csecc" aria-labelledby="titulo-csecc">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <h2 id="titulo-csecc">Cuenta Satélite de Cultura y Economía Creativa (ESECC)</h2>
+                            <p class="mt-2 mb-0" style="font-size:.8rem;">Medición económica de las actividades y productos asociados a la cultura y la economía creativa en Colombia.</p>
+                        </div>
+                        <!-- PENDIENTE: URL del tablero CSECC -->
+                        <a class="btn btn-med-fill" href="#" target="_blank" rel="noopener noreferrer">Explorar tablero CSECC <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i><span class="visually-hidden"> (abre en nueva ventana)</span></a>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <div class="col-6 col-lg-3"><div class="kpi"><p class="kpi__label">Valor agregado</p><p class="kpi__value">$32,8 <small>billones</small></p><p class="kpi__note">2022 preliminar</p></div></div>
+                        <div class="col-6 col-lg-3"><div class="kpi"><p class="kpi__label">Participación en el PIB</p><p class="kpi__value">3,1 %</p><p class="kpi__note">2022 preliminar</p></div></div>
+                        <!-- PENDIENTE: aclaración del asterisco -->
+                        <div class="col-6 col-lg-3"><div class="kpi"><p class="kpi__label">Ocupados cultura*</p><p class="kpi__value">669 mil</p><p class="kpi__note">2022</p></div></div>
+                        <div class="col-6 col-lg-3"><div class="kpi"><p class="kpi__label">Unidades productivas</p><p class="kpi__value">54,8 mil</p><p class="kpi__note">2022</p></div></div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-lg-5">
+                            <div class="chart-box">
+                                <h3>Valor agregado por dominio cultural</h3>
+                                <p class="sub">Participación (%)</p>
+                                <div class="d-flex align-items-center gap-3">
+                                    <svg viewBox="0 0 120 120" width="110" height="110" role="img" aria-labelledby="dona-t dona-d" style="flex:none;">
+                                        <title id="dona-t">Valor agregado por dominio cultural</title>
+                                        <desc id="dona-d">Gráfico de dona. Artes y patrimonio 31,0 %; Industrias culturales 24,7 %; Creaciones funcionales 21,6 %; Medios y comunicaciones 13,2 %; Educación y formación 9,5 %.</desc>
+                                        <g transform="rotate(-90 60 60)" fill="none" stroke-width="22">
+                                            <circle cx="60" cy="60" r="38" pathLength="100" stroke="#4b2a9b" stroke-dasharray="31 69" stroke-dashoffset="0"/>
+                                            <circle cx="60" cy="60" r="38" pathLength="100" stroke="#f0606c" stroke-dasharray="24.7 75.3" stroke-dashoffset="-31"/>
+                                            <circle cx="60" cy="60" r="38" pathLength="100" stroke="#2a9fc4" stroke-dasharray="21.6 78.4" stroke-dashoffset="-55.7"/>
+                                            <circle cx="60" cy="60" r="38" pathLength="100" stroke="#fbb814" stroke-dasharray="13.2 86.8" stroke-dashoffset="-77.3"/>
+                                            <circle cx="60" cy="60" r="38" pathLength="100" stroke="#9b8bd0" stroke-dasharray="9.5 90.5" stroke-dashoffset="-90.5"/>
+                                        </g>
+                                    </svg>
+                                    <ul class="legend">
+                                        <li><span class="dot" style="background:#4b2a9b"></span>Artes y patrimonio<span class="pct">31,0%</span></li>
+                                        <li><span class="dot" style="background:#f0606c"></span>Industrias culturales<span class="pct">24,7%</span></li>
+                                        <li><span class="dot" style="background:#2a9fc4"></span>Creaciones funcionales<span class="pct">21,6%</span></li>
+                                        <li><span class="dot" style="background:#fbb814"></span>Medios y comunicaciones<span class="pct">13,2%</span></li>
+                                        <li><span class="dot" style="background:#9b8bd0"></span>Educación y formación<span class="pct">9,5%</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="chart-box">
+                                <h3>Evolución del valor agregado</h3>
+                                <p class="sub">(Billones de pesos)</p>
+                                <svg viewBox="0 0 420 170" width="100%" role="img" aria-labelledby="lin-t lin-d">
+                                    <title id="lin-t">Evolución del valor agregado, 2018 a 2022</title>
+                                    <desc id="lin-d">Gráfico de línea en billones de pesos. El valor agregado crece de cerca de 11 en 2018 a cerca de 27 en 2019, se mantiene alrededor de 27 en 2020, sube a cerca de 29 en 2021 y llega a cerca de 34 en 2022. Valores aproximados.</desc>
+                                    <g font-size="10" fill="#1f2937" text-anchor="end">
+                                        <text x="38" y="14">40</text><text x="38" y="44">30</text><text x="38" y="74">20</text><text x="38" y="104">10</text><text x="38" y="134">0</text>
+                                    </g>
+                                    <g stroke="#ece9f4"><line x1="50" y1="10" x2="410" y2="10"/><line x1="50" y1="40" x2="410" y2="40"/><line x1="50" y1="70" x2="410" y2="70"/><line x1="50" y1="100" x2="410" y2="100"/><line x1="50" y1="130" x2="410" y2="130"/></g>
+                                    <polyline points="90,97 165,50 240,49 315,41 390,28" fill="none" stroke="#4b2a9b" stroke-width="2"/>
+                                    <g fill="#4b2a9b"><circle cx="90" cy="97" r="4"/><circle cx="165" cy="50" r="3"/><circle cx="240" cy="49" r="3"/><circle cx="315" cy="41" r="3"/><circle cx="390" cy="28" r="4"/></g>
+                                    <g font-size="10" fill="#1f2937" text-anchor="middle">
+                                        <text x="90" y="157">2018</text><text x="165" y="157">2019</text><text x="240" y="157">2020</text><text x="315" y="157">2021</text><text x="390" y="157">2022</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="chart-foot">*Talleres de visualización interactiva. Algunos datos son de referencia.</p>
+                </section>
+
+                <!-- Cuadernillo -->
+                <section class="med-card" id="cuadernillo" aria-labelledby="titulo-cuadernillo">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <h2 id="titulo-cuadernillo">Cuadernillo Encuesta de Consumo Cultural</h2>
+                            <span class="med-rule" aria-hidden="true"></span>
+                            <p style="font-size:.85rem;">Documento principal con los resultados, análisis y hallazgos de la Encuesta de Consumo Cultural en Colombia.</p>
+                            <p style="font-size:.85rem;">La Encuesta de Consumo Cultural es una encuesta nacional que mide cómo las personas se relacionan con la cultura: qué leen, qué ven, qué escuchan, a qué espacios asisten, cómo usan su tiempo libre y de qué manera participan, disfrutan y habitan la vida cultural del país.</p>
+                            <p style="font-size:.85rem;">En ese sentido, sus resultados son fundamentales para identificar brechas de acceso, consumo y participación cultural en la población; reconocer nuevos fenómenos y formas de consumo cultural; medir el gasto de los hogares en bienes, servicios y experiencias culturales; contribuir además a medir el acceso efectivo a los derechos culturales y generar información útil para la toma de decisiones en el sector.</p>
+                            <!-- PENDIENTE: URL del cuadernillo -->
+                            <a class="btn btn-med-outline" href="#" target="_blank" rel="noopener noreferrer">Explorar cuadernillo <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i><span class="visually-hidden"> (abre en nueva ventana)</span></a>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="cover-wrap">
+                                <div class="med-blob" aria-hidden="true"></div>
+                                <!-- PENDIENTE: portada real del cuadernillo 2025 (no existe en assets); marcador visual con el título -->
+                                <div class="med-cover med-pending" role="img" aria-label="Portada del Cuadernillo Encuesta de Consumo Cultural 2025">
+                                    <b>Cuadernillo<br>Encuesta<br>de Consumo<br>Cultural</b>
+                                    <span>2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banda final -->
+                <section class="band-med" aria-labelledby="titulo-banda">
+                    <div class="row align-items-center g-3">
+                        <div class="col-lg-6">
+                            <p class="eyebrow">Observatorio</p>
+                            <h2 id="titulo-banda">Información que inspira decisiones</h2>
+                            <p class="mt-3">Explora estudios, investigaciones y análisis sobre las dinámicas culturales, creativas, populares y comunitarias del país.</p>
+                            <!-- PENDIENTE: URL de destino -->
+                            <a class="btn btn-med-fill" style="border-color:#6d4fc2;background:#4b2a9b;" href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i> Explorar contenido <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i><span class="visually-hidden"> (abre en nueva ventana)</span></a>
+                        </div>
+                        <!-- PENDIENTE: ilustración del mockup no existe en assets; se aproxima con iconos decorativos -->
+                        <div class="col-lg-6 band-art" aria-hidden="true"><i class="bi bi-file-earmark-bar-graph"></i><i class="bi bi-search"></i><i class="bi bi-people-fill"></i></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-obs" aria-label="Pie de página del Ministerio de las Culturas">
+        <div style="background: var(--obs-primary); padding: 40px 0;">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-12 col-lg-3 text-center text-lg-start">
+                        <img loading="lazy" src="https://cdn.www.gov.co/assets/images/logo.svg" height="30" alt="Logo GOV.CO" style="filter: brightness(2); margin-bottom: 15px;"><br>
+                        <img loading="lazy" src="https://cdn.www.gov.co/layout-govco-v5/assets/images/logo-colombia.svg" height="48" alt="Logo Colombia Potencia de la Vida">
+                    </div>
+                    <div class="col-md-12 col-lg-3">
+                        <h6 class="text-white fw-bold mb-3">Ministerio de las Culturas,<br>las Artes y los Saberes</h6>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Horario: 8:00 a.m. a 5:00 p.m. jornada continua</p>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Teléfono: <a href="tel:+576013424100" style="color:#aaa;text-decoration:underline;">+57 (601) 3424100</a></p>
+                        <p style="font-size:0.85rem;color:#ccc;">Línea gratuita: <a href="tel:018000938081" style="color:#aaa;text-decoration:underline;">018000 938081</a></p>
+                        <div class="d-flex gap-3 mt-3">
+                            <a href="http://www.youtube.com/user/Mincultura" target="_blank" rel="noopener noreferrer" aria-label="YouTube MinCulturas (abre en nueva ventana)"><i class="bi bi-youtube" style="font-size:20px;color:#ccc;"></i></a>
+                            <a href="http://www.instagram.com/mincultura/" target="_blank" rel="noopener noreferrer" aria-label="Instagram MinCulturas (abre en nueva ventana)"><i class="bi bi-instagram" style="font-size:20px;color:#ccc;"></i></a>
+                            <a href="https://www.facebook.com/MinisterioCultura/" target="_blank" rel="noopener noreferrer" aria-label="Facebook MinCulturas (abre en nueva ventana)"><i class="bi bi-facebook" style="font-size:20px;color:#ccc;"></i></a>
+                            <a href="http://www.twitter.com/mincultura" target="_blank" rel="noopener noreferrer" aria-label="X MinCulturas (abre en nueva ventana)"><i class="bi bi-twitter-x" style="font-size:20px;color:#ccc;"></i></a>
+                            <a href="https://www.tiktok.com/@minculturas" target="_blank" rel="noopener noreferrer" aria-label="TikTok MinCulturas (abre en nueva ventana)"><i class="bi bi-tiktok" style="font-size:20px;color:#ccc;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-lg-3">
+                        <h6 class="text-white fw-bold mb-3">Contacto Correspondencia</h6>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Lunes a viernes de 8:00 a.m. a 4:00 p.m.</p>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co" style="color:#aaa;text-decoration:underline;">servicioalciudadano@mincultura.gov.co</a></p>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;"><strong>Denuncias de corrupción:</strong> <a href="mailto:soytransparente@mincultura.gov.co" style="color:#aaa;text-decoration:underline;">soytransparente@mincultura.gov.co</a></p>
+                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;"><strong>Línea Exclusiva de Denuncias:</strong> <a href="tel:+576013816290" style="color:#aaa;text-decoration:underline;">(601) 381 6290</a></p>
+                        <p style="font-size:0.85rem;color:#ccc;"><strong>Notificaciones judiciales:</strong> <a href="mailto:notificaciones@mincultura.gov.co" style="color:#aaa;text-decoration:underline;">notificaciones@mincultura.gov.co</a></p>
+                    </div>
+                    <div class="col-md-12 col-lg-3">
+                        <h6 class="text-white fw-bold mb-3">Servicios a la Ciudadanía</h6>
+                        <ul class="list-unstyled" style="font-size:0.85rem;">
+                            <li class="mb-1"><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx" style="color:#aaa;text-decoration:underline;">PQRSD</a></li>
+                            <li class="mb-1"><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx" style="color:#aaa;text-decoration:underline;">Preguntas Frecuentes</a></li>
+                            <li class="mb-1"><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx" style="color:#aaa;text-decoration:underline;">Trámites y servicios</a></li>
+                        </ul>
+                        <h6 class="text-white fw-bold mb-2 mt-3">Acerca del sitio</h6>
+                        <ul class="list-unstyled" style="font-size:0.85rem;">
+                            <li class="mb-1"><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas" style="color:#aaa;text-decoration:underline;">Políticas</a></li>
+                            <li class="mb-1"><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx" style="color:#aaa;text-decoration:underline;">Mapa del sitio</a></li>
+                            <li class="mb-1"><a href="https://www.mincultura.gov.co/Paginas/guia-del-usuario.aspx" style="color:#aaa;text-decoration:underline;">Accesibilidad</a></li>
+                        </ul>
+                        <p style="font-size:0.8rem;color:#666;margin-top:15px;">Copyright © 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#top" class="position-fixed bottom-0 end-0 m-4 btn rounded-circle d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:var(--obs-accent);color:#fff;z-index:1000;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.3);" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

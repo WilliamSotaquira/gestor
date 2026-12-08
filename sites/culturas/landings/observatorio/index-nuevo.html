@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="es-CO">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="/_catalogs/masterpage/Gobierno/img/icons/favicon-white-32x32.png" sizes="32x32" type="image/png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7SBQV6YKFY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7SBQV6YKFY');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Observatorio de las Economías en la Cultura | Ministerio de las Culturas</title>
+    <meta name="description" content="Generamos, sistematizamos y divulgamos información para comprender las dimensiones económicas, sociales y territoriales del sector cultural en Colombia.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Observatorio de las Economías en la Cultura">
+    <meta property="og:description" content="Información estratégica para el sector cultural.">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- PENDIENTE: la tipografía condensada del diseño no está confirmada. Se usa Barlow Condensed como sustituta. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+    <style>
+        :root {
+            --nv-fucsia: #c2185b;
+            --nv-fucsia-btn: #d81b7a;
+            --nv-morado: #4a1d6e;
+            --nv-morado-oscuro: #2b0f45;
+            --nv-azul-marino: #0f1b3d;
+            --nv-arena: #f1e6d3;
+            --nv-azul-claro: #dfe7ef;
+            --nv-ink: #1a1a2e;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito Sans', Arial, Helvetica, sans-serif; color: var(--nv-ink); margin: 0; }
+        .font-cond { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; }
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 3px solid #ffd54a; outline-offset: 2px; border-radius: 6px;
+        }
+        .nv-skip { position: absolute; left: 0; top: 0; z-index: 9999; background: #fff; color: #000; padding: .5rem 1rem; font-weight: 700; }
+
+        /* 1. HERO */
+        .nv-hero {
+            position: relative; overflow: hidden; color: #fff; min-height: 640px;
+            background: linear-gradient(100deg, #5b1a6e 0%, #8e2a86 38%, #6f6a96 70%, #5d7088 100%);
+        }
+        .nv-hero__foto {
+            position: absolute; top: 0; right: 0; width: 55%; height: 100%;
+            object-fit: cover; object-position: center 25%;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+            opacity: .85;
+        }
+        .nv-hero__arco { position: absolute; border-radius: 50%; border: 18px solid rgba(255,182,213,.28); pointer-events: none; }
+        .nv-hero__arco--1 { width: 560px; height: 560px; right: 4%; top: 6%; }
+        .nv-hero__arco--2 { width: 400px; height: 400px; right: 12%; top: 16%; border-width: 10px; border-color: rgba(255,255,255,.22); }
+        .nv-hero__inner { position: relative; z-index: 2; padding-bottom: 2rem; }
+        .nv-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.25rem 0; }
+        .nv-topbar img { height: 56px; width: auto; background: #fff; border-radius: 8px; padding: 6px 10px; }
+        .nv-menu { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+        .nv-menu a {
+            display: inline-block; padding: .3rem .8rem; border-radius: 999px; font-size: .72rem; font-weight: 800;
+            letter-spacing: .06em; text-transform: uppercase; color: #fff; text-decoration: none;
+            background: rgba(20,8,40,.55); border: 1px solid rgba(255,255,255,.55);
+        }
+        .nv-menu a:hover, .nv-menu a[aria-current="page"] { background: #fff; color: var(--nv-morado); }
+        .nv-hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: .95; font-weight: 700; max-width: 11em; margin: 4rem 0 1rem; }
+        .nv-hero__sub { font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 600; letter-spacing: .08em; margin-bottom: 1.5rem; }
+        .nv-buscador { display: flex; align-items: center; max-width: 640px; background: #fff; border-radius: 999px; padding: .25rem .5rem .25rem 1.25rem; }
+        .nv-buscador input { flex: 1; border: 0; background: transparent; padding: .7rem .25rem; font-size: 1rem; color: #222; min-width: 0; }
+        .nv-buscador input:focus-visible { outline-offset: 0; }
+        .nv-buscador button { border: 0; background: transparent; color: var(--nv-morado); font-size: 1.4rem; padding: .35rem .7rem; border-radius: 999px; }
+        .nv-hero p.nv-lead { max-width: 560px; font-size: 1.05rem; margin: 1.5rem 0; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+        .nv-btn { display: inline-block; border-radius: 999px; padding: .75rem 1.6rem; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; font-weight: 600; }
+        .nv-btn--fucsia { background: var(--nv-fucsia-btn); color: #fff; font-weight: 800; }
+        .nv-btn--fucsia:hover { background: #a8135f; color: #fff; }
+        .nv-btn--gris { background: #e6e8ee; color: #1f2430; }
+        .nv-btn--gris strong { font-weight: 900; }
+        .nv-btn--gris:hover { background: #fff; color: #1f2430; }
+        .nv-lineas { position: absolute; right: 2rem; bottom: 1.5rem; z-index: 2; display: flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+        .nv-lineas span.font-cond { font-size: 1.15rem; font-weight: 600; letter-spacing: .04em; max-width: 9em; text-align: right; line-height: 1.05; }
+        .nv-lineas i { width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; }
+        .nv-lineas:hover { color: #ffd1e6; }
+
+        /* 2. TARJETAS */
+        .nv-cards { display: grid; grid-template-columns: repeat(4, 1fr); }
+        @media (max-width: 991px) { .nv-cards { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 575px) { .nv-cards { grid-template-columns: 1fr; } }
+        .nv-card { display: flex; flex-direction: column; padding: 2rem 1.5rem; min-height: 300px; color: var(--nv-ink); text-decoration: none; }
+        .nv-card:nth-child(odd) { background: var(--nv-arena); }
+        .nv-card:nth-child(even) { background: var(--nv-azul-claro); }
+        .nv-card:hover { filter: brightness(.96); color: var(--nv-ink); }
+        .nv-card h2 { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 1rem; }
+        .nv-card i.nv-card__ico { font-size: 4.5rem; line-height: 1; color: #000; margin: .5rem 0 1rem; }
+        .nv-card p { margin: 0; font-size: .95rem; }
+
+        /* 3. BANDA */
+        .nv-banda { position: relative; overflow: hidden; background: var(--nv-fucsia); color: #fff; }
+        .nv-banda__txt { padding: 4rem 0; position: relative; z-index: 2; }
+        .nv-banda h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1; }
+        .nv-banda p { max-width: 460px; margin: 1rem 0 1.5rem; }
+        .nv-btn--blanco { background: #fff; color: var(--nv-fucsia); }
+        .nv-btn--blanco strong { font-weight: 900; }
+        .nv-btn--blanco:hover { background: #ffe3f0; color: var(--nv-fucsia); }
+        .nv-banda__mas { display: flex; align-items: center; gap: .5rem; margin-top: 1.25rem; }
+        .nv-banda__mas .punto { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.5); }
+        .nv-banda__mas .punto.on { background: #fff; }
+        .nv-banda__foto { position: relative; min-height: 340px; height: 100%; }
+        .nv-banda__bloque { position: absolute; }
+        .nv-banda__foto img { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
+
+        /* 4. PIE */
+        .nv-footer { background: #0b1738; color: #dfe4f0; padding: 2.5rem 0; font-size: .85rem; }
+        .nv-footer h2 { font-size: .95rem; font-weight: 800; color: #fff; margin: 0 0 .75rem; }
+        .nv-footer p { margin: 0 0 .35rem; }
+        .nv-footer a { color: #e6ebf7; text-decoration: underline; }
+        .nv-footer a:hover { color: #fff; }
+        .nv-footer ul { list-style: none; padding: 0; margin: 0; }
+        .nv-footer li { margin-bottom: .3rem; }
+        .nv-govbar { background: #004884; }
+
+        @media (max-width: 767px) {
+            .nv-hero__foto { width: 100%; opacity: .35; }
+            .nv-lineas { position: static; justify-content: flex-end; padding: 1rem 1.25rem 0; }
+            .nv-hero h1 { margin-top: 2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+
+<body id="top">
+    <header>
+    <a href="#contenido-principal" class="nv-skip visually-hidden-focusable">Saltar al contenido principal</a>
+
+    <div class="nv-govbar">
+        <div class="container d-flex align-items-center py-1">
+            <a href="https://www.gov.co/" rel="noopener noreferrer" aria-label="Ir al portal GOV.CO">
+                <img src="https://cdn.www.gov.co/assets/images/logo.svg" height="30" width="90" alt="Logo GOV.CO" style="filter: brightness(2);">
+            </a>
+        </div>
+    </div>
+    </header>
+
+    <main id="contenido-principal">
+        <!-- 1. HERO -->
+        <section class="nv-hero" aria-labelledby="nv-titulo">
+            <!-- PENDIENTE: fotografía de la bailarina afrodescendiente con trenzas. Se usa la imagen existente más cercana. -->
+            <img class="nv-hero__foto" src="assets/img/hero-inicio-mujer-observatorio.jpg" alt="Mujer con vestuario tradicional en el Caribe colombiano (imagen provisional del hero)">
+            <span class="nv-hero__arco nv-hero__arco--1" aria-hidden="true"></span>
+            <span class="nv-hero__arco nv-hero__arco--2" aria-hidden="true"></span>
+
+            <div class="container nv-hero__inner">
+                <div class="nv-topbar">
+                    <a href="https://www.mincultura.gov.co/" aria-label="Ir al sitio del Ministerio de las Culturas">
+                        <img src="assets/img/logo-ministerio-culturas.png" alt="Logo Culturas, Ministerio de las Culturas, las Artes y los Saberes">
+                    </a>
+                    <nav aria-label="Navegación principal">
+                        <ul class="nv-menu">
+                            <!-- PENDIENTE: URLs de destino del menú -->
+                            <li><a href="#" aria-current="page">Observatorio</a></li>
+                            <li><a href="#">Mediciones</a></li>
+                            <li><a href="#">Publicaciones</a></li>
+                            <li><a href="#">Investigaciones</a></li>
+                            <li><a href="#">Repositorio</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <h1 id="nv-titulo" class="font-cond">Observatorio de las economías en la cultura</h1>
+                <p class="nv-hero__sub font-cond">Información estratégica para el sector cultural</p>
+
+                <!-- PENDIENTE: destino del buscador -->
+                <form class="nv-buscador" role="search" action="#" method="get">
+                    <label for="nv-q" class="visually-hidden">Buscar en el Observatorio</label>
+                    <input type="search" id="nv-q" name="q" placeholder="Buscar en el Observatorio">
+                    <button type="submit" aria-label="Buscar"><i class="bi bi-search-heart" aria-hidden="true"></i></button>
+                </form>
+
+                <p class="nv-lead">Generamos, sistematizamos y divulgamos información para comprender las dimensiones económicas, sociales y territoriales del sector cultural en Colombia.</p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="nv-btn nv-btn--fucsia" href="#">EXPLORA</a>
+                    <a class="nv-btn nv-btn--gris" href="#"><strong>CONOCE</strong> EL OBSERVATORIO</a>
+                </div>
+            </div>
+            <a class="nv-lineas" href="#lineas">
+                <span class="font-cond">Líneas estratégicas del Observatorio</span>
+                <i class="bi bi-arrow-down" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <!-- 2. TARJETAS -->
+        <section id="lineas" aria-label="Líneas estratégicas del Observatorio">
+            <div class="nv-cards">
+                <!-- PENDIENTE: URLs de destino de las tarjetas. Íconos: Bootstrap Icons, aproximan los íconos lineales del diseño. -->
+                <a class="nv-card" href="#">
+                    <h2>Mediciones →</h2>
+                    <i class="bi bi-bar-chart nv-card__ico" aria-hidden="true"></i>
+                    <p>Información cuantitativa y análisis del sector.</p>
+                </a>
+                <a class="nv-card" href="#">
+                    <h2>Publicaciones →</h2>
+                    <i class="bi bi-journal-text nv-card__ico" aria-hidden="true"></i>
+                    <p>Documentos, informes y recursos de referencia.</p>
+                </a>
+                <a class="nv-card" href="#">
+                    <h2>Investigaciones →</h2>
+                    <i class="bi bi-search nv-card__ico" aria-hidden="true"></i>
+                    <p>Estudios, análisis y trabajos de investigación.</p>
+                </a>
+                <a class="nv-card" href="#">
+                    <h2>Repositorio →</h2>
+                    <i class="bi bi-folder2-open nv-card__ico" aria-hidden="true"></i>
+                    <p>Acceso a datos, herramientas y materiales del Observatorio.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. BANDA FUCSIA -->
+        <section class="nv-banda" aria-labelledby="nv-banda-titulo">
+            <div class="container">
+                <div class="row align-items-stretch">
+                    <div class="col-lg-6 nv-banda__txt">
+                        <h2 id="nv-banda-titulo" class="font-cond">Información que inspira decisiones</h2>
+                        <p>Explora estudios, investigaciones y análisis sobre las dinámicas culturales, creativas, populares y comunitarias del país.</p>
+                        <a class="nv-btn nv-btn--blanco" href="#">VER <strong>CONTENIDOS</strong></a>
+                        <div class="nv-banda__mas" aria-hidden="true">
+                            <span class="punto on"></span><span class="punto"></span><span class="punto"></span>
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-0">
+                        <div class="nv-banda__foto">
+                            <span class="nv-banda__bloque" style="background:#5b2a86;width:45%;height:70%;right:0;top:0;" aria-hidden="true"></span>
+                            <span class="nv-banda__bloque" style="background:#f5a3c7;width:40%;height:55%;left:6%;bottom:0;" aria-hidden="true"></span>
+                            <span class="nv-banda__bloque" style="background:#f4c542;width:22%;height:30%;right:6%;bottom:0;" aria-hidden="true"></span>
+                            <!-- PENDIENTE: fotografía del grupo de jóvenes con trajes tradicionales y sombrero vueltiao. Se usa la imagen existente más cercana. -->
+                            <img src="assets/img/hero-inicio-tejedora-wayuu.jpg" alt="Personas con vestuario tradicional (imagen provisional de la banda)" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. PIE -->
+    <footer class="nv-footer" aria-label="Pie de página del Ministerio de las Culturas">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img loading="lazy" src="https://cdn.www.gov.co/assets/images/logo.svg" height="30" alt="Logo GOV.CO" style="filter: brightness(2); margin-bottom: 12px;"><br>
+                    <img loading="lazy" src="https://cdn.www.gov.co/layout-govco-v5/assets/images/logo-colombia.svg" height="48" alt="Logo Colombia" class="mb-3">
+                    <h2>Ministerio de las Culturas, las Artes y los Saberes</h2>
+                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
+                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
+                </div>
+                <div class="col-lg-4">
+                    <h2>Contacto Correspondencia:</h2>
+                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a></p>
+                    <p>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
+                    <p>Registro de denuncias de corrupción: <a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
+                </div>
+                <div class="col-lg-4">
+                    <h2>Servicios a la Ciudadanía</h2>
+                    <ul>
+                        <!-- PENDIENTE: URLs oficiales de cada enlace -->
+                        <li><a href="#">PQRSD</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Glosario</a></li>
+                        <li><a href="#">Trámites y servicios</a></li>
+                        <li><a href="#">Acerca del sitio</a></li>
+                        <li><a href="#">Políticas</a></li>
+                        <li><a href="#">Política de privacidad y protección de datos</a></li>
+                        <li><a href="#">Mapa del sitio</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

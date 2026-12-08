@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- NOMBRE Y RUTA PROVISIONALES: mediciones-v3.html. Pendiente confirmar a qué página del Observatorio corresponde (el diseño 3 muestra "MEDICIONES") y el nombre final. -->
+<title>Mediciones | Observatorio de las Economías en la Cultura | Ministerio de las Culturas</title>
+<meta name="description" content="Datos, indicadores y medición cultural del Observatorio de las Economías en la Cultura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- PENDIENTE: las tipografías del diseño no están confirmadas. Se usan Nunito (texto) y Barlow Condensed (títulos grandes) como aproximación. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Nunito:wght@300;400;700;800&display=swap">
+<style>
+body { margin: 0; }
+/* Vista "Mediciones" (diseño 3). Todo el CSS va bajo .mv3 para no chocar con la plantilla de SharePoint. */
+.mv3, .mv3 *, .mv3 *::before, .mv3 *::after { box-sizing: border-box; }
+.mv3 {
+    --mv3-azul: #bcd1d6; --mv3-arena: #d0cec2; --mv3-morado: #4b3c87; --mv3-marino: #272759;
+    --mv3-rosa: #ff4ac4; --mv3-pie-texto: #9c9ce2;
+    container-type: inline-size; width: 100%; position: relative; overflow: hidden;
+    font-family: 'Nunito', Arial, Helvetica, sans-serif; color: #000; background: var(--mv3-azul);
+    -webkit-font-smoothing: antialiased;
+}
+.mv3 h1, .mv3 h2, .mv3 p, .mv3 ul, .mv3 figure { margin: 0; padding: 0; }
+.mv3 ul { list-style: none; }
+.mv3 a { color: inherit; text-decoration: none; }
+.mv3 img { display: block; max-width: 100%; }
+.mv3-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mv3-skip { position: absolute; left: 8px; top: 8px; z-index: 50; background: #fff; color: #000; padding: .6rem 1rem; font-weight: 800; border-radius: 8px; transform: translateY(-200%); }
+.mv3-skip:focus { transform: none; }
+/* Foco visible con doble anillo (se ve sobre fondos claros y oscuros) */
+.mv3 a:focus-visible, .mv3 input:focus-visible, .mv3 button:focus-visible {
+    outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--mv3-marino); border-radius: 999px;
+}
+.mv3-btn { display: inline-block; border-radius: 999px; background: var(--mv3-rosa); color: #000; white-space: nowrap; font-weight: 300; }
+.mv3-btn strong { font-weight: 800; }
+.mv3-btn--arena { background: var(--mv3-arena); }
+.mv3-cond { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 800; text-transform: uppercase; }
+
+/* ---------- Móvil y tablet (flujo normal) ---------- */
+.mv3-hero { position: relative; background: var(--mv3-azul); color: #fff; overflow: hidden; padding: 1.25rem 1.25rem 0; }
+.mv3-hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; }
+.mv3-hero__velo { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.mv3-hero__contenido { position: relative; z-index: 2; }
+.mv3-top { position: relative; z-index: 5; padding: 1.25rem 1.25rem 0; }
+.mv3-top__logo img { width: 110px; height: auto; }
+.mv3-menu { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.mv3-menu a { display: inline-block; padding: .35rem .8rem; border-radius: 999px; background: var(--mv3-azul); color: var(--mv3-morado); font-weight: 600; font-size: .95rem; text-transform: uppercase; }
+.mv3-kicker { display: flex; align-items: center; gap: .75rem; font-weight: 300; font-size: 1.15rem; text-transform: uppercase; margin-top: 3rem; }
+.mv3-kicker img { width: 40px; height: 40px; flex: none; }
+.mv3-hero h1 { font-size: clamp(3.2rem, 15vw, 6rem); line-height: 1; margin: .5rem 0 1.25rem; }
+.mv3-buscador { display: flex; align-items: center; background: #fff; border-radius: 999px; padding: .35rem .5rem .35rem 1.25rem; max-width: 640px; }
+.mv3-buscador input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 1.1rem; color: #000; padding: .5rem 0; }
+.mv3-buscador input:focus-visible { outline: none; box-shadow: none; }
+.mv3-buscador:focus-within { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--mv3-marino); }
+.mv3-buscador button { flex: none; border: 0; background: transparent; padding: .25rem; cursor: pointer; }
+.mv3-buscador button img { width: 44px; height: 44px; }
+.mv3-hero__texto { font-weight: 300; font-size: 1.25rem; line-height: 1.3; max-width: 36rem; margin: 1.75rem 0; }
+.mv3-hero__botones { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 2rem; }
+.mv3-hero__botones .mv3-btn { font-size: 1.05rem; padding: .85rem 1.4rem; }
+.mv3-hero__banda { position: relative; z-index: 2; background: #000; margin: 0 -1.25rem; padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mv3-hero__banda h2 { color: var(--mv3-azul); font-size: 3rem; line-height: 1; }
+.mv3-hero__banda a { flex: none; }
+.mv3-hero__banda a img { width: 64px; height: auto; }
+.mv3-que { background: var(--mv3-azul); padding: 2.5rem 1.25rem; font-size: 1.15rem; line-height: 1.5; }
+.mv3-que p + p { margin-top: 1.25rem; }
+.mv3-que strong { font-weight: 800; }
+.mv3-tarjetas { background: var(--mv3-arena); }
+.mv3-tarjeta { position: relative; padding: 2rem 1.25rem; }
+.mv3-tarjeta__flecha { width: 32px; height: auto; margin-bottom: .75rem; }
+.mv3-tarjeta h2 { font-size: 1.7rem; font-weight: 400; line-height: 1.2; text-transform: uppercase; }
+.mv3-tarjeta h2 strong { font-weight: 800; }
+.mv3-tarjeta p { font-size: 1.15rem; line-height: 1.3; margin: .75rem 0 1.25rem; max-width: 30rem; }
+.mv3-tarjeta .mv3-btn { font-size: 1rem; padding: .75rem 1.25rem; white-space: normal; }
+.mv3-pie { background: var(--mv3-marino); color: var(--mv3-pie-texto); padding: 2.5rem 1.25rem; font-size: 1rem; line-height: 1.6; }
+.mv3-pie h2 { color: #fff; font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin-bottom: .75rem; }
+.mv3-pie p { margin-bottom: .85rem; overflow-wrap: anywhere; }
+.mv3-pie a { color: var(--mv3-pie-texto); text-decoration: underline; }
+.mv3-pie__col { margin-bottom: 1.75rem; }
+.mv3-pie__logo { width: 90px; height: auto; margin-bottom: 1.5rem; }
+.mv3-pie ul li + li { margin-top: .15rem; }
+.mv3-pie ul li.mv3-sep { margin-top: 1rem; }
+.mv3-br { display: none; }
+
+/* ---------- Tablet y escritorio estrecho (flujo normal en columnas) ---------- */
+@media (min-width: 768px) and (max-width: 1439.98px) {
+  .mv3-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2.5rem 0; }
+  .mv3-menu { margin-top: 0; justify-content: flex-end; }
+  .mv3-hero { padding: 1.5rem 2.5rem 0; }
+  .mv3-hero__banda { margin: 0 -2.5rem; padding: 1.25rem 2.5rem; }
+  .mv3-que { padding: 3rem 2.5rem; }
+  .mv3-que__texto { column-count: 2; column-gap: 3rem; }
+  .mv3-tarjetas { display: grid; grid-template-columns: 1fr 1fr; }
+  .mv3-tarjeta { padding: 2.5rem; }
+  .mv3-pie { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 2rem; padding: 3rem 2.5rem; }
+}
+
+/* ---------- Escritorio: lienzo de 1920 px que escala con el ancho (1 unidad = 1 px del diseño).
+   Empieza en 1440 px (escala 0,75) para que el texto más pequeño no baje de 12 px; por debajo se usa el flujo en columnas. ---------- */
+@media (min-width: 1440px) {
+  .mv3 { --u: calc(100cqw / 1920); aspect-ratio: 1920 / 2556.5; }
+  .mv3-br { display: inline; }
+  .mv3 main > section, .mv3 > footer { position: absolute; left: 0; right: 0; }
+  .mv3-top { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 160); padding: 0; z-index: 5; }
+  .mv3-top__logo { position: absolute; left: calc(var(--u) * 125); top: calc(var(--u) * 77.9); width: calc(var(--u) * 86.3); }
+  .mv3-top__logo img { width: 100%; }
+  .mv3-menu { display: block; margin: 0; }
+  .mv3-menu li { position: absolute; top: calc(var(--u) * 69); height: calc(var(--u) * 32.8); }
+  .mv3-menu a { display: block; height: 100%; padding: 0 0 0 calc(var(--u) * 12.4); border-radius: calc(var(--u) * 16.4); font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 35); white-space: nowrap; }
+  .mv3-menu li:nth-child(1) { left: calc(var(--u) * 998.2); width: calc(var(--u) * 154.6); }
+  .mv3-menu li:nth-child(2) { left: calc(var(--u) * 1172.9); width: calc(var(--u) * 124.4); }
+  .mv3-menu li:nth-child(3) { left: calc(var(--u) * 1316); width: calc(var(--u) * 154.6); }
+  .mv3-menu li:nth-child(4) { left: calc(var(--u) * 1484.9); width: calc(var(--u) * 168.9); }
+  .mv3-menu li:nth-child(5) { left: calc(var(--u) * 1674.2); width: calc(var(--u) * 133.9); }
+
+  .mv3-hero { top: 0; height: calc(var(--u) * 1080); padding: 0; }
+  .mv3-hero__foto { object-fit: fill; object-position: 0 0; }
+  .mv3-hero__velo { top: calc(var(--u) * 540); bottom: 0; background: rgba(0,0,0,.66); }
+  .mv3-hero__contenido { position: static; }
+  .mv3-kicker { position: absolute; left: calc(var(--u) * 112.9); top: calc(var(--u) * 256.7); margin: 0; display: block; font-size: calc(var(--u) * 32); line-height: calc(var(--u) * 31.2); }
+  .mv3-kicker img { position: absolute; left: 0; top: calc(var(--u) * 3.7); width: calc(var(--u) * 54); height: calc(var(--u) * 54); }
+  .mv3-kicker span { display: block; margin-left: calc(var(--u) * 78.5); }
+  .mv3-hero h1 { position: absolute; left: calc(var(--u) * 108.3); top: calc(var(--u) * 321.95); margin: 0; font-size: calc(var(--u) * 131.5); line-height: calc(var(--u) * 131.5); }
+  .mv3-buscador { position: absolute; left: calc(var(--u) * 112.5); top: calc(var(--u) * 513.8); width: calc(var(--u) * 946.5); height: calc(var(--u) * 88.5); max-width: none; padding: 0; border-radius: calc(var(--u) * 44.25); }
+  .mv3-buscador input { height: 100%; padding: 0 calc(var(--u) * 150) 0 calc(var(--u) * 40); font-size: calc(var(--u) * 28); }
+  .mv3-buscador button { position: absolute; left: calc(var(--u) * 859.3); top: calc(var(--u) * 10.2); width: calc(var(--u) * 67.9); height: calc(var(--u) * 67.5); padding: 0; border-radius: 50%; }
+  .mv3-buscador button img { width: 100%; height: 100%; }
+  .mv3-hero__texto { position: absolute; left: calc(var(--u) * 116); top: calc(var(--u) * 669); margin: 0; max-width: none; font-size: calc(var(--u) * 32); line-height: calc(var(--u) * 34.3); white-space: nowrap; }
+  .mv3-hero__botones { display: block; padding: 0; }
+  .mv3-hero__botones .mv3-btn { position: absolute; top: calc(var(--u) * 936); height: calc(var(--u) * 53); padding: calc(var(--u) * 1.7) 0 0 calc(var(--u) * 20.7); font-size: calc(var(--u) * 26.4); line-height: calc(var(--u) * 53); }
+  .mv3-hero__botones .mv3-btn:nth-child(1) { left: calc(var(--u) * 126.4); width: calc(var(--u) * 264.66); }
+  .mv3-hero__botones .mv3-btn:nth-child(2) { left: calc(var(--u) * 427.5); width: calc(var(--u) * 333.37); padding-left: calc(var(--u) * 22.8); }
+  .mv3-hero__banda { position: absolute; left: calc(var(--u) * 960); right: 0; top: calc(var(--u) * 885); bottom: 0; margin: 0; padding: 0; display: block; }
+  .mv3-hero__banda h2 { position: absolute; left: calc(var(--u) * 59.1); top: calc(var(--u) * 25.2); font-size: calc(var(--u) * 120.1); line-height: calc(var(--u) * 120.1); white-space: nowrap; }
+  .mv3-hero__banda a { position: absolute; left: calc(var(--u) * 537.4); top: calc(var(--u) * 43.5); width: calc(var(--u) * 173.6); border-radius: 50%; }
+  .mv3-hero__banda a img { width: 100%; }
+
+  .mv3-que { top: calc(var(--u) * 1080); height: calc(var(--u) * 559.5); padding: 0; font-size: calc(var(--u) * 32.9); line-height: calc(var(--u) * 41.25); }
+  .mv3-que__texto { position: absolute; left: calc(var(--u) * 166); top: calc(var(--u) * 110.6); width: calc(var(--u) * 1670); height: calc(var(--u) * 330); column-count: 2; column-gap: calc(var(--u) * 80); column-fill: auto; white-space: nowrap; }
+  .mv3-que p + p { margin-top: calc(var(--u) * 41.25); }
+
+  .mv3-tarjetas { top: calc(var(--u) * 1639.5); height: calc(var(--u) * 400); }
+  .mv3-tarjeta { position: absolute; top: 0; bottom: 0; padding: 0; width: 50%; }
+  .mv3-tarjeta:nth-child(1) { left: 0; }
+  .mv3-tarjeta:nth-child(2) { left: 50%; }
+  .mv3-tarjeta__flecha { position: absolute; left: calc(var(--u) * 833.5); top: calc(var(--u) * 36); width: calc(var(--u) * 47.6); margin: 0; }
+  .mv3-tarjeta:nth-child(2) .mv3-tarjeta__flecha { left: calc(var(--u) * 833.5); }
+  .mv3-tarjeta h2 { position: absolute; left: calc(var(--u) * 77.8); top: calc(var(--u) * 36.1); font-size: calc(var(--u) * 39.3); line-height: calc(var(--u) * 41.25); white-space: nowrap; }
+  .mv3-tarjeta p { position: absolute; left: calc(var(--u) * 80.9); top: calc(var(--u) * 172.1); margin: 0; max-width: none; font-size: calc(var(--u) * 30.2); line-height: calc(var(--u) * 30); white-space: nowrap; }
+  .mv3-tarjeta:nth-child(2) p { top: calc(var(--u) * 142.3); }
+  .mv3-tarjeta .mv3-btn { position: absolute; left: calc(var(--u) * 77.8); top: calc(var(--u) * 306.3); height: calc(var(--u) * 48.77); padding: calc(var(--u) * 1.6) 0 0 calc(var(--u) * 27.3); font-size: calc(var(--u) * 24); line-height: calc(var(--u) * 48.77); }
+  .mv3-tarjeta:nth-child(1) .mv3-btn { width: calc(var(--u) * 412.35); }
+  .mv3-tarjeta:nth-child(2) .mv3-btn { width: calc(var(--u) * 372.35); }
+
+  .mv3-pie { top: calc(var(--u) * 2039.5); height: calc(var(--u) * 517); padding: 0; font-size: calc(var(--u) * 19); line-height: calc(var(--u) * 27); }
+  .mv3-pie__logo { position: absolute; left: calc(var(--u) * 108.8); top: calc(var(--u) * 103.7); width: calc(var(--u) * 90.1); margin: 0; }
+  .mv3-pie__col { position: absolute; top: 0; margin: 0; white-space: nowrap; }
+  .mv3-pie__col h2 { position: absolute; left: 0; top: calc(var(--u) * 99.25); font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 22.5); margin: 0; }
+  .mv3-pie__col p, .mv3-pie__col ul { position: relative; }
+  .mv3-pie__col--1 { left: calc(var(--u) * 283.5); }
+  .mv3-pie__col--2 { left: calc(var(--u) * 865.9); }
+  .mv3-pie__col--3 { left: calc(var(--u) * 1442.1); }
+  .mv3-pie__col--1 .mv3-pie__cuerpo { padding-top: calc(var(--u) * 173.2); }
+  .mv3-pie__col--2 .mv3-pie__cuerpo { padding-top: calc(var(--u) * 151.3); }
+  .mv3-pie__col--3 .mv3-pie__cuerpo { padding-top: calc(var(--u) * 150.9); }
+  .mv3-pie p { margin: 0 0 calc(var(--u) * 27); overflow-wrap: normal; }
+  .mv3-pie ul li + li { margin-top: 0; }
+  .mv3-pie ul li.mv3-sep { margin-top: calc(var(--u) * 27); }
+  .mv3-pie a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="mv3">
+    <a class="mv3-skip" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="mv3-top">
+        <!-- PENDIENTE: URL de destino del logo y del menú (href="#"). -->
+        <a class="mv3-top__logo" href="#"><img src="assets/img/mediciones-logo-culturas.png" width="230" height="181" alt="Ministerio de las Culturas, las Artes y los Saberes"></a>
+        <nav aria-label="Navegación principal">
+            <ul class="mv3-menu">
+                <li><a href="#">Observatorio</a></li>
+                <li><a href="#" aria-current="page">Mediciones</a></li>
+                <li><a href="#">Publicaciones</a></li>
+                <li><a href="#">Investigaciones</a></li>
+                <li><a href="#">Repositorio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenido-principal">
+        <section class="mv3-hero" aria-labelledby="mv3-titulo">
+            <img class="mv3-hero__foto" src="assets/img/mediciones-hero-bailarinas.webp" width="1920" height="1080" alt="Dos bailarinas con blusas de satín y aros de colores en un escenario">
+            <div class="mv3-hero__velo" aria-hidden="true"></div>
+            <div class="mv3-hero__contenido">
+                <p class="mv3-kicker"><img src="assets/img/mediciones-icono-medicion.png" width="144" height="144" alt=""><span>DATOS, INDICADORES<br class="mv3-br"> Y MEDICIÓN CULTURAL</span></p>
+                <h1 id="mv3-titulo" class="mv3-cond">Mediciones</h1>
+                <!-- PENDIENTE: destino del buscador (action="#"). -->
+                <form class="mv3-buscador" role="search" action="#" method="get">
+                    <label class="mv3-sr" for="mv3-q">Buscar en el Observatorio</label>
+                    <input id="mv3-q" type="search" name="q" autocomplete="off">
+                    <button type="submit" aria-label="Buscar"><img src="assets/img/mediciones-icono-buscar.png" width="181" height="180" alt=""></button>
+                </form>
+                <!-- El texto conserva "dimensinoes" tal como está en el diseño (posible error de digitación). -->
+                <p class="mv3-hero__texto">Generamos, sistematizamos y divulgamos<br class="mv3-br"> información para comprender las dimensinoes<br class="mv3-br"> económicas, sociales y territoriales del sector<br class="mv3-br"> cultural en Colombia.</p>
+                <div class="mv3-hero__botones">
+                    <a class="mv3-btn" href="#">VER <strong>MEDICIONES</strong></a>
+                    <a class="mv3-btn mv3-btn--arena" href="#">IR AL <strong>OBSERVATORIO</strong></a>
+                </div>
+            </div>
+            <div class="mv3-hero__banda">
+                <h2 id="mv3-que-es" class="mv3-cond">¿Qué es?</h2>
+                <a href="#que-es" aria-label="Ir a la descripción de las mediciones"><img src="assets/img/mediciones-flecha-circulo.png" width="463" height="415" alt=""></a>
+            </div>
+        </section>
+
+        <section id="que-es" class="mv3-que" aria-labelledby="mv3-que-es">
+            <div class="mv3-que__texto">
+                <p><strong>Línea estratégica orientada a integrar sistemas de<br class="mv3-br"> información, indicadores, visualizaciones y<br class="mv3-br"> herramientas de análisis</strong> relacionadas con la<br class="mv3-br"> medición de las economías culturales, creativas y de<br class="mv3-br"> los saberes en Colombia.</p>
+                <p>Este componente <strong>reúne contenidos asociados a la<br class="mv3-br"> Cuenta Satélite de Economía Cultural y Creativa<br class="mv3-br"> (CSECC),</strong> la Encuesta de Consumo Cultural<br class="mv3-br"> (ECC) y otras mediciones estratégicas<br class="mv3-br"> desarrolladas desde el Grupo de Gestión del<br class="mv3-br"> Conocimiento, con el propósito de consolidar un<br class="mv3-br"> espacio de consulta, análisis y visualización de<br class="mv3-br"> información cultural de manera accesible,<br class="mv3-br"> dinámica e interactiva.</p>
+            </div>
+        </section>
+
+        <section class="mv3-tarjetas" aria-label="Mediciones disponibles">
+            <article class="mv3-tarjeta">
+                <img class="mv3-tarjeta__flecha" src="assets/img/mediciones-flecha-tarjeta-1.png" width="127" height="102" alt="">
+                <h2><strong>CUENTA SATÉLITE</strong><br> DE CULTURA Y ECONOMÍA<br> CREATIVA (ESECC)</h2>
+                <p>Medición económica de las actividades y<br class="mv3-br"> productos asociados a la cultura y la<br class="mv3-br"> economía creativa en Colombia.</p>
+                <!-- PENDIENTE: URL del tablero interactivo. -->
+                <a class="mv3-btn" href="#">ABRIR <strong>TABLERO INTERACTIVO</strong></a>
+            </article>
+            <article class="mv3-tarjeta">
+                <img class="mv3-tarjeta__flecha" src="assets/img/mediciones-flecha-tarjeta-1.png" width="127" height="102" alt="">
+                <h2><strong>ENCUESTA</strong> DE CONSUMO<br> CULTURAL (ECC)</h2>
+                <!-- El texto conserva "orientas" tal como está en el diseño (posible error de digitación). -->
+                <p>Conoce los hábitos, prácticas y experiencias<br class="mv3-br"> culturales de los colombianos. Datos que nos<br class="mv3-br"> permiten entender la vida cultural del país y<br class="mv3-br"> orientas mejores decisiones.</p>
+                <!-- PENDIENTE: URL de la publicación. -->
+                <a class="mv3-btn" href="#">CONSULTAR <strong>PUBLICACIÓN</strong></a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="mv3-pie" aria-label="Pie de página del Ministerio de las Culturas">
+        <img class="mv3-pie__logo" src="assets/img/logo-colombia-pie.png" width="71" height="70" alt="Colombia">
+        <div class="mv3-pie__col mv3-pie__col--1">
+            <h2>Ministerio de las Culturas,<br class="mv3-br"> las Artes y los Saberes</h2>
+            <div class="mv3-pie__cuerpo">
+                <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+                <p>Teléfono: +57 (601) 3424100</p>
+                <p>Línea gratuita: 018000 938081</p>
+            </div>
+        </div>
+        <div class="mv3-pie__col mv3-pie__col--2">
+            <h2>Contacto Correspondencia:</h2>
+            <div class="mv3-pie__cuerpo">
+                <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+                <p>Correo: servicioalciudadano@mincultura.gov.co<br class="mv3-br"> (Los correos que se reciban después de las 5:00 p. m., se<br class="mv3-br"> radicarán el siguiente día hábil)</p>
+                <p>Registro de denuncias de corrupción:<br class="mv3-br"> soytransparente@mincultura.gov.co</p>
+            </div>
+        </div>
+        <div class="mv3-pie__col mv3-pie__col--3">
+            <h2>Servicios a la Ciudadanía</h2>
+            <div class="mv3-pie__cuerpo">
+                <!-- PENDIENTE: URLs de los enlaces del pie (href="#"). -->
+                <ul>
+                    <li><a href="#">PQRSD</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Glosario</a></li>
+                    <li><a href="#">Trámites y servicios</a></li>
+                    <li class="mv3-sep"><a href="#">Acerca del sitio</a></li>
+                    <li><a href="#">Políticas</a></li>
+                    <li><a href="#">Política de privacidad y protección de datos</a></li>
+                    <li><a href="#">Mapa del sitio</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
