@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La calle nos conecta | Secretaría de Movilidad</title>
+  <meta name="description" content="Conoce los urbanismos tácticos y barrios vitales que transforman las calles de Bogotá. Explora el mapa y descubre las intervenciones.">
+  <meta name="keywords" content="Urbanismos tácticos Bogotá, Barrios Vitales Bogotá, Transformación del espacio público Bogotá, Movilidad sostenible Bogotá, Intervenciones de espacio público, Espacios peatonales Bogotá">
+  <link rel="canonical" href="https://www.movilidadbogota.gov.co/sitio/la-calle-nos-conecta">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Secretaría Distrital de Movilidad">
+  <meta property="og:title" content="La calle nos conecta | Secretaría de Movilidad">
+  <meta property="og:description" content="Conoce los urbanismos tácticos y barrios vitales que transforman las calles de Bogotá. Explora el mapa y descubre las intervenciones.">
+  <meta property="og:url" content="https://www.movilidadbogota.gov.co/sitio/la-calle-nos-conecta">
+  <!-- Si se cambia la foto del banner (variable LCN_HERO más abajo), actualizar también esta imagen y la de twitter:image. -->
+  <meta property="og:image" content="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-08/img-6407.jpg">
+  <meta property="og:image:alt" content="Plazoleta peatonal en una calle de Bogotá con jardineras y círculos de colores pintados en el pavimento">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La calle nos conecta | Secretaría de Movilidad">
+  <meta name="twitter:description" content="Conoce los urbanismos tácticos y barrios vitales que transforman las calles de Bogotá. Explora el mapa y descubre las intervenciones.">
+  <meta name="twitter:image" content="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-08/img-6407.jpg">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <script>
+    /* ===== RUTAS DE IMÁGENES (un solo lugar para cambiar entre local y producción) =====
+       - Producción: todo vive en LCN_ASSETS_BASE (carpeta plana de Drupal, nombres en minúscula,
+         salvo el logo que conserva img_3539.PNG).
+       - Local (npm run dev / archivo abierto): se usa ./assets/ con subcarpetas. Se activa solo
+         en localhost; para forzarlo cambiar LCN_FORCE a 'local' o 'prod'. */
+    var LCN_ASSETS_BASE = 'https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-08/';
+    var LCN_LOCAL_BASE = './assets/';
+    var LCN_FORCE = ''; /* '' = automático | 'local' | 'prod' */
+    var LCN_FILES = {
+      'logo':        { local: 'logo-la-calle-nos-conecta.png', prod: 'img_3539.PNG' },
+      'img-6407':    { local: 'banner/img-6407.jpg', prod: 'img-6407.jpg', w: 1920, h: 1280, alt: 'Plazoleta peatonal en una calle de Bogotá con jardineras, bloques de concreto y círculos de colores pintados en el pavimento.' },
+      'dji-0075-2':  { local: 'banner/dji-0075-2.jpg', prod: 'dji-0075-2.jpg', w: 1920, h: 1080, alt: 'Vista aérea de un cruce de calles de Bogotá con pavimento pintado de colores y cebras peatonales.' },
+      'img-0651':    { local: 'fotos-generales/img-0651.jpg', prod: 'img-0651.jpg', w: 1920, h: 1280, alt: 'Una persona en bicicleta y una peatona cruzan una calle con figuras pintadas en rojo y amarillo y bloques de concreto que protegen el espacio peatonal.' },
+      'dji-0303':    { local: 'fotos-generales/dji-0303.jpg', prod: 'dji-0303.jpg', w: 1920, h: 1080, alt: 'Vista aérea de una intersección en Bogotá con una plazoleta peatonal pintada de azul y amarillo y rodeada de materas.' },
+      'dji-0033':    { local: 'fotos-generales/dji-0033.jpg', prod: 'dji-0033.jpg', w: 1920, h: 1080, alt: 'Pavimento de una plazoleta con figuras geométricas azules, rojas y amarillas, y personas caminando al fondo.' },
+      'img-6134':    { local: 'fotos-generales/img-6134.jpg', prod: 'img-6134.jpg', w: 1920, h: 1280, alt: 'Calle de un barrio de Bogotá con cubos de colores, materas, círculos pintados en el pavimento y un bus azul al lado.' }
+    };
+    /* Banner activo. Opciones: 'img-6407' (sugerida) o 'dji-0075-2' (segunda opción). */
+    var LCN_HERO = 'img-6407';
+    var LCN_LOCAL = LCN_FORCE ? LCN_FORCE === 'local' : /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+    function lcnAsset(key) { var f = LCN_FILES[key]; return (LCN_LOCAL ? LCN_LOCAL_BASE + f.local : LCN_ASSETS_BASE + f.prod); }
+    function lcnImg(img) { /* completa src, width, height y alt de un <img data-asset="clave"> */
+      var k = img.getAttribute('data-asset'); if (k === 'hero') k = LCN_HERO; var f = LCN_FILES[k]; if (!f) return;
+      img.src = lcnAsset(k); if (f.w) { img.width = f.w; img.height = f.h; } if (f.alt && !img.hasAttribute('alt')) img.alt = f.alt;
+    }
+    document.documentElement.className += ' lcn-js';
+    (function () { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = lcnAsset(LCN_HERO); l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); })();
+  </script>
+
+  <style>
+/* =========================================================
+   LA CALLE NOS CONECTA — estilos (todo bajo .lcn para no chocar con el tema de Drupal)
+   Paleta de la identidad: #fed100 #00a5f5 #ff2746 #00cd00 #395a71 #00b347 #a09e95
+   ========================================================= */
+.lcn{
+  --lcn-font:'Montserrat','Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --y:#fed100;--b:#00a5f5;--r:#ff2746;--g:#00cd00;--pet:#395a71;--gd:#00b347;--gray:#a09e95;
+  --ink:#16222c;--ink2:#3b4a57;--paper:#f6f4ee;--line:#e1ddd2;--white:#fff;
+  --radius:18px;--shadow:0 10px 30px rgba(22,34,44,.14);
+  font-family:var(--lcn-font);color:var(--ink);line-height:1.6;font-size:1rem;
+  -webkit-text-size-adjust:100%;overflow-x:clip;
+}
+.lcn *,.lcn *::before,.lcn *::after{box-sizing:border-box}
+.lcn img{max-width:100%;height:auto}
+.lcn h1,.lcn h2,.lcn h3,.lcn h4{font-family:var(--lcn-font);line-height:1.12;margin:0;color:inherit;letter-spacing:-.01em}
+.lcn p{margin:0 0 1rem}
+.lcn a{color:var(--pet)}
+.lcn :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--y);border-radius:6px}
+.lcn .sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lcn-skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--y);color:var(--ink);font-weight:800;padding:.7rem 1rem;border-radius:10px;text-decoration:none;transition:top .15s}
+.lcn-skip:focus{top:10px}
+html.lcn-lock{overflow:hidden}
+
+/* Estructura de sección */
+.lcn-sec{padding:clamp(3rem,7vw,6rem) 0;position:relative;scroll-margin-top:72px}
+.lcn-wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 1.25rem}
+.lcn-kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;background:var(--y);color:var(--ink);padding:.3rem .8rem;border-radius:99px;margin-bottom:.9rem}
+.lcn-h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin-bottom:1rem}
+.lcn-lead{font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--ink2);max-width:62ch}
+.lcn-btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--lcn-font);font-weight:800;font-size:1rem;background:var(--y);color:var(--ink)!important;border:3px solid var(--ink);border-radius:99px;padding:.8rem 1.5rem;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;min-height:48px}
+.lcn-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.lcn-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.lcn-btn--ghost{background:#fff}
+.lcn-btn--blue{background:var(--b)}
+
+/* Aparición suave */
+.lcn-js .lcn-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.lcn-js .lcn-reveal.is-in{opacity:1;transform:none}
+
+/* Línea de calle (divisor animado) */
+.lcn-road{height:22px;background:var(--ink);position:relative;overflow:hidden}
+.lcn-road::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--y) 0 36px,transparent 36px 72px);background-size:72px 4px;animation:lcn-road 1.6s linear infinite}
+@keyframes lcn-road{to{background-position:-72px 0}}
+
+/* ---------- Encabezado ---------- */
+.lcn-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.lcn-header__in{display:flex;align-items:center;gap:1rem;max-width:1180px;margin:0 auto;padding:.5rem 1.25rem;min-height:64px}
+.lcn-brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+.lcn-brand img{display:block;height:40px;width:auto}
+.lcn-brand .lcn-brand__lcn{height:46px;border-left:2px solid var(--line);padding-left:.9rem}
+.lcn-nav{display:none;margin-left:auto;gap:.2rem}
+.lcn-nav a{font-weight:700;font-size:.9rem;text-decoration:none;color:var(--ink);padding:.55rem .8rem;border-radius:99px}
+.lcn-nav a:hover{background:var(--paper)}
+.lcn-nav a.is-active{background:var(--y)}
+.lcn-burger{margin-left:auto;width:48px;height:48px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:grid;place-content:center;gap:5px;cursor:pointer}
+.lcn-burger span{display:block;width:22px;height:3px;background:var(--ink);border-radius:2px}
+.lcn-header.is-open .lcn-nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;padding:.75rem 1.25rem 1.25rem;border-bottom:3px solid var(--y);box-shadow:var(--shadow)}
+.lcn-header.is-open .lcn-nav a{padding:.8rem 1rem}
+@media (min-width:992px){.lcn-nav{display:flex}.lcn-burger{display:none}}
+
+/* ---------- Banner ---------- */
+.lcn-hero{position:relative;color:#fff;background:var(--pet);min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden}
+.lcn-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lcn-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,34,44,.15) 0%,rgba(22,34,44,.55) 45%,rgba(22,34,44,.92) 100%)}
+.lcn-hero__in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:6rem 1.25rem 3.5rem;display:grid;gap:1.5rem;align-items:end}
+.lcn-hero h1{font-weight:900;font-size:clamp(2.7rem,10.5vw,6.6rem);line-height:.95;text-transform:none}
+.lcn-hero h1 span{display:block}
+.lcn-hero h1 .y{color:var(--y)}
+.lcn-hero p.lcn-hero__lead{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:46ch;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.lcn-hero .lcn-kicker{background:var(--y)}
+.lcn-hero__badge{display:none}
+.lcn-hero__credit{position:absolute;z-index:3;right:.8rem;bottom:.5rem;font-size:.72rem;color:#fff;background:rgba(0,0,0,.45);padding:.15rem .5rem;border-radius:6px}
+.lcn-hero__pop{display:none}
+@media (min-width:992px){
+  .lcn-hero__in{grid-template-columns:1.4fr .8fr;padding-bottom:5rem}
+  .lcn-hero__badge{display:block;justify-self:end;background:#fff;border-radius:50%;padding:1.4rem;width:min(340px,100%);aspect-ratio:1;box-shadow:var(--shadow);transform:rotate(-4deg);animation:lcn-float 6s ease-in-out infinite}
+  .lcn-hero__badge img{width:100%;height:100%;object-fit:contain;display:block}
+}
+@keyframes lcn-float{50%{transform:rotate(2deg) translateY(-10px)}}
+
+/* ---------- Cifras ---------- */
+.lcn-stats{background:var(--y);padding:0}
+.lcn-stats ul{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:1fr 1fr}
+.lcn-stat{padding:1.6rem 1.1rem;border-bottom:3px solid var(--ink);border-right:3px solid var(--ink);display:flex;flex-direction:column;gap:.3rem}
+.lcn-stat:nth-child(2n){border-right:0}
+.lcn-stat:nth-last-child(-n+2){border-bottom:0}
+.lcn-stat__n{font-weight:900;font-size:clamp(3rem,13vw,5.4rem);line-height:.95;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.lcn-stat__t{font-weight:700;font-size:clamp(.9rem,2.4vw,1.05rem);line-height:1.3;max-width:24ch}
+@media (min-width:992px){
+  .lcn-stats ul{grid-template-columns:repeat(4,1fr)}
+  .lcn-stat{border-bottom:0;border-right:3px solid var(--ink);padding:2.2rem 1.6rem}
+  .lcn-stat:nth-child(2n){border-right:3px solid var(--ink)}
+  .lcn-stat:last-child{border-right:0}
+}
+
+/* ---------- Qué son ---------- */
+.lcn-what{background:#fff}
+.lcn-what__grid{display:grid;gap:3rem}
+.lcn-what__item{display:grid;gap:1.4rem;align-items:center}
+.lcn-fig{margin:0;position:relative}
+.lcn-fig img{display:block;width:100%;height:auto;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;background:var(--paper)}
+.lcn-fig figcaption{font-size:.78rem;color:var(--ink2);margin-top:.4rem}
+.lcn-fig::before{content:"";position:absolute;inset:14px -10px -10px 14px;border-radius:var(--radius);background:var(--c,var(--y));z-index:0}
+.lcn-fig img,.lcn-fig figcaption{position:relative;z-index:1}
+.lcn-what h3{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900;margin-bottom:1rem}
+@media (min-width:900px){
+  .lcn-what__item{grid-template-columns:1fr 1fr;gap:3.5rem}
+  .lcn-what__item:nth-child(even) .lcn-fig{order:2}
+}
+
+/* ---------- Cómo ---------- */
+.lcn-how{background:var(--pet);color:#fff;overflow:hidden}
+.lcn-how .lcn-h2{color:#fff}
+.lcn-how__grid{display:grid;gap:1.1rem;margin-top:2rem;counter-reset:how}
+.lcn-how__card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:1.6rem 1.4rem 1.6rem;position:relative;border-top:10px solid var(--c)}
+.lcn-how__card::before{counter-increment:how;content:"0" counter(how);position:absolute;right:1rem;top:.4rem;font-weight:900;font-size:3.4rem;color:rgba(22,34,44,.08)}
+.lcn-how__card h3{font-size:1.35rem;font-weight:800;margin-bottom:.7rem;padding-right:3rem}
+.lcn-how__card p{margin:0;color:var(--ink2)}
+.lcn-how__ic{width:52px;height:52px;border-radius:14px;background:var(--c);display:grid;place-content:center;margin-bottom:1rem}
+.lcn-how__ic svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:768px){.lcn-how__grid{grid-template-columns:repeat(3,1fr);gap:1.4rem}}
+
+/* ---------- Mapa y filtro ---------- */
+.lcn-explore{background:var(--paper)}
+.lcn-explore__head{display:grid;gap:1rem;margin-bottom:2.2rem}
+.lcn-types__title{margin-top:3rem}
+.lcn-types{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.lcn-type{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;text-align:left;font-family:var(--lcn-font);font-weight:800;font-size:.92rem;line-height:1.2;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:.8rem .8rem .7rem;cursor:pointer;min-height:92px;transition:transform .15s,background .15s,box-shadow .15s;position:relative;box-shadow:3px 3px 0 var(--c,var(--ink))}
+.lcn-type:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--c,var(--ink))}
+.lcn-type[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--c)}
+.lcn-type__n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--c);color:var(--ink);font-size:.72rem;font-weight:900}
+.lcn-type__c{font-weight:600;font-size:.78rem;opacity:.85;margin-top:auto}
+.lcn-type--all{--c:var(--ink)}
+@media (min-width:768px){.lcn-types{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.lcn-types{grid-template-columns:repeat(5,1fr)}}
+.lcn-preview{margin-top:1.1rem;background:#fff;border:3px dashed var(--ink);border-radius:14px;padding:1rem 1.2rem;min-height:84px;border-left:12px solid var(--c,var(--y))}
+.lcn-preview strong{display:block;font-weight:900;margin-bottom:.2rem}
+.lcn-preview p{margin:0 0 .3rem;color:var(--ink2);font-size:.95rem}
+.lcn-preview small{color:var(--ink2);font-size:.82rem}
+
+.lcn-bar{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:center;margin:2.2rem 0 1rem;padding:1rem;background:#fff;border:3px solid var(--ink);border-radius:16px}
+.lcn-count{font-weight:800;margin:0;flex:1 1 220px}
+.lcn-count b{font-size:1.6rem;font-weight:900}
+.lcn-search{flex:1 1 240px;position:relative}
+.lcn-search input{width:100%;font-family:var(--lcn-font);font-size:1rem;border:2px solid var(--ink);border-radius:99px;padding:.65rem 1rem;min-height:46px;background:#fff;color:var(--ink)}
+.lcn-search input::placeholder{color:#5a6772}
+.lcn-small{font-family:var(--lcn-font);font-weight:700;font-size:.9rem;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:.55rem 1rem;min-height:46px;cursor:pointer;color:var(--ink)}
+.lcn-small:hover{background:var(--y)}
+.lcn-viewtoggle{display:flex;border:3px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:1rem;background:#fff}
+.lcn-viewtoggle button{flex:1;font-family:var(--lcn-font);font-weight:800;font-size:1rem;padding:.7rem 1rem;border:0;background:#fff;color:var(--ink);cursor:pointer;min-height:48px}
+.lcn-viewtoggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.lcn-split{display:grid;gap:1rem}
+.lcn-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;align-content:start}
+.lcn-card{position:relative;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:1rem 1rem 1rem 1.2rem;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.lcn-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c)}
+.lcn-card:hover,.lcn-card.is-hl{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--c)}
+.lcn-card__tag{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:.15rem;padding-left:.35rem}
+.lcn-card h3{font-size:1.15rem;font-weight:900;padding-left:.35rem;margin-bottom:.2rem}
+.lcn-card__btn{all:unset;cursor:pointer;display:inline}
+.lcn-card__btn::after{content:"";position:absolute;inset:0;z-index:1}
+.lcn-card__btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lcn-card:focus-within{box-shadow:0 0 0 4px var(--y),5px 5px 0 var(--c)}
+.lcn-card__meta{font-size:.88rem;color:var(--ink2);padding-left:.35rem;margin:0}
+.lcn-card__fig{font-weight:800;font-size:.95rem;padding-left:.35rem;margin:.5rem 0 0}
+.lcn-card__n{position:absolute;right:.8rem;top:.2rem;font-weight:900;font-size:2.4rem;color:rgba(22,34,44,.09);pointer-events:none}
+.lcn-mapbox{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#dfe7ec;min-height:420px}
+#lcn-map{position:absolute;inset:0}
+.lcn-mapbox__msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;color:var(--ink2);font-weight:700;z-index:1;pointer-events:none}
+.lcn-mapbox.is-ready .lcn-mapbox__msg{display:none}
+.lcn-mapbox__alert{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;z-index:1000;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:.8rem 1rem;font-weight:700}
+.lcn-mapbox__alert[hidden]{display:none}
+.lcn-mapbox__alert p{margin:0 0 .6rem}
+.lcn-mapbox__alert button{font-family:var(--lcn-font);font-weight:800;font-size:1rem;min-height:48px;padding:.5rem 1.1rem;border:3px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;cursor:pointer}
+.lcn .leaflet-container img,.lcn .leaflet-container svg{max-width:none!important;max-height:none!important}
+.lcn .leaflet-container{z-index:0;line-height:normal}
+.lcn-split[data-view="lista"] .lcn-mapbox{display:none}
+.lcn-split[data-view="mapa"] .lcn-list{display:none}
+.lcn-split[data-view="mapa"] .lcn-mapbox{min-height:68vh}
+@media (min-width:992px){
+  .lcn-viewtoggle{display:none}
+  .lcn-split{grid-template-columns:minmax(300px,.85fr) 1.4fr;gap:1.4rem;align-items:start}
+  .lcn-split[data-view] .lcn-list{display:grid;max-height:min(78vh,720px);overflow:auto;padding:4px 8px 8px 4px;margin:-4px}
+  .lcn-split[data-view] .lcn-mapbox{display:block;position:sticky;top:84px;min-height:0;height:min(78vh,720px)}
+}
+/* Pines del mapa */
+.lcn-pin{background:none!important;border:0!important}
+.lcn-pin span{display:grid;place-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:7px solid var(--c);color:var(--ink);font:900 .72rem/1 var(--lcn-font,sans-serif);box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .15s}
+.lcn-pin.is-hl span,.lcn-pin:hover span{transform:scale(1.35)}
+.leaflet-container{font-family:inherit}
+.leaflet-container a{color:#0b5a85}
+
+/* ---------- Videos ---------- */
+.lcn-video{background:var(--ink);color:#fff;overflow:hidden}
+.lcn-video .lcn-h2{color:#fff}
+.lcn-car{position:relative;margin-top:1.8rem}
+.lcn-car__track{list-style:none;margin:0;padding:.5rem 1.25rem 1rem;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.lcn-car__slide{flex:0 0 min(86%,520px);scroll-snap-align:center}
+.lcn-car__frame{aspect-ratio:16/9;border:3px dashed var(--y);border-radius:var(--radius);display:grid;place-content:center;text-align:center;gap:.6rem;padding:1rem;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px);color:#fff;font-weight:700}
+.lcn-car__frame svg{width:54px;height:54px;margin:0 auto;fill:var(--y)}
+.lcn-car__frame iframe{width:100%;height:100%;border:0;border-radius:calc(var(--radius) - 4px)}
+.lcn-car__ctl{display:flex;gap:.6rem;margin-top:.8rem}
+.lcn-car__ctl button{width:52px;height:52px;border-radius:50%;border:3px solid var(--y);background:transparent;color:var(--y);font-size:1.4rem;font-weight:900;cursor:pointer}
+.lcn-car__ctl button:hover{background:var(--y);color:var(--ink)}
+.lcn-video :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--b)}
+
+/* ---------- Preguntas frecuentes ---------- */
+.lcn-faq{background:#fff}
+.lcn-faq__list{margin-top:1.6rem;display:grid;gap:.8rem;max-width:860px}
+.lcn-faq details{border:3px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden}
+.lcn-faq summary{list-style:none;cursor:pointer;font-weight:800;font-size:1.05rem;padding:1.1rem 3.6rem 1.1rem 1.2rem;position:relative;min-height:56px;display:flex;align-items:center}
+.lcn-faq summary::-webkit-details-marker{display:none}
+.lcn-faq summary::after{content:"+";position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-content:center;font-size:1.4rem;font-weight:900;line-height:1;transition:transform .2s}
+.lcn-faq details[open] summary{background:var(--paper);border-bottom:3px solid var(--ink)}
+.lcn-faq details[open] summary::after{content:"\2212";background:var(--b)}
+.lcn-faq__body{padding:1rem 1.2rem .4rem;color:var(--ink2)}
+
+/* ---------- Pie ---------- */
+.lcn-footer{background:var(--ink);color:#fff;padding:3rem 0 1.6rem}
+.lcn-footer a{color:#fff}
+.lcn-footer__top{display:grid;gap:1.6rem;align-items:center}
+.lcn-footer__brand img{height:54px;width:auto;display:block;background:#fff;border-radius:10px;padding:.4rem .7rem}
+.lcn-footer__links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.lcn-footer__links a{font-weight:600;text-decoration:none;padding:.5rem 0;display:inline-block}
+.lcn-footer__links a:hover{text-decoration:underline}
+.lcn-social{display:flex;gap:.7rem}
+.lcn-social a{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:grid;place-content:center}
+.lcn-social a:hover{background:var(--y);color:var(--ink);border-color:var(--y)}
+.lcn-footer__bottom{border-top:1px solid rgba(255,255,255,.25);margin-top:1.8rem;padding-top:1.2rem;font-size:.9rem}
+.lcn-footer__bottom p{margin:0 0 .3rem}
+@media (min-width:992px){.lcn-footer__top{grid-template-columns:auto 1fr auto;gap:2.4rem}}
+.lcn-footer :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--b)}
+
+/* ---------- Ficha (diálogo / hoja inferior) ---------- */
+.lcn-ficha{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink);font-family:var(--lcn-font);overflow:hidden}
+.lcn-ficha:not([open]){display:none}
+.lcn-ficha::backdrop{background:rgba(22,34,44,.72)}
+.lcn-ficha__panel{position:absolute;inset:0;background:#fff;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:lcn-sheet .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes lcn-sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes lcn-pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.lcn-ficha__close{position:sticky;top:.6rem;float:right;margin:.6rem .6rem 0 0;z-index:5;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--y);color:var(--ink);font-size:1.5rem;font-weight:900;cursor:pointer;line-height:1;display:grid;place-content:center}
+.lcn-ficha__close:hover{background:#fff}
+.lcn-f__head{padding:1.4rem 1.25rem 1.2rem;border-bottom:10px solid var(--c);background:var(--paper)}
+.lcn-f__head .tag{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem}
+.lcn-f__head .tag i{font-style:normal;width:26px;height:26px;border-radius:50%;border:6px solid var(--c);background:#fff;display:grid;place-content:center;font-size:.65rem}
+.lcn-f__head h2{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:900;padding-right:3.4rem;margin-bottom:.5rem}
+.lcn-f__head dl{display:grid;gap:.15rem 1rem;margin:.8rem 0 0;font-size:.95rem}
+.lcn-f__head dt{font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.lcn-f__head dd{margin:0 0 .4rem}
+.lcn-f__body{padding:1.4rem 1.25rem 2.4rem;display:grid;gap:2rem}
+.lcn-f__body h3{font-size:1.25rem;font-weight:900;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+.lcn-f__body h3::before{content:"";width:14px;height:14px;background:var(--c);border-radius:4px;flex:none}
+.lcn-f__cols{display:grid;gap:1rem}
+.lcn-f__box{border:3px solid var(--ink);border-radius:14px;padding:1rem 1.1rem;background:#fff}
+.lcn-f__box h4{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;margin-bottom:.5rem}
+.lcn-f__box.antes{background:#fff4f5}
+.lcn-f__box.despues{background:#effbf3}
+.lcn-f__box p:last-child,.lcn-f__body p:last-child{margin-bottom:0}
+.lcn-f__figs{display:flex;flex-wrap:wrap;gap:1rem}
+.lcn-f__fig{flex:1 1 200px;background:var(--y);border:3px solid var(--ink);border-radius:14px;padding:1rem}
+.lcn-f__fig b{display:block;font-weight:900;font-size:clamp(2rem,8vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
+.lcn-f__fig span{font-weight:700;font-size:.95rem;display:block;margin-top:.3rem}
+.lcn-f__docs{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+@media (min-width:768px){.lcn-f__cols.two{grid-template-columns:1fr 1fr}}
+@media (min-width:992px){
+  .lcn-ficha{display:none}
+  .lcn-ficha[open]{display:grid;place-items:center}
+  .lcn-ficha__panel{position:relative;inset:auto;width:min(960px,94vw);height:min(90vh,900px);border-radius:24px;border:3px solid var(--ink);animation:lcn-pop .3s ease}
+  .lcn-f__head,.lcn-f__body{padding-left:2.4rem;padding-right:2.4rem}
+  .lcn-f__head{padding-top:2rem}
+}
+/* Comparador antes/después */
+.lcn-cmp{position:relative;aspect-ratio:16/10;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);--pos:50%;touch-action:pan-y;user-select:none}
+.lcn-cmp__layer{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;color:var(--ink2);padding:1rem}
+.lcn-cmp__layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.lcn-cmp__before{background:repeating-linear-gradient(135deg,#ffe7ea 0 16px,#fff3f4 16px 32px);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.lcn-cmp__after{background:repeating-linear-gradient(135deg,#dcf7e5 0 16px,#effbf3 16px 32px)}
+.lcn-cmp__layer small{display:block;font-weight:600;font-size:.8rem;margin-top:.2rem}
+.lcn-cmp__lab{position:absolute;top:.6rem;z-index:3;background:var(--ink);color:#fff;font-weight:800;font-size:.75rem;padding:.2rem .7rem;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+.lcn-cmp__lab.a{left:.6rem}.lcn-cmp__lab.d{right:.6rem}
+.lcn-cmp__handle{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;background:#fff;box-shadow:0 0 0 2px var(--ink);z-index:2;transform:translateX(-50%);pointer-events:none}
+.lcn-cmp__handle::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--y);border:3px solid var(--ink);display:grid;place-content:center;font-weight:900;font-size:1.2rem}
+.lcn-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;-webkit-appearance:none;appearance:none}
+.lcn-cmp:focus-within{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--y)}
+.lcn-cmp:focus-within .lcn-cmp__handle::after{background:#fff}
+.lcn-f__credit{font-size:.8rem;color:var(--ink2);margin:.5rem 0 0}
+
+@media (prefers-reduced-motion:reduce){
+  .lcn *,.lcn *::before,.lcn *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .lcn-js .lcn-reveal{opacity:1;transform:none}
+  .lcn-ficha__panel{animation:none!important}
+}
+  </style>
+</head>
+<body>
+<div class="lcn" id="lcn">
+<a class="lcn-skip" href="#lcn-main">Ir al contenido principal</a>
+
+<!-- ENCABEZADO -->
+<header class="lcn-header" id="lcn-header">
+  <div class="lcn-header__in">
+    <a class="lcn-brand" href="/sitio/la-calle-nos-conecta" aria-label="La calle nos conecta, ir al inicio">
+      <img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-05-20/logo.png" alt="Alcaldía Mayor de Bogotá D.C. y Secretaría de Movilidad" width="180" height="40" decoding="async">
+      <img class="lcn-brand__lcn" data-asset="logo" alt="Logo La calle nos conecta" width="955" height="655" decoding="async">
+    </a>
+    <nav class="lcn-nav" id="lcn-nav" aria-label="Navegación principal">
+      <a href="#que-son">¿Qué son?</a>
+      <a href="#como">¿Cómo?</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#tipos">Tipos</a>
+      <a href="#videos">Videos</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+    </nav>
+    <button class="lcn-burger" id="lcn-burger" type="button" aria-controls="lcn-nav" aria-expanded="false" aria-label="Abrir menú principal"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="lcn-main">
+
+<!-- 1. BANNER -->
+<section class="lcn-hero" id="inicio" aria-labelledby="lcn-h1">
+  <img class="lcn-hero__img" data-asset="hero" fetchpriority="high" decoding="async" alt="">
+  <script>lcnImg(document.currentScript.previousElementSibling);(function(i){i.alt=LCN_FILES[LCN_HERO].alt;})(document.currentScript.previousElementSibling);</script>
+  <div class="lcn-hero__in">
+    <div>
+      <p class="lcn-kicker">Urbanismos tácticos y Barrios Vitales</p>
+      <h1 id="lcn-h1"><span>La calle</span><span class="y">nos conecta</span></h1>
+      <p class="lcn-hero__lead" style="margin-top:1.2rem">En Bogotá estamos transformando las calles de los barrios para que sean más seguras y tengan más espacio para caminar, encontrarnos y disfrutar.</p>
+      <a class="lcn-btn" href="#explorador" id="lcn-cta-hero">Explora el mapa <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="lcn-hero__badge"><img data-asset="logo" alt="Logo La calle nos conecta: dos figuras, una amarilla y una roja, sobre una calle con ciclorruta verde" width="955" height="655" decoding="async"></div>
+  </div>
+  <span class="lcn-hero__credit">Foto: Secretaría Distrital de Movilidad</span>
+</section>
+<div class="lcn-road" aria-hidden="true"></div>
+
+<!-- 2. CIFRAS -->
+<section class="lcn-stats" aria-label="Cifras destacadas">
+  <ul>
+    <li class="lcn-stat lcn-reveal"><span class="lcn-stat__n" aria-hidden="true" data-to="17">17</span><span class="sr-only">17</span><span class="lcn-stat__t">lugares transformados con urbanismo táctico en 9 localidades.</span></li>
+    <!-- TODO (por confirmar): "12 de ellos hechos en esta Administración". Por año, las fichas de 2024 a 2026 suman 11 y con 2023 suman 16. Falta el criterio de "esta Administración". Texto de la matriz, sin cambios. -->
+    <li class="lcn-stat lcn-reveal"><span class="lcn-stat__n" aria-hidden="true" data-to="12">12</span><span class="sr-only">12</span><span class="lcn-stat__t">de ellos hechos en esta Administración.</span></li>
+    <li class="lcn-stat lcn-reveal"><span class="lcn-stat__n" aria-hidden="true" data-to="8">8</span><span class="sr-only">8</span><span class="lcn-stat__t">formas distintas de transformar la calle.</span></li>
+    <li class="lcn-stat lcn-reveal"><span class="lcn-stat__n" aria-hidden="true" data-to="33">33</span><span class="sr-only">33</span><span class="lcn-stat__t">Barrios Vitales proyectados para 2035.</span></li>
+  </ul>
+</section>
+
+<!-- 3. ¿QUÉ SON? -->
+<section class="lcn-sec lcn-what" id="que-son" aria-labelledby="lcn-h-que">
+  <div class="lcn-wrap">
+    <h2 class="lcn-h2 sr-only" id="lcn-h-que">¿Qué son los urbanismos tácticos y los Barrios Vitales?</h2>
+    <div class="lcn-what__grid">
+      <article class="lcn-what__item lcn-reveal">
+        <figure class="lcn-fig" style="--c:var(--y)">
+          <img data-asset="img-0651" loading="lazy" decoding="async" alt="">
+          <figcaption>Foto: Secretaría Distrital de Movilidad</figcaption>
+        </figure>
+        <div>
+          <h3>¿Qué son los urbanismos tácticos?</h3>
+          <p>Son cambios rápidos en la calle, hechos con pintura, materas, bancas, señales y nuevos diseños. Con ellos ganamos espacio para quienes caminan y van en bicicleta, hacemos que los vehículos bajen la velocidad y creamos lugares para encontrarnos.</p>
+          <p>Como se hacen rápido y a escala de barrio, nos permiten probar los cambios, ver cómo funcionan y escuchar a la comunidad. Si dan buenos resultados, algunos pueden convertirse en obras permanentes.</p>
+        </div>
+      </article>
+      <article class="lcn-what__item lcn-reveal">
+        <figure class="lcn-fig" style="--c:var(--b)">
+          <img data-asset="dji-0303" loading="lazy" decoding="async" alt="">
+          <figcaption>Foto: Secretaría Distrital de Movilidad</figcaption>
+        </figure>
+        <div>
+          <h3>¿Qué son los Barrios Vitales?</h3>
+          <p>Son una estrategia del Plan de Ordenamiento Territorial (POT) Bogotá Reverdece 2022-2035 para mejorar barrios que ya existen. La idea es que en tu barrio sea más fácil y seguro caminar, moverte y tener cerca lo que necesitas en tu día a día.</p>
+          <p>Para lograrlo, usamos el urbanismo táctico: recuperamos espacio público, le damos más vida al barrio y reducimos los riesgos que causan la alta velocidad y los siniestros viales.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ¿CÓMO? -->
+<section class="lcn-sec lcn-how" id="como" aria-labelledby="lcn-h-como">
+  <div class="lcn-wrap">
+    <h2 class="lcn-h2 lcn-reveal" id="lcn-h-como">¿Cómo cambia la calle?</h2>
+    <div class="lcn-how__grid">
+      <article class="lcn-how__card lcn-reveal" style="--c:var(--y)">
+        <div class="lcn-how__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20v-6a6 6 0 0 1 12 0v6M12 4V2M4.5 8.5 3 7M19.5 8.5 21 7"/></svg></div>
+        <h3>Más espacio para disfrutar</h3>
+        <p>Reorganizamos la calle para que no sea solo un lugar de paso, sino también un sitio para quedarse, compartir y disfrutar del barrio.</p>
+      </article>
+      <article class="lcn-how__card lcn-reveal" style="--c:var(--b)">
+        <div class="lcn-how__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+        <h3>Calles más seguras</h3>
+        <p>Hacemos cruces seguros, damos más espacio a peatones y ciclistas, y ayudamos a que los vehículos circulen más despacio.</p>
+      </article>
+      <article class="lcn-how__card lcn-reveal" style="--c:var(--g)">
+        <div class="lcn-how__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20v-2a5.5 5.5 0 0 1 11 0v2M14.5 14.2A4.5 4.5 0 0 1 21.5 18v2"/></svg></div>
+        <h3>Más lugares de encuentro</h3>
+        <p>Creamos espacios que acercan a vecinos y vecinas y fortalecen la convivencia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="lcn-road" aria-hidden="true"></div>
+
+<!-- 5 y 6. MAPA + TIPOS (filtro) -->
+<section class="lcn-sec lcn-explore" id="mapa" aria-labelledby="lcn-h-mapa">
+  <div class="lcn-wrap">
+    <div class="lcn-explore__head lcn-reveal">
+      <div>
+        <h2 class="lcn-h2" id="lcn-h-mapa">Explora los urbanismos tácticos de Bogotá</h2>
+        <p class="lcn-lead">Conoce dónde están las intervenciones de urbanismo táctico en Bogotá, identifica las localidades y descubre cómo se transforma el espacio público en los barrios de la ciudad.</p>
+      </div>
+      <div><a class="lcn-btn lcn-btn--blue" href="#explorador">Explora las intervenciones <span aria-hidden="true">↓</span></a></div>
+    </div>
+
+    <div id="tipos" style="scroll-margin-top:84px">
+      <h2 class="lcn-h2 lcn-types__title" id="lcn-h-tipos" style="margin-top:2.4rem">Explora las formas de transformar y conectar la calle</h2>
+      <p class="lcn-lead">Cada barrio tiene características y necesidades particulares. Por eso, las intervenciones se adaptan a las condiciones de cada entorno y buscan mejorar el uso y aprovechamiento del espacio público.</p>
+      <ul class="lcn-types" id="lcn-types" aria-labelledby="lcn-h-tipos"></ul>
+      <div class="lcn-preview" id="lcn-preview"></div>
+    </div>
+
+    <div id="explorador" style="scroll-margin-top:84px">
+      <div class="lcn-bar" role="group" aria-label="Filtros y búsqueda de intervenciones">
+        <p class="lcn-count" id="lcn-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="lcn-search"><label class="sr-only" for="lcn-q">Buscar por nombre, barrio o localidad</label><input id="lcn-q" type="search" placeholder="Buscar por nombre, barrio o localidad" autocomplete="off"></div>
+        <button class="lcn-small" type="button" id="lcn-clear">Ver todas</button>
+        <button class="lcn-small" type="button" id="lcn-random">🎲 Abrir una al azar</button>
+      </div>
+
+      <div class="lcn-viewtoggle d-lg-none" role="group" aria-label="Cambiar vista entre lista y mapa">
+        <button type="button" data-view="lista" aria-pressed="true">Lista</button>
+        <button type="button" data-view="mapa" aria-pressed="false">Mapa</button>
+      </div>
+
+      <div class="lcn-split" id="lcn-split" data-view="lista">
+        <ul class="lcn-list" id="lcn-list" aria-label="Lista de intervenciones"></ul>
+        <div class="lcn-mapbox" id="lcn-mapbox">
+          <div id="lcn-map" role="region" aria-label="Mapa de Bogotá con un punto por cada intervención de urbanismo táctico. Cada punto abre la ficha de la intervención. La lista de intervenciones ofrece la misma información."></div>
+          <p class="lcn-mapbox__msg" id="lcn-mapmsg">Cargando mapa…</p>
+          <div class="lcn-mapbox__alert" id="lcn-mapalert" role="status" hidden><p>No se pudo mostrar el mapa en este momento. La información de las 17 intervenciones sigue disponible en la lista.</p><button type="button" id="lcn-maplist">Ver la lista de intervenciones</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VIDEOS -->
+<!-- TODO: videos pendientes de producción (matriz: "N/A. Pendiente producción de videos. Dejar espacio."). Para agregar uno, añadir su dirección de inserción a LCN_VIDEOS en el script. -->
+<section class="lcn-sec lcn-video" id="videos" aria-labelledby="lcn-h-video">
+  <div class="lcn-wrap">
+    <h2 class="lcn-h2 lcn-reveal" id="lcn-h-video">La calle en video</h2>
+  </div>
+  <div class="lcn-car lcn-wrap" role="group" aria-roledescription="carrusel" aria-label="Carrusel de videos">
+    <ul class="lcn-car__track" id="lcn-car-track" tabindex="0" aria-label="Videos. Desplázate con las flechas del teclado o con los botones."></ul>
+    <div class="lcn-car__ctl">
+      <button type="button" id="lcn-car-prev" aria-label="Video anterior">←</button>
+      <button type="button" id="lcn-car-next" aria-label="Video siguiente">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PREGUNTAS FRECUENTES -->
+<section class="lcn-sec lcn-faq" id="preguntas" aria-labelledby="lcn-h-faq">
+  <div class="lcn-wrap">
+    <h2 class="lcn-h2 lcn-reveal" id="lcn-h-faq">Preguntas frecuentes</h2>
+    <div class="lcn-faq__list lcn-reveal">
+      <details name="lcn-faq">
+        <summary>¿Las intervenciones de urbanismo táctico son temporales o permanentes?</summary>
+        <div class="lcn-faq__body">
+          <p>El urbanismo táctico permite probar cambios en el espacio público mediante intervenciones de rápida implementación. Esto facilita evaluar su funcionamiento, analizar sus resultados y recoger las percepciones de la comunidad.</p>
+          <p>De acuerdo con los resultados del seguimiento y las evaluaciones técnicas, algunas intervenciones pueden avanzar hacia una transformación permanente mediante obras civiles.</p>
+        </div>
+      </details>
+      <details name="lcn-faq">
+        <summary>¿Cómo participa la comunidad en los urbanismos tácticos y Barrios Vitales?</summary>
+        <div class="lcn-faq__body">
+          <p>La participación de la comunidad es fundamental para conocer las necesidades de cada territorio y acompañar los procesos de transformación.</p>
+          <p>Por eso, se desarrollan recorridos territoriales, encuestas de percepción, jornadas de diseño participativo y espacios de diálogo en los que la Administración distrital escucha las propuestas de quienes viven y trabajan en los sectores intervenidos.</p>
+        </div>
+      </details>
+      <details name="lcn-faq">
+        <summary>¿Quién cuida los urbanismos tácticos implementados?</summary>
+        <div class="lcn-faq__body">
+          <p>La Secretaría Distrital de Movilidad realiza seguimiento a las intervenciones y promueve el uso adecuado y el cuidado del espacio público junto con la comunidad.</p>
+          <p>Iniciativas como "Adopta tu matera" vinculan a vecinos y comerciantes con el cuidado de estos espacios y fortalecen el sentido de pertenencia por los lugares que comparten.</p>
+        </div>
+      </details>
+      <details name="lcn-faq">
+        <summary>¿Por qué se eliminan parqueaderos o se cambian los sentidos de las calles?</summary>
+        <div class="lcn-faq__body">
+          <p>Estas medidas hacen parte de la redistribución del espacio público y vial para mejorar las condiciones de movilidad y seguridad de peatones, ciclistas y demás actores viales.</p>
+          <p>Los cambios también permiten generar espacios para el encuentro y el disfrute de los barrios. Su implementación responde a estudios técnicos y contempla procesos de socialización con la comunidad.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- PIE DE PÁGINA (mismo de la Secretaría de Movilidad que usan los otros landings) -->
+<footer class="lcn-footer">
+  <div class="lcn-wrap">
+    <div class="lcn-footer__top">
+      <div class="lcn-footer__brand">
+        <a href="/sitio/la-calle-nos-conecta" aria-label="Ir al inicio">
+          <img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-05-20/logo.png" alt="Alcaldía Mayor de Bogotá D.C. y Secretaría de Movilidad" width="180" height="54" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <nav class="lcn-footer__links" aria-label="Enlaces de pie de página">
+        <a href="https://www.movilidadbogota.gov.co/manual-y-politicas-de-seguridad-de-la-informacion">Políticas de privacidad</a>
+        <!-- TODO: el pie de los otros landings trae "Términos y condiciones" con href="#". Falta la dirección real. -->
+        <a href="#">Términos y condiciones</a>
+        <a href="/sitio/la-calle-nos-conecta">Mapa del sitio</a>
+        <a href="https://www.movilidadbogota.gov.co/atencion-servicios/puntos-atencion">Atención a la ciudadanía</a>
+      </nav>
+      <div class="lcn-social" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/SectorMovilidad" aria-label="Facebook" title="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+        <a href="https://twitter.com/SectorMovilidad" aria-label="X" title="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.instagram.com/saboramovilidad" aria-label="Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://www.youtube.com/@SecretariaMovilidadBogota" aria-label="YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+    <div class="lcn-footer__bottom">
+      <p><strong>Secretaría Distrital de Movilidad</strong> · Alcaldía Mayor de Bogotá D.C.</p>
+      <p>Calle 13 # 37-35, Bogotá · Línea de atención: (601) 195</p>
+      <p>Mapa: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Fotos: Secretaría Distrital de Movilidad.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FICHA (diálogo en computador, hoja a pantalla completa en móvil) -->
+<dialog class="lcn-ficha" id="lcn-ficha" aria-modal="true" aria-labelledby="lcn-ficha-title">
+  <div class="lcn-ficha__panel" id="lcn-ficha-panel">
+    <button class="lcn-ficha__close" id="lcn-ficha-close" type="button" aria-label="Cerrar ficha">✕</button>
+    <div id="lcn-ficha-body"></div>
+  </div>
+</dialog>
+</div>
+
+<!-- =====================================================================
+     DATOS DE LAS 17 INTERVENCIONES (fuente: matriz 07, hoja "Detalle por UT").
+     Coordenadas con punto decimal. Tipo normalizado a los 8 nombres del filtro.
+     "fotos" y "docs" quedan listos para completarse cuando lleguen los archivos.
+
+     TODO (puntos abiertos, no inventar respuesta):
+     - Cifra "12 de ellos hechos en esta Administración": por confirmar (11 o 16 según fichas).
+     - id 6 Bochica: "despues" repite el texto de "antes" en la matriz. La ficha muestra solo "Antes" mientras sean idénticos.
+     - id 17 Las Cruces*: la cifra viene cortada ("...intervenido mediante") y el asterisco del nombre no tiene nota.
+     - id 1 San Felipe y id 5: la matriz trae párrafos repetidos en "¿Qué hicimos?" (varias versiones); falta versión final.
+     - fotos (antes/después), textos alternativos, crédito por foto, fuente y fecha de corte de las cifras, enlaces de documentos: pendientes.
+       Al llegar, completar: fotos:{antes:'URL',despues:'URL',altAntes:'...',altDespues:'...'} y docs:[{nombre:'...',url:'...'}].
+     - Fuente de cifras de las fichas 1 a 3 aparece como un nombre de persona en la matriz; no se publica hasta confirmarlo.
+     ===================================================================== -->
+<script>
+window.LCN_DATA = {
+ "tipos": [
+  {
+   "nombre": "Barrios vitales",
+   "color": "#fed100",
+   "desc": "Transformamos zonas completas del barrio: menos velocidad, más espacio para caminar, pedalear y estar."
+  },
+  {
+   "nombre": "Plazoletas",
+   "color": "#00cd00",
+   "desc": "Convertimos esquinas y tramos de calle en plazoletas para sentarse, jugar y encontrarse."
+  },
+  {
+   "nombre": "Refuerzos de carácter peatonal",
+   "color": "#ff2746",
+   "desc": "Le damos prioridad a quien camina en calles donde ya predomina el peatón, con cruces, demarcación y mobiliario."
+  },
+  {
+   "nombre": "Andenes emergentes",
+   "color": "#00a5f5",
+   "desc": "Habilitamos un espacio seguro para caminar donde el andén era estrecho o no existía."
+  },
+  {
+   "nombre": "Intervenciones especiales",
+   "color": "#395a71",
+   "desc": "Intervenciones a la medida, como ciclorrutas seguras en entornos escolares."
+  },
+  {
+   "nombre": "Cambios de uso",
+   "color": "#a09e95",
+   "desc": "Una calle pensada para carros pasa a ser un corredor para la gente y la cultura."
+  },
+  {
+   "nombre": "Circuitos peatonales",
+   "color": "#00b347",
+   "desc": "Conectamos varias calles en un recorrido continuo y seguro para caminar."
+  },
+  {
+   "nombre": "Proyectos estratégicos peatonales",
+   "color": "#16222c",
+   "desc": null
+  }
+ ],
+ "intervenciones": [
+  {
+   "id": 1,
+   "nombre": "Barrio Vital San Felipe",
+   "localidad": "Barrios Unidos",
+   "barrios": "San Felipe y Juan XXIII",
+   "direccion": "Desde Calle 72 hasta Calle 80 entre Carrera 24 y Av Caracas.",
+   "lat": 4.664095,
+   "lng": -74.063439,
+   "tipo": "Barrios vitales",
+   "anio": 2022,
+   "hicimos": [
+    "En San Felipe ejecutamos una transformación integral del espacio público que combinó urbanismo táctico con tráfico calmado, implementando elementos como extensiones de andén, chicanas de reverdecimiento y mobiliario urbano para el encuentro de la ciudadanía.",
+    "Transformamos el espacio público de San Felipe con estrategias de urbanismo táctico y tráfico calmado. Implementamos extensiones de andén, chicanas con elementos de reverdecimiento y mobiliario urbano para crear espacios de encuentro y ampliar las áreas destinadas a peatones.",
+    "Además, integramos componentes artísticos y comunitarios para fortalecer la conectividad local, promover la vida de barrio y desincentivar el tránsito vehicular de paso."
+   ],
+   "antes": [
+    "El uso de las vías locales de San Felipe como rutas alternas para evadir la congestión vehicular generaba tráfico de paso en el barrio. Esta situación aumentaba los riesgos para peatones y ciclistas, los niveles de ruido y contaminación, y el deterioro de las vías y las viviendas, afectando la tranquilidad y la calidad de vida de sus habitantes."
+   ],
+   "despues": [
+    "Implementamos medidas de calmado de tráfico para reducir la velocidad de circulación y desincentivar el tráfico de paso. Así, recuperamos la función residencial de las vías, mejoramos la seguridad vial para peatones y ciclistas y contribuimos a tener un entorno barrial más tranquilo, seguro y habitable."
+   ],
+   "concepto": [
+    "El concepto de diseño del Barrio Vital San Felipe nació de la energía colectiva. Este integra las propuestas de la comunidad, los artistas y galeristas para crear una identidad visual coherente y abierta, con color, formas orgánicas y una sensación de continuidad. El resultado es una propuesta clara que responde a una expresión de la comunidad como una identidad viva, compartida y en evolución."
+   ],
+   "cifras": [
+    {
+     "valor": "1745 m²",
+     "texto": "de nuevo espacio público peatonal"
+    }
+   ],
+   "video": "https://drive.google.com/file/d/1HtP8GbKjfabJWHygX8bUJ3SlIkwN5mW-/view?usp=drive_link",
+   "docs": [],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 2,
+   "nombre": "Porvenir",
+   "localidad": "Bosa",
+   "barrios": "Parcela El Provenir y Osorio X Urbano",
+   "direccion": "Desde Carrera 91H hasta Carrera 92A y Carrera 100, entre la Calle 50 Sur y Calle 54 Sur.",
+   "lat": 4.638973,
+   "lng": -74.186983,
+   "tipo": "Barrios vitales",
+   "anio": 2023,
+   "hicimos": [
+    "Reorganizamos el corredor para mejorar las condiciones de movilidad y seguridad vial. Trasladamos la cicloinfraestructura a la calzada, incorporamos medidas para moderar la velocidad y habilitamos cruces peatonales seguros.",
+    "También implementamos una franja flexible para organizar las actividades comerciales y residenciales, y probamos un esquema de circulación en un único sentido para evaluar su funcionamiento y sus efectos en la movilidad y seguridad del sector."
+   ],
+   "antes": [
+    "La calle 52 sur presentaba problemas de seguridad vial asociados a altas velocidades vehiculares, ausencia de infraestructura peatonal adecuada en el costado sur, estacionamiento y operaciones de cargue y descargue desorganizadas, así como conflictos de circulación derivados de su funcionamiento bidireccional. Estas condiciones afectaban la movilidad segura de estudiantes, habitantes y demás usuarios del sector."
+   ],
+   "despues": [
+    "Mejoramos las condiciones de permanencia y circulación peatonal, fortalecimos la apropiación y el uso del espacio público por parte de la comunidad y contribuimos a organizar las dinámicas de movilidad del sector. Así, fortalecimos la seguridad vial y generamos un entorno más seguro y ordenado para habitantes, cuidadoras, cuidadores y estudiantes."
+   ],
+   "concepto": [
+    "El diseño de Bosa Porvenir está inspirado en la línea de vida de las personas cuidadoras y de quienes reciben cuidado, representando el crecimiento y las transformaciones que experimentamos a lo largo del tiempo los seres humanos. La propuesta invita a reflexionar sobre cómo nuestros roles cambian en las distintas etapas de la vida y cómo el cuidado, entendido como una responsabilidad compartida, nos conecta y fortalece como comunidad."
+   ],
+   "cifras": [
+    {
+     "valor": "3005 m²",
+     "texto": "de espacio exclusivo para peatones"
+    },
+    {
+     "valor": "1 kilómetro",
+     "texto": "de nueva ciclorruta en calzada"
+    }
+   ],
+   "video": "https://drive.google.com/file/d/1klImqUe2ocsSrt-QaXXtY8va85olJdyp/view?usp=drive_link",
+   "docs": [],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 3,
+   "nombre": "San Blas",
+   "localidad": "San Cristóbal",
+   "barrios": "San Blas, San Cristóbal Sur, Velódromo, Santa Ana Sur y Primero de Mayo",
+   "direccion": "Carrera 6 entre Av Primera de Mayo y Calle 11 Sur; Calle 17A Sur entre la Carrera 6 y Carrera 6 Este.",
+   "lat": 4.574818,
+   "lng": -74.087672,
+   "tipo": "Barrios vitales",
+   "anio": 2023,
+   "hicimos": [
+    "Transformamos el espacio público de San Blas mediante estrategias de urbanismo táctico, señalización y rediseño vial. Fortalecimos la conexión entre el CEFE San Blas y su entorno, priorizando los desplazamientos peatonales y los recorridos asociados a la Manzana del Cuidado.",
+    "Recuperamos espacio para caminar, habilitamos áreas de permanencia y encuentro y promovimos condiciones de movilidad más seguras y accesibles para residentes, estudiantes, cuidadoras y demás usuarios del sector."
+   ],
+   "antes": [
+    "La comunidad identificó necesidades relacionadas con la seguridad vial, la accesibilidad a equipamientos y la calidad del espacio público, especialmente para peatones, estudiantes, personas cuidadoras y otros usuarios vulnerables."
+   ],
+   "despues": [
+    "Con la intervención, mejoramos las condiciones de seguridad vial y accesibilidad peatonal, facilitamos la conexión con el CEFE y la Manzana del Cuidado y recuperamos espacio público para el disfrute de la comunidad. Así, promovimos recorridos más seguros, accesibles e incluyentes para quienes transitan y habitan el sector."
+   ],
+   "concepto": [
+    "El diseño rinde homenaje a las mujeres, mediante un lenguaje gráfico inspirado en los tejidos como símbolo de unión, resistencia y construcción colectiva, que se entrelaza con formas y elementos asociados al río. Así, el diseño representa la conexión entre las mujeres, el agua y el territorio."
+   ],
+   "cifras": [
+    {
+     "valor": "2687 m²",
+     "texto": "de espacio público recuperado en puntos críticos para priorizar la movilidad peatonal"
+    }
+   ],
+   "video": "https://drive.google.com/file/d/1UMkA8WUc5CFP2by3yhIieEqAxzwxXOMI/view?usp=drive_link",
+   "docs": [],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 4,
+   "nombre": "Unilago",
+   "localidad": "Chapinero",
+   "barrios": "Lago Gaitán y Espartillal",
+   "direccion": "Calle 77 entre Av. Carrera 15 y Carrera 14.",
+   "lat": 4.663446185,
+   "lng": -74.0580741,
+   "tipo": "Proyectos estratégicos peatonales",
+   "anio": 2023,
+   "hicimos": [
+    "Revitalizamos el espacio público mediante la delimitación de la isleta central con elementos asociados a la seguridad vial, como materas, que permitieron conformar una plazoleta para la permanencia segura de peatones. Además, implementamos acciones de señalización y habilitamos senderos peatonales que conectan este espacio con los andenes aledaños, mejorando la circulación y el acceso al entorno."
+   ],
+   "antes": [
+    "La zona de canalización presentaba altos flujos peatonales que circulaban sobre la calzada y utilizaban el espacio como lugar de permanencia, sin condiciones adecuadas de seguridad. Además, el estacionamiento indebido, los pasos peatonales desconectados de los recorridos naturales y la falta de continuidad entre senderos y rampas dificultaban la movilidad segura, especialmente para personas con movilidad reducida."
+   ],
+   "despues": [
+    "Revitalizamos el espacio público y recuperamos la isleta central como una plazoleta para la permanencia segura de los peatones, delimitándola con elementos de seguridad vial como materas. También mejoramos la conexión con los andenes aledaños mediante señalización y senderos peatonales, facilitando recorridos más seguros, continuos y accesibles."
+   ],
+   "concepto": [
+    "El concepto estético de la plazoleta El Lago integra naturaleza, memoria ancestral e innovación tecnológica, tomando como referente a los Cerros Orientales. Este reinterpreta geometrías inspiradas en los pictogramas muiscas y representa el sol entre las montañas como símbolo de energía y origen de la vida.",
+    "El componente tecnológico se expresa mediante una analogía entre las conexiones de una tarjeta madre y la convergencia de los sistemas naturales, conectando tecnología, territorio y sociedad."
+   ],
+   "cifras": [
+    {
+     "valor": "303 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Unilago",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Unilago",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 5,
+   "nombre": "Teusaquillo",
+   "localidad": "Teusaquillo",
+   "barrios": "Teusaquillo y La Magdalena",
+   "direccion": "Transversal 17A Bis entre Carrera 17 y Calle 37.",
+   "lat": 4.6256033,
+   "lng": -74.0724591,
+   "tipo": "Proyectos estratégicos peatonales",
+   "anio": 2023,
+   "hicimos": [
+    "Delimitamos la zona de sobreancho mediante dispositivos y elementos de seguridad vial, como materas, para conformar una plazoleta que permite la permanencia segura de peatones. Además, generamos senderos peatonales que conectan con los andenes aledaños."
+   ],
+   "antes": [
+    "La zona de sobreancho, demarcada con achurado, era utilizada indebidamente para estacionar y realizar maniobras de adelantamiento a alta velocidad, generando riesgos de choques entre vehículos. Además, el mal estado del andén occidental llevaba a los peatones a transitar por esta zona, aumentando el riesgo de atropellamiento."
+   ],
+   "despues": [
+    "Recuperamos la zona de sobreancho y la adecuamos como una plazoleta para la permanencia segura de los peatones, delimitándola con elementos de seguridad vial como materas. Además, habilitamos senderos peatonales que conectan con los andenes aledaños, favoreciendo recorridos más seguros y continuos."
+   ],
+   "concepto": [
+    "El diseño está inspirado en la arquitectura Neo-Tudor inglesa, característica del barrio, y su tradición artística y musical. La propuesta integra cinco líneas que representan un pentagrama musical y se transforman en figuras triangulares que evocan las cubiertas a dos aguas de las viviendas y el perfil urbano del sector. Sobre esta composición se incorporan notas musicales que resaltan la conexión del lugar con el arte y la creatividad."
+   ],
+   "cifras": [
+    {
+     "valor": "494,5 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Teusaquillo",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Teusaquillo",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 6,
+   "nombre": "Bochica",
+   "localidad": "Engativá",
+   "barrios": "Bochica II",
+   "direccion": "Senderos peatonales ubicados entre la Calle 82, la Av. Carrera 96 y la Av. Calle 80.",
+   "lat": 4.710403603,
+   "lng": -74.10945249,
+   "tipo": "Refuerzos de carácter peatonal",
+   "anio": 2024,
+   "hicimos": [
+    "Demarcamos la zona con estrategias de urbanismo táctico y wayfinding para identificar claramente las zonas peatonales construidas en pavimento asfáltico, mitigar el ingreso de motociclistas y organizar la circulación de peatones y ciclistas que utilizan el mismo recorrido."
+   ],
+   "antes": [
+    "Los senderos peatonales construidos en concreto asfáltico eran invadidos por ciclistas y motociclistas, a pesar de contar con elementos de delimitación y canalización. Esta situación generaba conflictos en la circulación y riesgos de atropellamiento para peatones, especialmente personas con movilidad reducida."
+   ],
+   "despues": [
+    "Los senderos peatonales construidos en concreto asfáltico eran invadidos por ciclistas y motociclistas, a pesar de contar con elementos de delimitación y canalización. Esta situación generaba conflictos en la circulación y riesgos de atropellamiento para peatones, especialmente personas con movilidad reducida."
+   ],
+   "concepto": [
+    "Esta intervención integra elementos estéticos que combinan la mitología muisca con las características arquitectónicas y urbanas del sector. El diseño incorpora elementos como escaleras exteriores, perfiles de manzana y vistas aéreas de la configuración urbana. Se basa en patrones y pictogramas inspirados en las artesanías y símbolos muiscas, reinterpretados para adaptarse al contexto contemporáneo."
+   ],
+   "cifras": [
+    {
+     "valor": "2666 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "Justificación Bochica",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Bochica",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 7,
+   "nombre": "Acevedo Tejada",
+   "localidad": "Teusaquillo",
+   "barrios": "Acevedo Tejada",
+   "direccion": "Calle 29A y Calle 29A Bis entre Carrera 33 y Carrera 33A.",
+   "lat": 4.631461159,
+   "lng": -74.08131509,
+   "tipo": "Proyectos estratégicos peatonales",
+   "anio": 2024,
+   "hicimos": [
+    "Mejoramos las conexiones peatonales sobre la carrera 33, en sentido norte-sur y oriente-occidente, y viceversa, y moderamos la velocidad vehicular en los accesos al barrio por la calle 29A y la 29A Bis. Demarcamos senderos peatonales que reflejan las dinámicas del entorno y habilitamos 198 m² de plazoleta para la permanencia de los usuarios, reduciendo la exposición de los peatones en la vía."
+   ],
+   "antes": [
+    "El sector presentaba condiciones de alta siniestralidad, asociadas a zonas residuales en la calzada y áreas de achurado sin delimitación física, utilizadas para estacionamiento irregular y maniobras indebidas. Estas dinámicas, sumadas a los giros en contravía, los adelantamientos por la derecha y las altas velocidades, generaban riesgos de choques y atropellamientos."
+   ],
+   "despues": [
+    "Mejoramos la seguridad de los desplazamientos peatonales y redujimos los conflictos entre los diferentes actores viales. También disminuimos la exposición de los peatones al tránsito vehicular y generamos condiciones más seguras para la circulación y la permanencia en el sector, contribuyendo a prevenir siniestros viales."
+   ],
+   "concepto": [
+    "El concepto está inspirado en el campus de la Universidad Nacional de Colombia, conocido por sus recorridos que evocan la figura de un búho, símbolo de sabiduría y conocimiento. Las formas geométricas utilizadas en la intervención facilitan la distribución del espacio público, creando áreas peatonales seguras, espacios de reunión y zonas de descanso."
+   ],
+   "cifras": [
+    {
+     "valor": "390 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Acevedo Tejada",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Acevedo Tejada",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 8,
+   "nombre": "San Fernando",
+   "localidad": "Barrios Unidos",
+   "barrios": "San Fernando y San Fernando Occidental",
+   "direccion": "Desde Carrera 58 hasta Carrera 57A, entre Calle 75A Bis y Calle 72A.",
+   "lat": 4.671832771,
+   "lng": -74.07820603,
+   "tipo": "Proyectos estratégicos peatonales",
+   "anio": 2024,
+   "hicimos": [
+    "Acciones de señalización y urbanismo táctico para mejorar la seguridad vial, reconfigurar y revitalizar este espacio público. A partir de estos nuevos espacios se crean zonas de encuentro, esparcimiento y disfrute, la mejora la conectividad de modos activos y la mejora de la accesibilidad para las personas con movilidad reducida, priorizando la comunicación entre los equipamientos dotacionales más relevantes del área.",
+    "Reconfiguramos la calzada para generar zonas de circulación y permanencia frente al salón comunal. Ajustamos la alineación del andén en la calle 73, mejoramos la conexión peatonal en el costado sur de la calle 74 y reforzamos la señalización del entorno, incluyendo señales para advertir la presencia de peatones con discapacidad auditiva."
+   ],
+   "antes": [
+    "El sector presentaba maniobras de riesgo por circulación en contravía, estacionamiento irregular, calzadas sobredimensionadas, radios de giro amplios y discontinuidades en la infraestructura peatonal. Estas condiciones comprometían la seguridad y accesibilidad de quienes se desplazaban hacia equipamientos como instituciones educativas, el comedor comunitario, la parroquia y el salón comunal."
+   ],
+   "despues": [
+    "Mejoramos las condiciones de seguridad vial y accesibilidad para quienes se desplazan entre los equipamientos del sector. Generamos espacios más seguros para la circulación y permanencia, fortalecimos la conexión peatonal y facilitamos el tránsito de personas con movilidad reducida. Además, promovimos un entorno más incluyente, con mejores condiciones para el encuentro y el disfrute de la comunidad."
+   ],
+   "concepto": [
+    "El diseño reconoce al barrio San Fernando como un espacio de unidad y colaboración comunitaria. Cuenta con símbolos de manos entrelazadas, representativos de la solidaridad y la fuerza colectiva, que buscan exaltar la historia y la esencia comunitaria de la zona. La incorporación de elementos geométricos basados en las formas de las manos no solo crea una conexión visual, sino que buscan evocar una respuesta emocional en los habitantes del sector."
+   ],
+   "cifras": [
+    {
+     "valor": "634 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS San Fernando",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT San Fernando",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 9,
+   "nombre": "Museo Nacional",
+   "localidad": "Santa Fe",
+   "barrios": "San Diego",
+   "direccion": "Acceso sur de la estación de TransMilenio Museo Nacional. Calle 27 entre Av. Carrera 7 y Av. Carrera 10.",
+   "lat": 4.614419615,
+   "lng": -74.06951437,
+   "tipo": "Refuerzos de carácter peatonal",
+   "anio": 2024,
+   "hicimos": [
+    "Demarcamos la ciclorruta sobre la zona peatonal con el patrón de marca huella de bicicleta, de acuerdo con el anexo técnico de elementos de señalización horizontal y vertical en la red de ciclorrutas de Bogotá, para delimitar y separar los flujos ciclistas y peatonales, e identificar la conexión segura. También demarcamos zonas de circulación peatonal mediante estrategias de urbanismo táctico para mitigar riesgos y promover una convivencia segura entre los usuarios del espacio urbano."
+   ],
+   "antes": [
+    "La conexión de la ciclorruta entre las carreras 10 y 7 atravesaba el espacio público peatonal asociado a la estación de TransMilenio, sin una ruta ciclista claramente demarcada. Esto llevaba a que los ciclistas buscaran recorridos más cortos entre los peatones, generando conflictos y riesgos de atropellamiento, especialmente por los altos flujos peatonales del sector."
+   ],
+   "despues": [
+    "Mejoramos la convivencia entre peatones y ciclistas, delimitando sus espacios de circulación y haciendo más clara y segura la conexión de la ciclorruta. Así, redujimos los conflictos entre ambos actores viales y favorecimos desplazamientos más ordenados y seguros en un entorno de alta circulación peatonal."
+   ],
+   "concepto": [
+    "Para enaltecer la memoria histórica del lugar, el diseño toma como inspiración un reloj de arena, símbolo del tiempo y sus transformaciones. Su geometría está compuesta por dos triángulos enfrentados: el occidental representa el pasado, el oriental el futuro y su punto de encuentro, el presente. Las franjas de colores evocan acontecimientos históricos relevantes y orientan visualmente hacia la conexión peatonal."
+   ],
+   "cifras": [
+    {
+     "valor": "360 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "Justificación Parque Nacional",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Museo Nacional",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 10,
+   "nombre": "Carrera 7A - Parque El Virrey",
+   "localidad": "Chapinero",
+   "barrios": "El Chicó y La Cabrera",
+   "direccion": "Carrera 7A entre calles 88 y 92.",
+   "lat": 4.670179586,
+   "lng": -74.04502043,
+   "tipo": "Andenes emergentes",
+   "anio": 2025,
+   "hicimos": [
+    "Implementamos un andén emergente para garantizar una circulación peatonal segura, continua y accesible entre el Parque El Virrey y la calle 92. Redujimos el ancho de los carriles vehiculares de 4,50 m a 3,00 m, habilitamos un andén temporal de 2,70 m e instalamos tres resaltos parabólicos para mantener una velocidad máxima de 30 km/h."
+   ],
+   "antes": [
+    "La configuración recta de la vía favorecía el desarrollo de altas velocidades, generando riesgos para los actores viales. Además, la presencia de una estación del Sistema de Bicicletas Compartidas Tembici y la ausencia de andén en el costado oriental aumentaban la exposición de peatones y ciclistas, especialmente entre el parque El Virrey y la calle 92."
+   ],
+   "despues": [
+    "Mejoramos las condiciones de seguridad vial para peatones y ciclistas, garantizando un recorrido peatonal continuo y accesible entre el parque El Virrey y la calle 92. Además, contribuimos a moderar la velocidad de los vehículos, reduciendo los riesgos asociados a la circulación y favoreciendo una convivencia más segura entre los diferentes actores viales."
+   ],
+   "concepto": [
+    "Este diseño integra referencias al parque El Virrey como corredor ambiental y a la obra del artista Enrique Grau, reconocido por sus representaciones geométricas de aves. Para este diseño, se plasmaron figuras estilizadas de aves, hojas de especies nativas y una paleta de colores vibrantes que refuerzan la visibilidad y jerarquía peatonal."
+   ],
+   "cifras": [
+    {
+     "valor": "966 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "Justificación Parque El Virrey",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Parque El Virrey",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 11,
+   "nombre": "Bici Kennedy Fase 1A",
+   "localidad": "Kennedy",
+   "barrios": "Ciudad Kennedy Occidental, Ciudad Kennedy Sur y Ciudad Kennedy Norte",
+   "direccion": "Desde Carrera 78M hasta Carrera 79G, entre Calle 38C Sur y Calle 40C Sur.",
+   "lat": 4.622401216,
+   "lng": -74.1584544,
+   "tipo": "Intervenciones especiales",
+   "anio": 2025,
+   "hicimos": [
+    "Mejoramos la movilidad en los entornos de los colegios Tom Adams y Emaús, así como en las zonas de influencia del INEM de Kennedy, Colegio Ateniense, San Rafael y Pablo VI, y de los equipamientos de salud cercanos. En esta primera fase realizamos mantenimiento vial, instalación y mantenimiento de señalización horizontal y vertical, ajustes de semaforización, reordenamiento vial de 9 tramos y reasignación de 2.204,38 m² de calzada al peatón mediante estrategias de urbanismo táctico."
+   ],
+   "antes": [
+    "El sector presentaba riesgos viales asociados a la falta de infraestructura para peatones y ciclistas, andenes en mal estado o insuficientes, calzadas amplias, conexiones discontinuas de ciclorrutas y ocupación indebida del espacio público por estacionamiento. Estas condiciones afectaban la movilidad segura de los residentes, especialmente de la población escolar."
+   ],
+   "despues": [
+    "Entre las principales transformaciones realizadas en el territorio para esta fase 1 del proyecto, se encuentran intervenciones de infraestructura que contribuyen a la pacificación del tráfico y a la reducción de riesgos, tales como la implementación de resaltos, chicanas, pompeyanos, extensiones de andén, estrechamientos de calzada, refugios peatonales, ajustes en los radios de giro, empleo de materiales diferenciados en la superficie de la vía y la reorganización del número o ancho de carriles y una serie de elementos de señalización y dispositivos de control del tránsito que atienden las problemáticas identificadas en el diagnóstico previo realizado.",
+    "Mejoramos las condiciones de seguridad vial y la percepción de seguridad en el sector, especialmente entre peatones, ciclistas y otros usuarios vulnerables. Las intervenciones también fortalecieron la valoración de la señalización y favorecieron una experiencia de movilidad más segura, con resultados positivos particularmente entre las mujeres y quienes se desplazan en modos activos."
+   ],
+   "concepto": [
+    "La propuesta gráfica retoma el discurso de John F. Kennedy durante la inauguración del proyecto de vivienda de supermanzanas, en 1961, y lo conecta con la historia de la localidad. A partir de tres de sus ideas, se desarrollan relatos visuales en distintos puntos: la exploración espacial, en el entorno del colegio Tom Adams; las profundidades oceánicas, en Emaús; y las artes y el comercio, en la calle 40C Sur, con ilustraciones de frutas que evocan la cercanía a Corabastos.",
+    "En conjunto, la intervención convierte el espacio público en un museo al aire libre que integra aprendizaje, juego y movilidad, y rinde homenaje a la historia del barrio y a los sueños de la niñez."
+   ],
+   "cifras": [
+    {
+     "valor": "2198 m²",
+     "texto": "de espacio público recuperado"
+    },
+    {
+     "valor": "1 km",
+     "texto": "de ciclorruta nueva habilitada"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS BiciKennedy",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT BiciKennedy",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 12,
+   "nombre": "Calle 12A - Refuerzo de carácter peatonal Murillo Toro",
+   "localidad": "La Candelaria",
+   "barrios": "La Catedral",
+   "direccion": "Calle 12A entre Carrera 7 y Carrera 8.",
+   "lat": 4.599457694,
+   "lng": -74.07530516,
+   "tipo": "Refuerzos de carácter peatonal",
+   "anio": 2025,
+   "hicimos": [
+    "Habilitamos una ciclorruta bidireccional de 2,7 m para garantizar la continuidad operacional entre la ciclorruta de las carreras 7 y 8. Definimos los puntos autorizados de ingreso y salida vehicular e instalamos bolardos y materas para controlar los accesos, restringir el paso no autorizado y reforzar el carácter peatonal del corredor."
+   ],
+   "antes": [
+    "La ocupación vehicular y el estacionamiento indebido habían desplazado el uso peatonal del corredor. A esto se sumaba el deterioro del espacio público, que afectaba la comodidad, la seguridad y la orientación de quienes transitaban por la zona, debilitando su vocación caminable y su función como conector urbano en un entorno patrimonial y turístico como La Candelaria."
+   ],
+   "despues": [
+    "Recuperamos el carácter peatonal del corredor y mejoramos las condiciones de circulación y permanencia, controlando los accesos vehiculares no autorizados. Además, garantizamos la continuidad de los recorridos en bicicleta entre las carreras 7 y 8, favoreciendo una conexión más segura y ordenada para peatones y ciclistas."
+   ],
+   "concepto": [
+    "El diseño representa la evolución de las comunicaciones en Colombia, ya que en el edificio Manuel Murillo Toro se generó la recepción del primer mensaje de telégrafo en 1865 y es la actual sede del Ministerio de Tecnologías de la Información y las Comunicaciones (MinTIC). Los patrones geométricos evocan ondas de transmisión, torres de telecomunicaciones y mecanismos de telegrafía e íconos de conectividad e interacción. Además, emplea tonalidades amarillas y rojas que aluden a la bandera de Bogotá."
+   ],
+   "cifras": [
+    {
+     "valor": "1251 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Calle 12A",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Calle 12A",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 13,
+   "nombre": "Calle 11 - Corredor Cultural",
+   "localidad": "La Candelaria",
+   "barrios": "La Catedral y Centro Administrativo",
+   "direccion": "Calle 11 entre Carrera 4 y Carrera 7.",
+   "lat": 4.597466615,
+   "lng": -74.07413538,
+   "tipo": "Cambios de uso",
+   "anio": 2025,
+   "hicimos": [
+    "Implementamos acciones tempranas de urbanismo táctico para avanzar hacia la peatonalización del corredor cultural de la calle 11, entre carreras 5 y 7, priorizando a los peatones y garantizando el acceso vehicular a los predios, en línea con las etapas de los proyectos definidos en el Plan Especial de Manejo y Protección del Centro Histórico de Bogotá (PEMP-CHB)."
+   ],
+   "antes": [
+    "El tramo entre las carreras 5 y 7 presentaba una alta demanda peatonal asociada a las actividades culturales y turísticas del sector. Sin embargo, los andenes no contaban con condiciones de accesibilidad ni capacidad suficiente, por lo que muchos peatones debían transitar por la calzada vehicular, generando conflictos y riesgos para su seguridad."
+   ],
+   "despues": [
+    "Fortalecimos la prioridad peatonal del corredor cultural, mejorando las condiciones para caminar y disfrutar del entorno, sin perder el acceso vehicular a los predios. Así, avanzamos hacia la recuperación de la calle 11 como un espacio de encuentro y conexión cultural, en concordancia con el Plan Especial de Manejo y Protección del Centro Histórico de Bogotá"
+   ],
+   "concepto": [
+    "El diseño representa la evolución histórica y cultural del territorio mediante una flor que nace de un florero roto, en alusión al Florero de Llorente y la Independencia. A lo largo del corredor, integra raíces indígenas, geometrías muiscas, elementos del barroco colonial y referencias a la Bogotá contemporánea, con guiños a la arquitectura de Rogelio Salmona. Sus formas evocan la diversidad, la transformación y la paz. La paleta combina rojos y amarillos de la bandera de Bogotá con el azul del agua del florero, en referencia también a la bandera de Colombia."
+   ],
+   "cifras": [
+    {
+     "valor": "1168 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Calle 11",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Calle 11",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 14,
+   "nombre": "Cebras Carrera 7",
+   "localidad": "Santa Fe",
+   "barrios": "San Diego, Las Nieves, Veracruz, La Catedral, Centro Administrativo",
+   "direccion": "Carrera 7 entre Calle 11 y Calle 27.",
+   "lat": 4.60531376,
+   "lng": -74.07161137,
+   "tipo": "Refuerzos de carácter peatonal",
+   "anio": 2026,
+   "hicimos": [
+    "Ampliamos las áreas de las cebras peatonales existentes en varios puntos de la carrera 7, entre calles 11 y 28, para mejorar la circulación peatonal y evitar conflictos entre peatones y vehículos motorizados. Incorporamos demarcación de wayfinding para orientar los recorridos de residentes y turistas, y demarcamos zonas que conectan tramos separados de ciclorrutas, alertando a los peatones sobre posibles conflictos viales con ciclistas."
+   ],
+   "antes": [
+    "Los cruces peatonales presentaban deficiencias de visibilidad y orientación, lo que dificultaba que residentes y turistas identificaran los puntos seguros para cruzar. Esto favorecía cruces por fuera de las zonas demarcadas y generaba conflictos con vehículos y ciclistas. Además, la falta de una señalización integral dificultaba la lectura y continuidad de las intervenciones de urbanismo táctico en el centro histórico."
+   ],
+   "despues": [
+    "Mejoramos la visibilidad y legibilidad de los cruces peatonales, facilitando recorridos más seguros y orientados para residentes y turistas. También fortalecimos la conexión entre tramos de ciclorruta y la identificación de posibles puntos de conflicto entre peatones y ciclistas, favoreciendo una circulación más ordenada y segura en la carrera 7."
+   ],
+   "concepto": [
+    "El diseño se inspira en la historia y el patrimonio de la Carrera Séptima, en el Centro Histórico de Bogotá. Integra patrones y colores de las banderas de Bogotá y Colombia, geometrías que evocan el antiguo río Vicachá o San Francisco y elementos de orientación peatonal hacia sitios emblemáticos de La Candelaria y Santa Fe. La propuesta resalta la memoria histórica y cultural de este corredor y su importancia para la ciudad y el país."
+   ],
+   "cifras": [
+    {
+     "valor": "2076 m²",
+     "texto": "de espacio público intervenido"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Carrera 7",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Carrera 7",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 15,
+   "nombre": "Zona Rosa",
+   "localidad": "Chapinero",
+   "barrios": "El Retiro y La Cabrera",
+   "direccion": "Carrera 13 entre Calles 85 y 87A, la Calle 82 entre Carreras 11 y 12, y la intersección de la Carrera 12 con Calle 82.",
+   "lat": 4.666447571,
+   "lng": -74.05404066,
+   "tipo": "Circuitos peatonales",
+   "anio": 2026,
+   "hicimos": [
+    "Combinamos zonas de parqueo pago, urbanismo táctico, medidas de control y señalización convencional para recuperar espacio peatonal y organizar los flujos viales. Implementamos chicanas y plazoletas para reducir la velocidad vehicular y el estacionamiento indebido en zonas con altos volúmenes peatonales. Incorporamos bordillos, bolardos y materas para delimitar los espacios, actualizamos la señalización vial y definimos una velocidad de circulación de 30 km/h."
+   ],
+   "antes": [
+    "La carrera 13, entre calles 81 y 85, presentaba ocupación indebida del espacio público por comercio informal, estacionamiento irregular y actividades de cargue y descargue fuera de horario. Estas dinámicas afectaban la continuidad de la cicloinfraestructura, reducían el espacio disponible para peatones y dificultaban la accesibilidad universal, especialmente en un sector de alta actividad comercial y peatonal."
+   ],
+   "despues": [
+    "Recuperamos espacio para la circulación peatonal y mejoramos la conectividad de la cicloinfraestructura, reduciendo los conflictos asociados al estacionamiento indebido y la ocupación del espacio público. También contribuimos a moderar la velocidad vehicular y a organizar la circulación, generando condiciones más seguras y accesibles para peatones, ciclistas y demás usuarios del sector."
+   ],
+   "concepto": [
+    "El diseño de la Zona Rosa integra elementos rosados inspirados en la biodiversidad colombiana. En la calle 82 predominan las orquídeas como símbolo nacional, mientras que en la carrera 13 con 85 están plasmados los flamencos en su entorno costero."
+   ],
+   "cifras": [
+    {
+     "valor": "605,5 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "DTS Zona Rosa",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Zona Rosa",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 16,
+   "nombre": "Clínica Colombia",
+   "localidad": "Teusaquillo",
+   "barrios": "Ciudad Salitre Sur-Oriental",
+   "direccion": "Calle 23 # 66-59.",
+   "lat": 4.647355222,
+   "lng": -74.10696279,
+   "tipo": "Plazoletas",
+   "anio": 2026,
+   "hicimos": [
+    "Intervinimos dos zonas tipo bahía mediante elementos de urbanismo táctico y protección peatonal, como materas paralelepípedas y bolardos cúbicos, que permiten delimitar áreas, canalizar flujos y proteger el espacio peatonal frente a la invasión vehicular. Consolidamos un borde peatonal continuo y protegido, mejoramos la separación entre flujos vehiculares y peatonales, recuperamos áreas ocupadas por estacionamiento indebido y fortalecimos la apropiación y permanencia en el espacio público."
+   ],
+   "antes": [
+    "En el sector se identificaron dos zonas con configuración tipo bahía que, aunque no estaban habilitadas para estacionamiento ni maniobras vehiculares, eran utilizadas irregularmente. Esta situación generaba interferencias en el flujo vehicular y conflictos entre los diferentes actores viales, aumentando los riesgos para quienes transitaban por el sector."
+   ],
+   "despues": [
+    "Recuperamos el espacio público ocupado por el estacionamiento indebido y fortalecimos la protección de los peatones frente a la invasión vehicular. Así, logramos una separación más clara y segura entre los flujos peatonales y vehiculares, consolidamos recorridos peatonales continuos y generamos mejores condiciones para la permanencia y apropiación del espacio público."
+   ],
+   "concepto": [
+    "El diseño rinde homenaje al personal de salud que enfrentó la pandemia de COVID-19, con especial reconocimiento al doctor Carlos Fabián Nieto y a los 460 profesionales fallecidos en el país, de los cuales 130 fallecieron en Bogotá. La composición se articula mediante elementos alusivos al cuidado y la labor médica, dotando al espacio de un carácter conmemorativo y pedagógico, y fortaleciendo su identidad y apropiación ciudadana."
+   ],
+   "cifras": [
+    {
+     "valor": "176 m²",
+     "texto": "de espacio público recuperado"
+    }
+   ],
+   "video": null,
+   "docs": [
+    {
+     "nombre": "Ficha Clínica Colombia",
+     "url": null
+    },
+    {
+     "nombre": "Presentación UT Clínica Colombia",
+     "url": null
+    }
+   ],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  },
+  {
+   "id": 17,
+   "nombre": "Las Cruces*",
+   "localidad": "Santa Fe",
+   "barrios": "Las Cruces",
+   "direccion": "Desde la Carrera 9 hasta la Carrera 4, entre la Calle 2, Calle 2A, Calle 1, Calle 1B, Calle 1D bis.",
+   "lat": 4.586921,
+   "lng": -74.079767,
+   "tipo": "Barrios vitales",
+   "anio": 2023,
+   "hicimos": [
+    "Desarrollamos una estrategia de participación ciudadana con la comunidad de Las Cruces y San Bernardo para identificar necesidades y oportunidades de movilidad y espacio público. Este proceso, enmarcado en el PEMP del Centro Histórico y acompañado de un análisis de las dinámicas de ocupación, movilidad y uso del espacio público, permitió formular una prueba piloto orientada a mejorar las condiciones de movilidad, seguridad vial y espacio público, mediante la validación participativa de soluciones urbanas."
+   ],
+   "antes": [
+    "El análisis territorial y los espacios de participación ciudadana permitieron identificar necesidades relacionadas con la movilidad, la seguridad vial y las condiciones del espacio público en los barrios Las Cruces y San Bernardo. Se identificó la oportunidad de priorizar los desplazamientos peatonales, mejorar la conectividad y generar espacios seguros para el encuentro y la permanencia de la comunidad."
+   ],
+   "despues": [
+    "El piloto ha permitido mejorar las condiciones de movilidad y seguridad vial, dando prioridad a los peatones y facilitando la conexión segura y accesible entre Las Cruces y San Bernardo. Además, ha facilitado la recuperación del espacio público para el encuentro y la permanencia comunitaria, y una circulación más segura para los diferentes actores viales en el eje de la calle 2."
+   ],
+   "concepto": [
+    "El diseño se inspira en el pavo real de la cúspide de la Plaza de Mercado de Las Cruces, símbolo de abundancia. Sus plumas extendidas incorporan colores que representan la identidad del sector: verde por los Cerros Orientales y las huertas; azul por la riqueza hídrica y las quebradas; y amarillo por los mosaicos de las casas y las cubiertas de barro."
+   ],
+   "cifras": [
+    {
+     "valor": "1768 m²",
+     "texto": "de espacio público intervenido mediante"
+    }
+   ],
+   "video": "https://drive.google.com/file/d/17xkXGiuLvxZKsulQqy7OkWd3v8FFEg7F/view?usp=drive_link",
+   "docs": [],
+   "fotos": {
+    "antes": null,
+    "despues": null,
+    "altAntes": null,
+    "altDespues": null
+   }
+  }
+ ]
+};
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script>
+(function (init) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); })(function () {
+  'use strict';
+  var root = document.getElementById('lcn');
+  var DATA = window.LCN_DATA;
+  var TIPOS = DATA.tipos, ITEMS = DATA.intervenciones;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var INK = '#16222c';
+  var LCN_VIDEOS = []; /* TODO: videos pendientes. Formato: [{ titulo:'...', embed:'https://www.youtube.com/embed/ID' }] */
+
+  function $(s, c) { return (c || root).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tipoOf(it) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].nombre === it.tipo) return TIPOS[i]; }
+  function scrollToEl(el) { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+
+  /* Imágenes por constante de rutas */
+  $$('img[data-asset]').forEach(function (img) { if (!img.src) { var alt = img.getAttribute('alt'); lcnImg(img); } });
+  $$('.lcn-fig img').forEach(function (img) { var k = img.getAttribute('data-asset'); if (!img.alt && LCN_FILES[k]) img.alt = LCN_FILES[k].alt; });
+
+  /* ---------- Encabezado, menú y anclas ---------- */
+  var header = $('#lcn-header'), burger = $('#lcn-burger');
+  function setMenu(open) { header.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); burger.setAttribute('aria-label', open ? 'Cerrar menú principal' : 'Abrir menú principal'); }
+  burger.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href'); if (id.length < 2) return;
+      var t = document.getElementById(id.slice(1)); if (!t) return;
+      e.preventDefault(); setMenu(false); scrollToEl(t);
+      if (history.replaceState) history.replaceState(null, '', id);
+      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+    });
+  });
+  var links = $$('.lcn-nav a');
+  if ('IntersectionObserver' in window) {
+    var secObs = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id); }); });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    ['que-son', 'como', 'mapa', 'videos', 'preguntas'].forEach(function (id) { var s = document.getElementById(id); if (s) secObs.observe(s); });
+  }
+
+  /* ---------- Aparición suave y cifras que cuentan ---------- */
+  function countUp(el) {
+    var to = +el.getAttribute('data-to'); if (reduce) { el.textContent = to; return; }
+    var t0 = null, dur = 1400;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+    el.textContent = '0'; requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in'); revObs.unobserve(en.target);
+        var n = $('.lcn-stat__n', en.target); if (n) countUp(n);
+      });
+    }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    $$('.lcn-reveal').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 80 + 'ms'; revObs.observe(el); });
+  } else { $$('.lcn-reveal').forEach(function (el) { el.classList.add('is-in'); }); }
+
+  /* ---------- Estado de filtros ---------- */
+  var state = { tipo: null, q: '' };
+  var typesEl = $('#lcn-types'), previewEl = $('#lcn-preview'), listEl = $('#lcn-list'), countEl = $('#lcn-count'), qEl = $('#lcn-q'), splitEl = $('#lcn-split');
+
+  function visible() {
+    var q = norm(state.q.trim());
+    return ITEMS.filter(function (it) {
+      if (state.tipo && it.tipo !== state.tipo) return false;
+      if (q && norm([it.nombre, it.localidad, it.barrios, it.tipo, it.anio].join(' ')).indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function countByTipo(n) { return ITEMS.filter(function (it) { return it.tipo === n; }).length; }
+
+  /* Tipos */
+  function buildTypes() {
+    var h = '<li><button type="button" class="lcn-type lcn-type--all" data-tipo="" aria-pressed="true"><span class="lcn-type__n" aria-hidden="true">∗</span>Todas las intervenciones<span class="lcn-type__c">' + ITEMS.length + ' en total</span></button></li>';
+    TIPOS.forEach(function (t, i) {
+      h += '<li><button type="button" class="lcn-type" data-tipo="' + esc(t.nombre) + '" style="--c:' + t.color + '" aria-pressed="false" aria-describedby="lcn-d' + i + '"><span class="lcn-type__n" aria-hidden="true">' + (i + 1) + '</span>' + esc(t.nombre) + '<span class="lcn-type__c">' + countByTipo(t.nombre) + (countByTipo(t.nombre) === 1 ? ' intervención' : ' intervenciones') + '</span></button><span class="sr-only" id="lcn-d' + i + '">' + esc(t.desc || ('Intervenciones: ' + namesOf(t.nombre))) + '</span></li>';
+    });
+    typesEl.innerHTML = h;
+  }
+  function namesOf(tipo) { return ITEMS.filter(function (it) { return it.tipo === tipo; }).map(function (it) { return it.nombre; }).join(', '); }
+  function showPreview(nombre) {
+    var t = null; TIPOS.forEach(function (x) { if (x.nombre === nombre) t = x; });
+    if (!t) { previewEl.style.setProperty('--c', INK); previewEl.innerHTML = '<strong>Todas las intervenciones</strong><p>Pasa el cursor o enfoca un tipo para ver de qué se trata. Haz clic para filtrar el mapa y la lista.</p><small>' + ITEMS.length + ' lugares en 9 localidades.</small>'; return; }
+    previewEl.style.setProperty('--c', t.color);
+    /* TODO: descripciones de tipos pendientes de confirmar con el área técnica (la matriz 05 las menciona pero no las trae). Fuente provisional: documento 01. */
+    previewEl.innerHTML = '<strong>' + esc(t.nombre) + '</strong>' + (t.desc ? '<p>' + esc(t.desc) + '</p>' : '') + '<small>' + countByTipo(t.nombre) + ': ' + esc(namesOf(t.nombre)) + '</small>';
+  }
+  typesEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.lcn-type'); if (!b) return;
+    var v = b.getAttribute('data-tipo') || null; state.tipo = (state.tipo === v) ? null : v; apply(true);
+  });
+  typesEl.addEventListener('mouseover', function (e) { var b = e.target.closest('.lcn-type'); if (b) showPreview(b.getAttribute('data-tipo')); });
+  typesEl.addEventListener('focusin', function (e) { var b = e.target.closest('.lcn-type'); if (b) showPreview(b.getAttribute('data-tipo')); });
+  typesEl.addEventListener('mouseleave', function () { showPreview(state.tipo); });
+  typesEl.addEventListener('focusout', function () { showPreview(state.tipo); });
+  typesEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') showPreview(state.tipo); });
+
+  /* Tarjetas */
+  function cardHTML(it) {
+    var t = tipoOf(it), c = it.cifras && it.cifras[0];
+    return '<li class="lcn-card" data-id="' + it.id + '" style="--c:' + t.color + '"><span class="lcn-card__n" aria-hidden="true">' + pad(it.id) + '</span>' +
+      '<span class="lcn-card__tag">' + esc(it.tipo) + '</span><h3><button type="button" class="lcn-card__btn" data-id="' + it.id + '" aria-haspopup="dialog">' + esc(it.nombre) + '<span class="sr-only">. Abrir ficha</span></button></h3>' +
+      '<p class="lcn-card__meta">' + esc(it.localidad) + ' · ' + it.anio + '</p>' + (c ? '<p class="lcn-card__fig">' + esc(c.valor) + '</p>' : '') + '</li>';
+  }
+  function renderList(items) { listEl.innerHTML = items.map(cardHTML).join(''); }
+  listEl.addEventListener('click', function (e) { var b = e.target.closest('.lcn-card__btn'); if (b) openFicha(+b.getAttribute('data-id'), b); });
+  function hl(id, on) { var c = listEl.querySelector('[data-id="' + id + '"].lcn-card'); if (c) c.classList.toggle('is-hl', on); var m = markers[id]; if (m && m._icon) m._icon.classList.toggle('is-hl', on); }
+  listEl.addEventListener('mouseover', function (e) { var c = e.target.closest('.lcn-card'); if (c) hl(+c.getAttribute('data-id'), true); });
+  listEl.addEventListener('mouseout', function (e) { var c = e.target.closest('.lcn-card'); if (c) hl(+c.getAttribute('data-id'), false); });
+  listEl.addEventListener('focusin', function (e) { var c = e.target.closest('.lcn-card'); if (c) hl(+c.getAttribute('data-id'), true); });
+  listEl.addEventListener('focusout', function (e) { var c = e.target.closest('.lcn-card'); if (c) hl(+c.getAttribute('data-id'), false); });
+
+  function apply(fromType) {
+    var items = visible();
+    $$('.lcn-type').forEach(function (b) { var v = b.getAttribute('data-tipo') || null; b.setAttribute('aria-pressed', (v === state.tipo) ? 'true' : 'false'); });
+    if (!state.tipo) $('.lcn-type--all').setAttribute('aria-pressed', 'true');
+    showPreview(state.tipo);
+    renderList(items);
+    var txt = state.tipo ? ' de «' + state.tipo + '»' : '';
+    countEl.innerHTML = 'Mostrando <b>' + items.length + '</b> de ' + ITEMS.length + ' intervenciones' + esc(txt);
+    $('#lcn-clear').hidden = !(state.tipo || state.q);
+    syncMarkers(items);
+  }
+  qEl.addEventListener('input', function () { state.q = qEl.value; apply(); });
+  $('#lcn-clear').addEventListener('click', function () { state.tipo = null; state.q = ''; qEl.value = ''; apply(); });
+  $('#lcn-random').addEventListener('click', function (e) {
+    var items = visible(); if (!items.length) items = ITEMS;
+    openFicha(items[Math.floor(Math.random() * items.length)].id, e.currentTarget);
+  });
+
+  /* Alternador Lista / Mapa (móvil) */
+  $$('.lcn-viewtoggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-view'); splitEl.setAttribute('data-view', v);
+      $$('.lcn-viewtoggle button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (v === 'mapa') { ensureMap(); setTimeout(function () { if (map) { map.invalidateSize(); fit(); } }, 60); }
+    });
+  });
+
+  /* ---------- Mapa (Leaflet + OpenStreetMap, carga diferida) ---------- */
+  var waiting = false, map = null, layer = null, markers = {}, mapWanted = false, current = ITEMS;
+  var mapBox = $('#lcn-mapbox');
+  function mapVisible() { return mapBox.offsetWidth > 0 && mapBox.offsetHeight > 0; }
+  var alertEl = $('#lcn-mapalert'), fbTried = false;
+  function mapFail() { $('#lcn-mapmsg').style.display = 'none'; alertEl.hidden = false; }
+  $('#lcn-maplist').addEventListener('click', function () {
+    var b = $('.lcn-viewtoggle button[data-view="lista"]');
+    if (b && b.offsetWidth) b.click();
+    var l = $('#lcn-list'); if (l) { l.setAttribute('tabindex', '-1'); l.scrollIntoView({ block: 'start' }); l.focus({ preventScroll: true }); }
+  });
+  function hasLeaflet() { return !!(window.L && L.map && L.tileLayer && L.marker && L.divIcon); }
+  /* Respaldo: si unpkg falla o está bloqueado, se pide la misma versión a jsDelivr (mismo archivo, mismo hash) */
+  function leafletFallback() {
+    if (fbTried) return; fbTried = true;
+    var k = document.createElement('link'); k.rel = 'stylesheet'; k.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'; k.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; k.crossOrigin = ''; document.head.appendChild(k);
+    var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'; s.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; s.crossOrigin = ''; document.head.appendChild(s);
+  }
+  function ensureMap() {
+    mapWanted = true;
+    if (map || !mapVisible()) return;
+    if (!hasLeaflet()) {
+      if (waiting) return; waiting = true;
+      var tries = 0, w = setInterval(function () {
+        tries++;
+        if (hasLeaflet()) { clearInterval(w); waiting = false; ensureMap(); }
+        else if (tries === 40) leafletFallback();
+        else if (tries > 160) { clearInterval(w); waiting = false; mapFail(); }
+      }, 100);
+      return;
+    }
+    try {
+    map = L.map('lcn-map', { scrollWheelZoom: false, zoomControl: true }).setView([4.64, -74.09], 12);
+    var tl = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    var tOk = 0, tErr = 0, tChk = setTimeout(function () { if (!tOk && tErr) alertEl.hidden = false; }, 12000);
+    tl.on('tileload', function () { tOk++; clearTimeout(tChk); alertEl.hidden = true; });
+    tl.on('tileerror', function () { tErr++; if (tErr >= 6 && !tOk) alertEl.hidden = false; });
+    layer = L.layerGroup().addTo(map);
+    ITEMS.forEach(function (it) {
+      var t = tipoOf(it);
+      var m = L.marker([it.lat, it.lng], {
+        icon: L.divIcon({ className: 'lcn-pin', html: '<span style="--c:' + t.color + '">' + it.id + '</span>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+        title: it.nombre + '. ' + it.localidad + '. ' + it.tipo, alt: it.nombre + ', ' + it.localidad + '. ' + it.tipo + '. Abrir ficha', keyboard: true, riseOnHover: true
+      });
+      m.bindTooltip('<b>' + esc(it.nombre) + '</b><br>' + esc(it.localidad) + ' · ' + esc(it.tipo), { direction: 'top', offset: [0, -14] });
+      m.on('click', function () { openFicha(it.id, m._icon || $('#lcn-map')); });
+      m.on('mouseover', function () { hl(it.id, true); }); m.on('mouseout', function () { hl(it.id, false); });
+      markers[it.id] = m;
+    });
+    mapBox.classList.add('is-ready');
+    syncMarkers(current);
+    setTimeout(function () { if (map) map.invalidateSize(); }, 50);
+    } catch (e) { if (window.console) console.warn('Mapa: ' + e.message); try { if (map) map.remove(); } catch (e2) {} map = null; mapFail(); }
+  }
+  function fit() {
+    if (!map || !current.length) return;
+    var b = L.latLngBounds(current.map(function (it) { return [it.lat, it.lng]; }));
+    map.fitBounds(b, { padding: [40, 40], maxZoom: 15, animate: !reduce });
+  }
+  function syncMarkers(items) {
+    current = items; if (!map) return;
+    layer.clearLayers(); items.forEach(function (it) { layer.addLayer(markers[it.id]); });
+    fit();
+  }
+  if ('IntersectionObserver' in window) {
+    var mapObs = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { mapObs.disconnect(); ensureMap(); } }, { rootMargin: '500px 0px' });
+    mapObs.observe($('#explorador'));
+  } else { ensureMap(); }
+  window.addEventListener('resize', function () { if (mapWanted && !map) ensureMap(); else if (map && mapVisible()) map.invalidateSize(); });
+
+  /* ---------- Ficha ---------- */
+  var dlg = $('#lcn-ficha'), body = $('#lcn-ficha-body'), panel = $('#lcn-ficha-panel'), opener = null;
+  function paras(a) { return (a || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+  function comparador(it) {
+    var f = it.fotos || {}, hasA = !!f.antes, hasD = !!f.despues;
+    var a = hasA ? '<img src="' + esc(f.antes) + '" alt="' + esc(f.altAntes || '') + '" loading="lazy" decoding="async">' : '<span>Foto del antes<small>pendiente</small></span>';
+    var d = hasD ? '<img src="' + esc(f.despues) + '" alt="' + esc(f.altDespues || '') + '" loading="lazy" decoding="async">' : '<span>Foto del después<small>pendiente</small></span>';
+    return '<div class="lcn-cmp" id="lcn-cmp"><div class="lcn-cmp__layer lcn-cmp__after">' + d + '</div><div class="lcn-cmp__layer lcn-cmp__before">' + a + '</div>' +
+      '<span class="lcn-cmp__lab a" aria-hidden="true">Antes</span><span class="lcn-cmp__lab d" aria-hidden="true">Después</span><span class="lcn-cmp__handle" aria-hidden="true"></span>' +
+      '<input type="range" min="0" max="100" step="1" value="50" aria-label="Deslizador para comparar el antes y el después" aria-valuetext="Se ve 50 por ciento del antes"></div>' +
+      (hasA || hasD ? '<p class="lcn-f__credit">Foto: Secretaría Distrital de Movilidad</p>' : '');
+  }
+  function fichaHTML(it) {
+    var t = tipoOf(it), idx = TIPOS.indexOf(t) + 1;
+    var dup = JSON.stringify(it.antes) === JSON.stringify(it.despues); /* Bochica: TODO texto "Después" por confirmar */
+    var h = '<div style="--c:' + t.color + '"><header class="lcn-f__head"><span class="tag"><i aria-hidden="true">' + idx + '</i>' + esc(it.tipo) + ' · ' + it.anio + '</span>' +
+      '<h2 id="lcn-ficha-title" tabindex="-1">' + esc(it.nombre) + '</h2><dl><div><dt>Localidad</dt><dd>' + esc(it.localidad) + '</dd></div><div><dt>' + (/ y | y\b|,/.test(it.barrios) ? 'Barrios' : 'Barrio') + '</dt><dd>' + esc(it.barrios) + '</dd></div><div><dt>Dirección de referencia</dt><dd>' + esc(it.direccion) + '</dd></div></dl></header>' +
+      '<div class="lcn-f__body">';
+    h += '<section aria-labelledby="f-cambio"><h3 id="f-cambio">¿Qué hicimos?</h3>' + paras(it.hicimos) + '</section>';
+    h += '<section aria-labelledby="f-ad"><h3 id="f-ad">Lo que cambió</h3><div class="lcn-f__cols' + (dup ? '' : ' two') + '"><div class="lcn-f__box antes"><h4>Antes</h4>' + paras(it.antes) + '</div>' + (dup ? '' : '<div class="lcn-f__box despues"><h4>Después</h4>' + paras(it.despues) + '</div>') + '</div></section>';
+    h += '<section aria-labelledby="f-fotos"><h3 id="f-fotos">La transformación en fotos</h3>' + comparador(it) + '</section>';
+    h += '<section aria-labelledby="f-hist"><h3 id="f-hist">La historia detrás de la intervención</h3>' + paras(it.concepto) + '</section>';
+    if (it.cifras && it.cifras.length) h += '<section aria-labelledby="f-cif"><h3 id="f-cif">Cifras para destacar</h3><div class="lcn-f__figs">' + it.cifras.map(function (c) { return '<div class="lcn-f__fig"><b>' + esc(c.valor) + '</b><span>' + esc(c.texto) + '</span></div>'; }).join('') + '</div></section>';
+    if (it.video) h += '<section aria-labelledby="f-vid"><h3 id="f-vid">En video</h3><a class="lcn-btn" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">Ver video<span class="sr-only"> de ' + esc(it.nombre) + ' (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a></section>';
+    var docs = (it.docs || []).filter(function (d) { return d.url; });
+    if (docs.length) h += '<section aria-labelledby="f-doc"><h3 id="f-doc">Descargar documentos relacionados</h3><ul class="lcn-f__docs">' + docs.map(function (d) { return '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.nombre) + '<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>'; }).join('') + '</ul></section>';
+    return h + '</div></div>';
+  }
+  function openFicha(id, from) {
+    var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    opener = from || document.activeElement;
+    body.innerHTML = fichaHTML(it); panel.scrollTop = 0;
+    var cmp = $('#lcn-cmp', body), rng = $('input', cmp);
+    function setPos() { cmp.style.setProperty('--pos', rng.value + '%'); rng.setAttribute('aria-valuetext', 'Se ve ' + rng.value + ' por ciento del antes'); }
+    rng.addEventListener('input', setPos);
+    document.documentElement.classList.add('lcn-lock');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    $('#lcn-ficha-close').focus();
+  }
+  function closeFicha() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('lcn-lock');
+    if (opener && document.contains(opener)) opener.focus();
+    else if (opener && opener.getAttribute) { var b = listEl.querySelector('.lcn-card__btn'); if (b) b.focus(); }
+  });
+  $('#lcn-ficha-close').addEventListener('click', closeFicha);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeFicha(); });
+  dlg.addEventListener('cancel', function () { /* Esc: el navegador cierra y dispara "close" */ });
+
+  /* ---------- Carrusel de videos (espacio reservado) ---------- */
+  var track = $('#lcn-car-track');
+  var play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var slides = LCN_VIDEOS.length ? LCN_VIDEOS.map(function (v, i) { return '<li class="lcn-car__slide" role="group" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' de ' + LCN_VIDEOS.length + '"><div class="lcn-car__frame"><iframe src="' + esc(v.embed) + '" title="' + esc(v.titulo) + '" loading="lazy" allowfullscreen></iframe></div></li>'; }) : [1, 2, 3].map(function (n) { return '<li class="lcn-car__slide" role="group" aria-roledescription="diapositiva" aria-label="' + n + ' de 3"><div class="lcn-car__frame">' + play + '<span>Espacio reservado para video</span></div></li>'; });
+  track.innerHTML = slides.join('');
+  function slide(dir) { var w = (track.querySelector('.lcn-car__slide') || { offsetWidth: 300 }).offsetWidth + 16; track.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' }); }
+  $('#lcn-car-prev').addEventListener('click', function () { slide(-1); });
+  $('#lcn-car-next').addEventListener('click', function () { slide(1); });
+  track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
+
+  /* ---------- Inicio ---------- */
+  buildTypes(); apply();
+});
+</script>
+</body>
+</html>

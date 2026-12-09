@@ -67,6 +67,13 @@
           "localPath": "sites/movilidad/landings/plan-navidad/index.html",
           "publicPath": "/plan-navidad",
           "description": "Plan Navidad (#NavidadConPrudencia) - Recomendaciones, actividades y acciones de Movilidad"
+        },
+        {
+          "slug": "la-calle-nos-conecta",
+          "type": "landings",
+          "localPath": "sites/movilidad/landings/urbanismo-tactico/index.html",
+          "publicPath": "/sitio/la-calle-nos-conecta",
+          "description": "La calle nos conecta - Urbanismos tácticos y Barrios Vitales (micrositio en un solo HTML, Drupal)"
         }
       ]
     },
