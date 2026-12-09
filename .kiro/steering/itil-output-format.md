@@ -6,9 +6,9 @@ inclusion: always
 
 ## Cuándo generar una solicitud ITIL
 
-**No generes la ITIL por tu cuenta.** Cada solicitud nueva (correo, chat de WhatsApp, mensaje reenviado, invitación, resumen de llamada o texto libre) normalmente necesita una ITIL para abrir el caso en la plataforma de servicio. Por eso, al interpretar la solicitud, **sugiérela** como opción (por ejemplo: "¿Genero la ITIL?") y espera la respuesta del usuario. Genérala solo si la acepta o la pide explícitamente.
+Cada solicitud nueva (correo, chat de WhatsApp, mensaje reenviado, invitación, resumen de llamada o texto libre) necesita una ITIL para abrir el caso en la plataforma de servicio. **Genérala automáticamente** al interpretar la solicitud, sin preguntar antes. Es el primer entregable: el número de servicio nace de abrir el caso con esta ITIL, por eso no se pide antes.
 
-Si el usuario pega material solo como contexto de una solicitud que ya tiene ITIL, no la sugieras.
+Si el usuario pega material solo como contexto de una solicitud que ya tiene ITIL, no la generes de nuevo.
 
 ## Formato
 
@@ -19,3 +19,4 @@ Al generar una solicitud ITIL (según los prompts en `storage/app/prompts/`):
 - No agregues texto explicativo, encabezados ni comentarios dentro del bloque de código.
 - Cualquier aclaración sobre clasificación, entidad o supuestos va **fuera** del bloque (antes o después), nunca dentro.
 - Determina la entidad (Movilidad o Culturas) por el contenido; si es ambiguo, pregunta antes de generar.
+
