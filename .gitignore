@@ -42,3 +42,5 @@ ltm/snapshots/*
 .tmp-insumos-area-tecnica/
 # Notas de trabajo temporales
 .tmp-*/
+# Imagenes locales de La calle nos conecta (en produccion viven en Drupal)
+sites/movilidad/landings/urbanismo-tactico/assets/
