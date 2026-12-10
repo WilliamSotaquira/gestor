@@ -17,16 +17,46 @@ Toda solicitud (correo, llamada, WhatsApp) sigue el mismo ciclo. Cambia la compl
 6. **Confirmación de publicación.** Solo después de entregar el código y el texto del historial, pregunta si el cambio ya quedó publicado.
 7. **Correo de confirmación al solicitante (opcional).** Ofrécelo como opción tras la confirmación de publicación, con todas las actividades realizadas. No siempre se hace desde aquí; no lo generes sin que el usuario lo acepte o lo pida.
 8. **Cierre en la plataforma de servicio.** Lo hace el usuario (evidencia y respuesta del caso).
-9. **Versionar.** Solo tras el cierre del caso: commit. El mensaje del commit sigue la convención del repositorio e incluye el número de servicio al final: `<tipo>: <descripción> (<número de servicio>)`. Después del commit, el push puede hacerlo el agente, pero **siempre con confirmación previa del usuario**, para no subir versiones de más ni acumular cargas innecesarias. Antes de pedirla, muestra la rama, el comando exacto (por ejemplo `git push origin main`) y la lista de commits que se subirían (`git log origin/<rama>..<rama> --oneline`), marcando los que no pertenecen a la solicitud actual. Sin un "sí" explícito no hagas push. Si el entorno bloquea el push, muestra el mensaje y deja el comando para que el usuario lo ejecute.
+9. **Versionar.** Solo tras el cierre del caso: crea el registro de la solicitud (ver "Registro de la solicitud") y haz commit. El commit incluye siempre ese registro, además de los archivos modificados. El mensaje del commit sigue la convención del repositorio e incluye el número de servicio al final: `<tipo>: <descripción> (<número de servicio>)`. Después del commit, el push puede hacerlo el agente, pero **siempre con confirmación previa del usuario**, para no subir versiones de más ni acumular cargas innecesarias. Antes de pedirla, muestra la rama, el comando exacto (por ejemplo `git push origin main`) y la lista de commits que se subirían (`git log origin/<rama>..<rama> --oneline`), marcando los que no pertenecen a la solicitud actual. Sin un "sí" explícito no hagas push. Si el entorno bloquea el push, muestra el mensaje y deja el comando para que el usuario lo ejecute.
 ## Solicitudes sin desarrollo
 
 Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, una aclaración, una respuesta, un trámite), el ciclo se acorta:
 
 - Se mantienen: interpretar, ITIL automática, número de servicio, la respuesta para el solicitante y el cierre del caso en la plataforma de servicio.
 - El texto del historial del gestor de contenidos solo se entrega si hubo un cambio publicado.
-- **No hay commit ni push.** Un commit vacío no aporta trazabilidad y ensucia el historial. La trazabilidad queda en la plataforma de servicio, con el número de servicio.
+- **El commit es solo el registro de la solicitud** (ver "Registro de la solicitud"). No se hace un commit vacío. El push sigue la misma regla de confirmación previa.
 - Si en el camino surge un cambio de archivos, la solicitud pasa al ciclo completo.
 - Al cerrar el caso, marca la conversación como completada.
+
+## Registro de la solicitud
+
+Toda solicitud deja un archivo de texto que conserva la solicitud completa y un resumen de lo atendido. Es el commit mínimo de cualquier solicitud: en una solicitud sin desarrollo es lo único que se versiona, y en una con desarrollo va en el mismo commit que los archivos modificados.
+
+- **Ruta:** carpeta `docs/solicitudes/<número de servicio>/` con el archivo `registro.txt` y, solo si hacen falta, una subcarpeta `recursos/`. Usa el número exactamente como lo dio el usuario.
+- **Cuándo se crea:** al cerrar el caso, antes del commit. Si el usuario lo pide antes, se crea con lo que haya y se completa después.
+- **Formato de `registro.txt`:** texto plano, sin tablas ni marcado. Primero los campos de abajo y después la sección `Solicitud original:`. No hay límite de líneas: el registro debe quedar completo, sin recortar ni escatimar.
+- **Solicitud original.** Todo lo que el usuario comparte como solicitud queda clasificado como solicitud y se guarda completo, sea cual sea su forma: un correo, una cadena de correos, un chat de WhatsApp, un mensaje reenviado, una invitación, el resumen de una llamada o texto libre. Copia el texto tal como lo pegó el usuario, sin reescribirlo ni resumirlo: remitente, destinatarios, fecha, asunto y cuerpo cuando existan. Si hay varios mensajes, inclúyelos todos, en orden, del más antiguo al más reciente. Solo se puede omitir lo claramente repetido: firmas y avisos legales idénticos, y mensajes citados que ya aparecen enteros más arriba en la misma cadena. En caso de duda, conserva. Si la solicitud llegó como imagen o archivo adjunto, transcribe todo su contenido en texto y no guardes el archivo, salvo que sea necesario (ver recursos).
+- **Conversación posterior.** Además de la solicitud original, registra en `Respuesta:` y `Pendientes:` lo que se resolvió o decidió con el usuario en la conversación, con el detalle suficiente para reconstruirlo (decisiones, criterios acordados, datos confirmados).
+- **Contenido**, un campo por línea:
+  - `Servicio:` número de servicio.
+  - `Entidad:` Movilidad o Culturas.
+  - `Solicitante:` nombre y dependencia.
+  - `Fecha:` fecha de la solicitud.
+  - `Tipo de solicitud:` correo, cadena de correos, chat, llamada, mensaje reenviado, invitación o texto libre.
+  - `Solicitud:` qué se pidió, con el detalle necesario para entenderlo sin abrir el texto original.
+  - `Respuesta:` qué se entregó o decidió, y por qué canal (correo, plataforma de servicio).
+  - `Cambios en archivos:` rutas modificadas, o "ninguno".
+  - `Pendientes:` lo que quedó por confirmar, o "ninguno".
+  - `Recursos:` archivos de `recursos/` con su peso, o "ninguno".
+- **No incluyas** contraseñas, tokens, correos personales ni datos de terceros que no sean necesarios. Si la respuesta incluyó un documento largo (inventarios, tablas), guárdalo en `recursos/` como texto liviano y anótalo en `Recursos:`.
+- **Recursos de respaldo.** Guarda en `recursos/` los archivos necesarios para entender o sustentar la solicitud: el documento entregado (inventario, anexo, respuesta) o la evidencia clave. Solo los necesarios, siempre ligeros y optimizados:
+  - Prefiere texto (`.txt`, `.md`, `.csv`, `.html`). El correo o chat recibido no va en `recursos/`: va dentro de `registro.txt`, en `Solicitud original:`.
+  - Imágenes optimizadas (WebP o JPG comprimido, ancho máximo 1600 px). Procura que cada una pese menos de 300 KB.
+  - PDF solo si es el documento oficial y no pasa de 1 MB; si no, guarda su texto.
+  - Peso total de `recursos/` por solicitud: idealmente menos de 1 MB, y nunca más de 5 MB. Si no cabe, guarda una versión resumida y anota en `registro.txt` dónde está el original.
+  - No subas videos, comprimidos (`.zip`, `.7z`), hojas de cálculo grandes ni copias de contenido que ya está en el repositorio. Tampoco archivos con credenciales o datos personales innecesarios.
+  - Comprueba el peso antes del commit y lista los recursos en `registro.txt`.
+- **Commit:** el mensaje sigue la convención del repositorio. Para una solicitud sin desarrollo usa `docs: registrar solicitud (<número de servicio>)`.
 
 ## Nombre de la conversación
 
