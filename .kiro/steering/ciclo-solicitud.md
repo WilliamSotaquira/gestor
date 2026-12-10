@@ -32,9 +32,9 @@ Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, 
 
 Toda solicitud deja un archivo de texto que conserva la solicitud completa y un resumen de lo atendido. Es el commit mínimo de cualquier solicitud: en una solicitud sin desarrollo es lo único que se versiona, y en una con desarrollo va en el mismo commit que los archivos modificados.
 
-- **Ruta:** carpeta `docs/solicitudes/<número de servicio>/` con el archivo `registro.txt` y, solo si hacen falta, una subcarpeta `recursos/`. Usa el número exactamente como lo dio el usuario.
+- **Ruta:** carpeta `docs/solicitudes/<número de servicio>/` con el archivo `registro.md` y, solo si hacen falta, una subcarpeta `recursos/`. Usa el número exactamente como lo dio el usuario.
 - **Cuándo se crea:** al cerrar el caso, antes del commit. Si el usuario lo pide antes, se crea con lo que haya y se completa después.
-- **Formato de `registro.txt`:** texto plano, sin tablas ni marcado. Primero los campos de abajo y después la sección `Solicitud original:`. No hay límite de líneas: el registro debe quedar completo, sin recortar ni escatimar.
+- **Formato de `registro.md`:** Markdown liviano. Los campos de abajo van como lista, un campo por línea, y la solicitud original en una sección `## Solicitud original`. El texto original se pega tal cual, sin darle formato. No hay límite de líneas: el registro debe quedar completo, sin recortar ni escatimar.
 - **Solicitud original.** Todo lo que el usuario comparte como solicitud queda clasificado como solicitud y se guarda completo, sea cual sea su forma: un correo, una cadena de correos, un chat de WhatsApp, un mensaje reenviado, una invitación, el resumen de una llamada o texto libre. Copia el texto tal como lo pegó el usuario, sin reescribirlo ni resumirlo: remitente, destinatarios, fecha, asunto y cuerpo cuando existan. Si hay varios mensajes, inclúyelos todos, en orden, del más antiguo al más reciente. Solo se puede omitir lo claramente repetido: firmas y avisos legales idénticos, y mensajes citados que ya aparecen enteros más arriba en la misma cadena. En caso de duda, conserva. Si la solicitud llegó como imagen o archivo adjunto, transcribe todo su contenido en texto y no guardes el archivo, salvo que sea necesario (ver recursos).
 - **Conversación posterior.** Además de la solicitud original, registra en `Respuesta:` y `Pendientes:` lo que se resolvió o decidió con el usuario en la conversación, con el detalle suficiente para reconstruirlo (decisiones, criterios acordados, datos confirmados).
 - **Contenido**, un campo por línea:
@@ -50,12 +50,12 @@ Toda solicitud deja un archivo de texto que conserva la solicitud completa y un 
   - `Recursos:` archivos de `recursos/` con su peso, o "ninguno".
 - **No incluyas** contraseñas, tokens, correos personales ni datos de terceros que no sean necesarios. Si la respuesta incluyó un documento largo (inventarios, tablas), guárdalo en `recursos/` como texto liviano y anótalo en `Recursos:`.
 - **Recursos de respaldo.** Guarda en `recursos/` los archivos necesarios para entender o sustentar la solicitud: el documento entregado (inventario, anexo, respuesta) o la evidencia clave. Solo los necesarios, siempre ligeros y optimizados:
-  - Prefiere texto (`.txt`, `.md`, `.csv`, `.html`). El correo o chat recibido no va en `recursos/`: va dentro de `registro.txt`, en `Solicitud original:`.
+  - Prefiere texto (`.md`, `.txt`, `.csv`, `.html`). El correo o chat recibido no va en `recursos/`: va dentro de `registro.md`, en `Solicitud original:`.
   - Imágenes optimizadas (WebP o JPG comprimido, ancho máximo 1600 px). Procura que cada una pese menos de 300 KB.
   - PDF solo si es el documento oficial y no pasa de 1 MB; si no, guarda su texto.
-  - Peso total de `recursos/` por solicitud: idealmente menos de 1 MB, y nunca más de 5 MB. Si no cabe, guarda una versión resumida y anota en `registro.txt` dónde está el original.
+  - Peso total de `recursos/` por solicitud: idealmente menos de 1 MB, y nunca más de 5 MB. Si no cabe, guarda una versión resumida y anota en `registro.md` dónde está el original.
   - No subas videos, comprimidos (`.zip`, `.7z`), hojas de cálculo grandes ni copias de contenido que ya está en el repositorio. Tampoco archivos con credenciales o datos personales innecesarios.
-  - Comprueba el peso antes del commit y lista los recursos en `registro.txt`.
+  - Comprueba el peso antes del commit y lista los recursos en `registro.md`.
 - **Commit:** el mensaje sigue la convención del repositorio. Para una solicitud sin desarrollo usa `docs: registrar solicitud (<número de servicio>)`.
 
 ## Nombre de la conversación

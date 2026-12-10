@@ -1,17 +1,25 @@
-Servicio: CUL-CU-M-261210-001
-Entidad: Culturas (Ministerio de las Culturas, portal en SharePoint)
-Tipo de solicitud: cadena de correos
-Solicitante: Paola Andrea Sanabria Mahecha, contratista, Oficina Asesora de Comunicaciones. Reenvía el requerimiento de Daniel Stiven Garay Sánchez, Profesional Especializado.
-Fecha: 9 de diciembre de 2026 (correo original 6:11 p. m., reenvío 7:29 p. m.). Los insumos se pedían a más tardar el viernes 11 de diciembre de 2026; el recordatorio de Paola dice que el plazo vence en la tarde del día en que se envía.
-Asunto: Solicitud Insumos Petición MC62487E2026
+- **Servicio:** CUL-CU-M-261210-001
+- **Entidad:** Culturas (Ministerio de las Culturas, portal en SharePoint)
+- **Tipo de solicitud:** cadena de correos
+- **Solicitante:** Paola Andrea Sanabria Mahecha, contratista, Oficina Asesora de Comunicaciones. Reenvía el requerimiento de Daniel Stiven Garay Sánchez, Profesional Especializado.
+- **Fecha:** 9 de diciembre de 2026 (correo original 6:11 p. m., reenvío 7:29 p. m.). Los insumos se pedían a más tardar el viernes 11 de diciembre de 2026; el recordatorio de Paola dice que el plazo vence en la tarde del día en que se envía.
+- **Asunto:** Solicitud Insumos Petición MC62487E2026
+- **Cambios en archivos:** ninguno en el portal. Solo este registro y su recurso.
+- **Recursos:** recursos/respuesta-numeral-27.md (aprox. 4 KB)
 
-Solicitud:
+
+## Solicitud
+
 Insumos para responder el numeral 27 del derecho de petición MC62487E2026 (representante a la Cámara Andrea Vargas): si desde el 7 de agosto de 2026 se retiró, modificó o eliminó contenido del portal institucional. Se pide responder sí o no, entregar el inventario con fecha, razón y nombre de quien lo solicitó u ordenó, y los soportes. Si no hubo cambios, confirmarlo expresamente.
 
-Respuesta:
+
+## Respuesta
+
 Se respondió que sí. Se elaboró un documento con dos tablas (retiros y reemplazos; modificaciones y actualizaciones) con fecha, cambio realizado, razón y solicitante. Va en recursos/respuesta-numeral-27.md. El envío por correo a Paola lo hizo el usuario.
 
-Criterios acordados en la conversación:
+
+## Criterios acordados en la conversación
+
 - La respuesta es solo del trabajo del usuario. Las actividades de Laura Camila Cerón Bonell las envió ella aparte y no se repiten.
 - Se incluyen únicamente cambios de contenido existente del portal con solicitud expresa. Quedan fuera las tareas de gestión (reuniones, informes, respuestas a peticiones), la limpieza interna del repositorio, el contenido nuevo y los cambios sin solicitante verificable.
 - No se menciona el sistema de gestión de casos ni se incluyen números de caso. La respuesta queda respaldada por el correo y no es un ejercicio auditable.
@@ -20,17 +28,21 @@ Criterios acordados en la conversación:
 - El solicitante de los perfiles de agosto es Jaime Triana. El del reemplazo del 29 de noviembre en la cartelera es Janeth Lemos Cortes, por deducción de la fecha del aviso.
 - Fuentes usadas: historial git de sites/culturas/ (empieza el 11/08/2026), reporte de tiempo del sistema de gestión de casos del 10/12/2026 y la relación de cambios de Laura Cerón.
 
-ITIL generada (subservicio: Tareas administrativas e informes):
+
+## ITIL generada (subservicio: Tareas administrativas e informes)
+
 Generar y remitir los insumos para el numeral 27 de la petición MC62487E2026: verificar si desde el 7 de agosto de 2026 se retiraron, modificaron o eliminaron contenidos del portal institucional, y consolidar inventario con fecha, razón y solicitante, con sus soportes. Actividad: Respuesta de insumos al numeral 27 (4 subtareas): revisar el historial de cambios (60 min), consolidar el inventario (40 min), reunir soportes (30 min), informar a Paola Andrea Sanabria Mahecha (5 min).
 
-Cambios en archivos: ninguno en el portal. Solo este registro y su recurso.
-Pendientes:
+
+## Pendientes
+
 - Razón de casi todos los cambios: "Por confirmar".
 - Fechas aproximadas en varios cambios.
 - Solicitante del reemplazo del 29 de noviembre deducido, no confirmado.
-Recursos: recursos/respuesta-numeral-27.md (aprox. 4 KB)
 
-Solicitud original:
+## Solicitud original
+
+```text
 
 --- Correo 1 (original) ---
 De: Daniel Stiven Garay Sanchez <dgaray@mincultura.gov.co>
@@ -126,3 +138,4 @@ William Mauricio Sotaquirá Garavito
 wsotaquira@mincultura.gov.co
 Teléfono: 3424100 ext. 1251
 Calle 9 No. 8-31 Bogotá D.C. Colombia www.mincultura.gov.co
+```
