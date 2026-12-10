@@ -109,6 +109,26 @@
 #plan-navidad .pn-accion p { margin: 0; font-size: .95rem; }
 #plan-navidad .pn-footer { background: var(--pn-pie); color: #fff; padding: 1.2rem 0; font-size: .9rem; text-align: center; }
 #plan-navidad .pn-footer p { margin: 0; font-size: inherit; }
+/* Bloques informativos de Recomendaciones y datos de actividades/acciones */
+#plan-navidad .pn-bloques { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+@media (min-width: 992px) { #plan-navidad .pn-bloques { grid-template-columns: repeat(2, minmax(0, 1fr)); } #plan-navidad .pn-bloque--ancho { grid-column: 1 / -1; } }
+#plan-navidad .pn-bloque { background: #fff; color: var(--pn-texto); border: 3px solid var(--pn-amarillo); border-radius: 22px; padding: 1.25rem 1.5rem; }
+#plan-navidad .pn-bloque h3 { font-size: 1.5rem; font-weight: 900; color: var(--pn-vino); margin: 0 0 .5rem; }
+#plan-navidad .pn-bloque h4 { font-family: var(--pn-display); font-size: 1.1rem; font-weight: 800; color: var(--pn-vino); margin: 1rem 0 .4rem; }
+#plan-navidad .pn-bloque p:last-child, #plan-navidad .pn-bloque ul:last-child { margin-bottom: 0; }
+#plan-navidad .pn-bloque a { color: var(--pn-vino); font-weight: 700; text-decoration: underline; }
+#plan-navidad .pn-lista > li { padding: .15rem 0; }
+#plan-navidad .pn-lista .pn-lista { margin: .15rem 0 .15rem 1.25rem; }
+#plan-navidad .pn-datos { margin: 0 0 .75rem; font-size: 1rem; }
+#plan-navidad .pn-datos > div { margin: 0 0 .15rem; }
+#plan-navidad .pn-datos dt, #plan-navidad .pn-datos dd { display: inline; margin: 0; }
+#plan-navidad .pn-datos dt { font-weight: 700; margin-right: .3rem; }
+#plan-navidad .pn-card__body .pn-datos:last-child { margin-bottom: 0; }
+#plan-navidad .pn-accion { align-items: flex-start; }
+#plan-navidad .pn-accion > div { min-width: 0; }
+#plan-navidad .pn-accion p { margin: 0 0 .5rem; }
+#plan-navidad .pn-accion p:last-child { margin-bottom: 0; }
+#plan-navidad .pn-accion .pn-lista { margin: 0 0 .5rem; font-size: .95rem; }
 /* Tablet y móvil */
 @media (max-width: 991.98px) {
   #plan-navidad .pn-hero { min-height: 0; padding-bottom: 6rem; background-image: linear-gradient(90deg, rgba(20, 5, 12, .8), rgba(20, 5, 12, .6)), url("https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/hero-680.webp"); }
@@ -200,28 +220,58 @@
               </div>
               <div id="pn-panel-transporte" role="tabpanel" aria-labelledby="pn-tab-transporte" hidden>
                 <img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/reco-transporte-publico.svg" alt="" width="130" height="130" loading="lazy">
-                <div><p class="pn-escena__rotulo">Si usted es…</p><h3>Usuario de transporte público</h3><p>Utilice la app Transmi para planear el recorrido y tenga cargada la tarjeta TuLlave.</p></div>
+                <div><p class="pn-escena__rotulo">Si usted es…</p><h3>Usuario de transporte público</h3><p>Utilice la TransMiApp para planear el recorrido y tenga cargada la tarjeta TuLlave.</p></div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+        <div class="pn-bloques">
+          <section id="pn-transporte" class="pn-bloque" aria-labelledby="pn-transporte-titulo">
+            <h3 id="pn-transporte-titulo">Transporte público</h3>
+            <p>Planea tus recorridos en temporada navideña.</p>
+            <p>Consulta los horarios de operación del transporte público:</p>
+            <ul class="pn-lista">
+              <li><strong>TransMilenio:</strong> de lunes a sábado, de 4:00 a. m. a 11:00 p. m.; domingos y festivos, de 5:00 a. m. a 10:00 p. m.</li>
+              <li><strong>TransMiCable:</strong> de lunes a sábado, de 4:30 a. m. a 10:00 p. m.; domingos y festivos, de 5:30 a. m. a 9:00 p. m.</li>
+            </ul>
+          </section>
+          <section id="pn-taxis" class="pn-bloque" aria-labelledby="pn-taxis-titulo">
+            <h3 id="pn-taxis-titulo">Taxis</h3>
+            <p>La ciudad cuenta con 40 zonas amarillas habilitadas para tomar el servicio de taxi, con 216 cupos. De esta forma se evita abordar vehículos en lugares no autorizados.</p>
+            <h4>Antes de tomar un servicio de taxi, escanear y verificar</h4>
+            <p>Para consultar la información del taxi y su conductor, es importante escanear el código QR ubicado en la ventana del vehículo.</p>
+            <!-- PENDIENTE: el texto entregado indica "(Foto)" aquí. Falta la imagen del código QR en la ventana del taxi (la aporta el usuario). Insertar con alt descriptivo cuando esté disponible. -->
+            <p>Si no está el código QR, verificar el servicio a través de <a href="https://portalmimovilidad.movilidadbogota.gov.co/#/pages/taxis">Mi Movilidad a un Clic</a>.</p>
+          </section>
+          <section id="pn-operacion" class="pn-bloque pn-bloque--ancho" aria-labelledby="pn-operacion-titulo">
+            <h3 id="pn-operacion-titulo">Operación reforzada en temporada navideña</h3>
+            <p>Para atender el incremento de usuarios durante la temporada de compras y los eventos navideños, se implementarán medidas para fortalecer la operación del transporte público:</p>
+            <ul class="pn-lista">
+              <li><strong>Estaciones temporales Jiménez y San Victorino:</strong> se adecuaron los accesos y las salidas mediante la instalación de vallas y la organización de los flujos de usuarios, con el propósito de facilitar desplazamientos seguros y mantener la operación ante el aumento de la demanda en el centro de la ciudad.</li>
+              <li><strong>Operación para eventos navideños:</strong> se contará con servicios reforzados dentro de los horarios habituales de operación, de acuerdo con el tipo de día.</li>
+              <li><strong>Conexión con el parque El Tunal:</strong> la ruta MH83 tendrá una parada adicional en la estación Santa Lucía, que facilitará la conexión de los usuarios de la avenida Caracas sur con el parque El Tunal y la zona centro, fortaleciendo el acceso a estos sectores durante la temporada de eventos.</li>
+            </ul>
+            <p><strong>Más información:</strong> consulta la aplicación TransMiApp para planear tus recorridos.</p>
+          </section>
+        </div>      </div>
     </section>
     <!-- ACTIVIDADES -->
     <section id="pn-act" class="pn-seccion pn-seccion--vino" aria-labelledby="pn-act-titulo">
       <div class="pn-hero__luces" aria-hidden="true"></div>
       <div class="pn-container">
         <h2 id="pn-act-titulo" class="pn-titulo">Actividades</h2>
-        <p class="pn-intro">Durante diciembre hay espacios para aprender, celebrar y moverse con prudencia.</p>
+        <p class="pn-intro">Durante diciembre hay espacios para aprender, celebrar y moverse con prudencia. Estos son los horarios de cada actividad, ¡participe!</p>
         <ul class="pn-grid pn-grid--4">
-          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-ciclovia-nocturna.webp" alt="Ciclistas y motociclistas en una avenida de Bogotá de noche, con luces navideñas sobre la vía" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Ciclovía nocturna</h3></div></article></li>
-          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-novenas-navidenas.webp" alt="Artistas disfrazados en un escenario con decoración navideña" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Cultura en novenas navideñas</h3></div></article></li>
+          <li><article class="pn-card"><div class="pn-card__body"><h3>Tintatón</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>miércoles, 9 de diciembre</dd></div><div><dt>Lugar:</dt><dd>Av. Boyacá por Calle 53, sentido sur–norte</dd></div><div><dt>Horario:</dt><dd>4:00 p. m. a 8:00 p. m.</dd></div></dl></div></article></li>
+          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-registro-bici-comercios.webp" alt="Persona revisando una bicicleta en un punto de registro" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Registro bici comercios</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>9 al 12 de diciembre</dd></div><div><dt>Lugar:</dt><dd>sector comercial Siete de agosto</dd></div><div><dt>Horario:</dt><dd>10:00 a.m. a 3:00 p.m.</dd></div></dl><dl class="pn-datos"><div><dt>Fecha:</dt><dd>15 al 19 de diciembre</dd></div><div><dt>Lugar:</dt><dd>Sector comercial 122</dd></div><div><dt>Horario:</dt><dd>10:00 a.m. a 3:00 p.m.</dd></div></dl></div></article></li>
+          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-ciclovia-nocturna.webp" alt="Ciclistas y motociclistas en una avenida de Bogotá de noche, con luces navideñas sobre la vía" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Ciclovía nocturna</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>jueves, 10 de diciembre</dd></div><div><dt>Horario:</dt><dd>6:00 p. m. a 12:00 a. m.</dd></div></dl></div></article></li>
+          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-registraton-bicis.webp" alt="Personas con sus bicicletas en un puesto de registro" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Registratón de bicis</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>Jueves 10 de Diciembre</dd></div><div><dt>Lugar:</dt><dd>Plazoleta externa - Museo Nacional</dd></div><div><dt>Horario:</dt><dd>6:00 p. m. a 10:00 p. m.</dd></div></dl></div></article></li>
+          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-novenas-navidenas.webp" alt="Artistas disfrazados en un escenario con decoración navideña" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Presentación en novenas navideñas</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>16 al 22 de diciembre</dd></div><div><dt>Lugar:</dt><dd>centros comerciales</dd></div><div><dt>Horario:</dt><dd>desde las 6:00 p. m.</dd></div></dl></div></article></li>
+          <li><article class="pn-card"><div class="pn-card__body"><h3>Confiésale a Prudencia</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>jueves, 17 de diciembre</dd></div><div><dt>Lugar:</dt><dd>Sector de la calle 85 con carrera 15</dd></div><div><dt>Horario:</dt><dd>2:00 p. m.  a 6:00 p. m.</dd></div></dl></div></article></li>
+          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-curso-motociclistas.webp" alt="Instructor y motociclistas durante un curso práctico, con conos en el piso" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Curso teórico práctico para motociclistas</h3><dl class="pn-datos"><div><dt>Fecha:</dt><dd>sábado, 19 de diciembre</dd></div><div><dt>Lugar:</dt><dd>Av. Villavicencio por Cra. 38, a la altura de la Casa de la Cultura de Ciudad Bolívar</dd></div><div><dt>Horario:</dt><dd>8:00 a. m. a 12:00 m.</dd></div></dl></div></article></li>
           <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-parche-con-prudencia.webp" alt="Bus de servicio público circulando por una avenida de Bogotá de noche" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Parche con Prudencia</h3></div></article></li>
           <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-moviparque.webp" alt="Pista de educación vial con señales y personas recorriéndola en bicicleta" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Moviparque</h3></div></article></li>
           <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-brindis-por-la-vida.webp" alt="Motociclistas y ciudadanos con copas sin alcohol bajo una carpa" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Brindis por la vida</h3></div></article></li>
-          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-curso-motociclistas.webp" alt="Instructor y motociclistas durante un curso práctico, con conos en el piso" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Curso teórico práctico para motociclistas</h3></div></article></li>
-          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-registraton-bicis.webp" alt="Personas con sus bicicletas en un puesto de registro" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Registratón de bicis</h3></div></article></li>
-          <li><article class="pn-card"><img class="pn-card__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/actividad-registro-bici-comercios.webp" alt="Persona revisando una bicicleta en un punto de registro" width="800" height="450" loading="lazy"><div class="pn-card__body"><h3>Registro bici comercios</h3></div></article></li>
         </ul>
       </div>
     </section>
@@ -231,11 +281,14 @@
         <h2 id="pn-acc-titulo" class="pn-titulo">Acciones</h2>
         <p class="pn-intro">Mientras la ciudadanía celebra y hace sus compras, la Secretaría trabaja en las vías para que moverse sea más ordenado y seguro. Estas son las acciones que se implementan durante este mes:</p>
         <ul class="pn-grid pn-grid--2">
-          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-pico-y-placa-regional.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Pico y placa regional</h3></div></article></li>
-          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-pico-y-placa.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Pico y placa</h3></div></article></li>
-          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-centros-servicios.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Horarios de atención en Centros de Servicios de Movilidad</h3></div></article></li>
-          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-horarios-concesiones.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Horarios de atención concesiones y otros servicios</h3></div></article></li>
-          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-orvi.svg" alt="" width="76" height="76" loading="lazy"><div><h3>ORVI · Orientación a víctimas de siniestros viales</h3></div></article></li>
+          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-pico-y-placa-regional.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Pico y placa regional</h3><p><strong>Domingo 27 de diciembre</strong></p><ul class="pn-lista"><li>12:00 m. a 4:00 p. m. ingresan placas pares</li><li>4:00 p. m. a 8:00 p. m. ingresan placas impares</li></ul></div></article></li>
+          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-pico-y-placa.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Pico y placa</h3><p>La medida de pico y placa para carros particulares se mantiene de manera habitual:</p><ul class="pn-lista"><li><strong>Días pares:</strong> 6 - 7 - 8 - 9 - 0</li><li><strong>Días impares:</strong> 1 - 2 - 3 - 4 - 5</li></ul></div></article></li>
+          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-centros-servicios.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Horarios de atención: Centros de Servicios de Movilidad (calle 13 y Paloquemao)</h3><ul class="pn-lista"><li><strong>24 de diciembre:</strong> 8:00 a. m. a 2:00 p. m.</li><li><strong>25 de diciembre:</strong> Festivo, sin atención.</li><li><strong>26 de diciembre:</strong><ul class="pn-lista"><li>Calle 13: 7:00 a. m. a 5:00 p. m.</li><li>Paloquemao: 8:00 a. m. a 12:00 m.</li></ul></li><li><strong>31 de diciembre:</strong> Sin atención.</li><li><strong>1 de enero:</strong> Festivo, sin atención.</li><li><strong>2 de enero:</strong><ul class="pn-lista"><li>Calle 13: 7:00 a. m. a 5:00 p. m.</li><li>Paloquemao: 8:00 a. m. a 12:00 m.</li></ul></li></ul></div></article></li>
+          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-horarios-concesiones.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Horarios de atención: Ventanilla Única de Servicios (VUS)</h3><p><strong>Del 28 al 30 de diciembre de 2026</strong></p><p>Las sedes de la VUS están habilitadas, excepto San Cristóbal, Altavista, Meridiano y Tribeca.</p><p>Lunes a viernes: 7:00 a. m. a 7:00 p. m.</p><p>Jornada extendida para facilitar el cierre de año y atender picos de demanda previos a los festivos.</p><p><strong>31 de diciembre de 2026</strong></p><p>21 puntos de atención VUS, ubicados en concesionarios de venta de vehículos en Bogotá.</p><p>Jornada flexible según la demanda y necesidad de la operación.</p><p><strong>2 y 3 de enero de 2027:</strong> no habrá servicio</p><p><strong>4 al 9 de enero de 2027</strong></p><p>Sedes habilitadas: CC San Rafael, CC. Carrera y CC Gran Plaza Bosa .</p><p>Horario de atención: 8:00 a. m. a 5:00 p. m.</p><p><strong>A partir del 12 de enero de 2027</strong></p><p>Todas las VUS operarán en su horario habitual</p></div></article></li>
+          <li><article class="pn-accion"><div><h3>Horarios de atención: salida de patios</h3><p><strong>2 de enero de 2027</strong></p><p>Sedes habilitadas: Nuestro Bogotá</p><p>Horario de atención: 7:00 a .m. a 2:00 p. m.</p><p>Se fortalecerá la capacidad operativa con el fin de contar con el personal exclusivamente dedicado a esta labor, garantizando cobertura, agilidad y control en la atención.</p><p><strong>3 de enero de 2027:</strong> no habrá servicio.</p><p><strong>Del 4 al 9 de enero de 2027</strong></p><p>Sedes habilitadas: Nuestro Bogotá.</p><p>Horario de atención: 8:00 a. m. a 6:00 p. m.</p></div></article></li>
+          <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-orvi.svg" alt="" width="76" height="76" loading="lazy"><div><h3>ORVI · Oficina de Orientación para Víctimas de Siniestros Viales</h3><ul class="pn-lista"><li><strong>24, 26 y 31 de diciembre:</strong> 8:00 a. m. a 12:00 m. – Atención presencial y virtual.</li><li><strong>25 de diciembre y 1 de enero:</strong> Festivo, sin atención.</li><li><strong>2 de enero:</strong> 8:00 a. m. a 12:00 m. – Atención virtual.</li></ul></div></article></li>
+          <li><article class="pn-accion"><div><h3>Centro de Conciliación</h3><p><strong>Lunes a viernes</strong></p><p>8:00 a. m. a 4:00 p. m., en jornada continua.</p><ul class="pn-lista"><li><strong>24 de diciembre:</strong> 8:00 a. m. a 12:00 m.</li><li><strong>31 de diciembre:</strong> No habrá atención al público.</li></ul></div></article></li>
+          <li><article class="pn-accion"><div><h3>Patios y grúas</h3><p>Durante diciembre de 2026 y enero de 2027, mantendrá su horario de atención 24/7.</p></div></article></li>
           <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-personal-en-via.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Personal en vía</h3></div></article></li>
           <li><article class="pn-accion"><img src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-03/accion-operativos-control.svg" alt="" width="76" height="76" loading="lazy"><div><h3>Operativos de control</h3></div></article></li>
         </ul>
