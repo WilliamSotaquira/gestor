@@ -35,6 +35,7 @@ Una solicitud puede quedar en pausa (pausado, suspendido, aplazado u otro estado
 - **Estado:** lo da el usuario, en texto libre. Se anota en una línea `Estado:` del `registro.md`.
 - **Registro al pausar:** se crea `docs/solicitudes/<número>/registro.md` con lo que haya (solicitud original completa y `Pendientes:` con lo que falta y de quién).
 - **Índice:** `docs/solicitudes/pendientes.md`, una línea por solicitud abierta: `<número> | <estado> | <fecha de pausa> | <qué falta>`.
+- **Motivo de la pausa:** al pausar, entrega al usuario en un párrafo muy breve (dos o tres frases) el motivo de la pausa: qué se pidió, por qué queda en pausa y qué falta para retomarla. Se da en el mismo mensaje en que se informa el commit del registro.
 - **Commit al pausar:** solo el registro y el índice, con `docs: registrar solicitud pendiente (<número>)`. No incluye cambios de código a medias, que quedan sin commitear hasta el cierre. El push se hace directo, sin confirmación previa.
 - **Retomar:** el usuario da el número de servicio; se lee el `registro.md` y se continúa desde `Pendientes:`. Al cerrar, se quita la línea de `pendientes.md`, se quita o actualiza `Estado:` y se sigue con el ciclo normal (limpieza y commit `<tipo>: <descripción> (<número>)`).
 - **Consulta:** si el usuario pregunta por pendientes, se lee `pendientes.md`. Al iniciar una conversación nueva con pendientes abiertas, se recuerda una sola vez.
