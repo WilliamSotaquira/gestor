@@ -1,0 +1,101 @@
+# CUL-CU-L-261211-001
+- Servicio: CUL-CU-L-261211-001
+- Estado: en curso, aplazado (2026-12-11). No alcanza a entregarse antes del 14 de diciembre; se estima entregar durante la vigencia de diciembre.
+- Entidad: Culturas
+- Solicitante: Diana Cristina Vargas Quintero (Dirección de Estrategia, Desarrollo y Emprendimiento, DEDE). Solicitud de aprobación de diseño de Alicia Jiménez Mantilla (Grupo Divulgación y Prensa) y matriz de call to action de María José Silva Zanna.
+- Fecha: 2026-12-11 (fecha de apertura del caso; los correos no traen fecha explícita)
+- Tipo de solicitud: cadena de correos
+- Proyecto: asociada al proyecto del Observatorio (actualización que llega desde los documentos). Se vincula a ese proyecto en la plataforma de servicio.
+- Subservicio ITIL: Gestión de Secciones Especiales y Campañas
+- Solicitud: ajustar la landing del Observatorio (`sites/culturas/landings/observatorio`). (1) Vista más infográfica, con cifras grandes y enlaces desde las piezas, en vez de la estructura repetida título-descripción-botón. (2) Investigaciones, solo: Economías de la fiesta (con portada), Actualización de la Encuesta de Consumo Cultural, Emprendimientos culturales, Territorios Bioculturales (revisar el título), Churo cósmico, Cartografía de saberes; se elimina "Casos de estudio piloto". (3) Publicaciones: Cuadernillo de financiación (con portada), Cuadernillo de propiedad intelectual (con portada), Tierra de aguas (con portada), FARO (sin portadas). (4) Retirar: Documento de Escuelas Taller, Diversidad biocultural en el río Magdalena, Turismo cultural y comunitario, Coca, Estación de la Sabana, Revista La Abundancia, y el apartado de la revista de la Red Nacional de Observatorios con la sección de artículos, diagnósticos, entrevistas y su descripción. (5) Estímulos pasa al Repositorio y deja de ser apartado individual. (6) Aplicar los call to action de la hoja adicional del Excel `2026_10_08_Matriz_Montaje_Micrositio_Observatorio.xlsx`.
+- Respuesta: ninguna todavía. ITIL generada y caso abierto. El responsable decidió procesarla como actividad en curso y aplazarla porque no alcanza a entregarse antes del 14 de diciembre.
+- Cambios en archivos: ninguno
+- Pendientes: obtener el Excel de la matriz (con la hoja de call to action) y las visualizaciones horizontal y vertical del Drive; luego aplicar los ajustes a la landing, publicar y responder. Entrega estimada: vigencia de diciembre. Quien lo hace: William Sotaquirá.
+- Recursos: ninguno
+
+## Solicitud original
+
+Landing Observatorio de Cultura y Economía
+
+Alicia Cristina Jimenez Mantilla
+Para: Jazmin Rodriguez Cespedes; Diana Cristina Vargas Quintero; Adela Marcela Triana Arevalo; William Mauricio Sotaquira Garavito; Wilson Alexander Estrada Ardila; Jaime Hernan Cortes Fonseca; Alejandro Tamayo Montoya
+
+Estimadas, buenas tardes:
+Con el propósito de continuar avanzando en el desarrollo y la carga de contenidos por parte del equipo web, solicitamos su aprobación de las visualizaciones adjuntas correspondientes al look and feel y la estructura de diseño (las cuales ya cuentan con el visto bueno de los jefes de la OAC), así como la validación final de los textos de las secciones.
+De igual manera, les agradecemos compartir las actualizaciones de los textos call to action y llamados a la acción de los botones, que hayan proyectado desde el área técnica, de acuerdo con la versión final de la arquitectura de la landing concertada con nuestro equipo. Esta información sería valiosa para complementarla con la línea narrativa de la estrategia, si aplica.
+Agradecemos su apoyo con esta retroalimentación para avanzar con los tiempos proyectados de carga.
+Anexos en Drive: Visualizaciones horizontal y vertical para su respectiva adaptación.
+Enlace: LANDING OBSERVATORIO
+
+Quedamos atentos.
+Gracias, un abrazo.
+Alicia Jiménez Mantilla
+Grupo Divulgación y Prensa
+
+---
+
+Diana Cristina Vargas Quintero
+Para: Alicia Cristina Jimenez Mantilla; Jazmin Rodriguez Cespedes; Maria Jose Silva Zanna; William Mauricio Sotaquira Garavito; Wilson Alexander Estrada Ardila; Jaime Hernan Cortes Fonseca; Alejandro Tamayo Montoya; Marcos Fidel Hernandez Vergara
+
+Estimado equipo de Divulgación y Prensa.
+Buenas tardes, espero que estén bien.
+Muchas gracias por el trabajo adelantado en el micrositio; cada vez vemos la propuesta mucho más materializada. A continuación, consolidamos las observaciones y recomendaciones del equipo de la DEDE:
+1. Navegación y diseño
+La propuesta es ordenada, pero la navegación podría ser más dinámica. Actualmente se percibe muy cuadriculada, con una estructura repetida de título, descripción y botón de "Conoce más" o "Descarga".
+Sugerimos retomar la idea planteada en la bitácora que adelantamos previamente, con una vista más infográfica que integre datos, infografías, pósteres, códigos QR y otras piezas que hemos producido, con enlaces desde esos mismos elementos para ampliar la información. Esto resultaría más atractivo a la vista e invitaría a interactuar.
+2. Textos y llamados a la acción
+Consideramos importante que cada botón guarde relación con el texto que acompaña, pues un llamado a la acción llamativo funciona mejor cuando lo precede un contenido igualmente dinámico.
+Por ejemplo: "¿Sabías que la Cuenta Satélite…? [dato destacado]. Desliza para conocer más".
+También recomendamos destacar cifras en gran formato que capten la atención. Sería muy valioso incluir tableros interactivos, por ejemplo, en Power BI, que les podemos brindar según nos recomienden.
+3. Ajustes en las secciones
+Por solicitud de nuestra Dirección, la distribución debe quedar así:
+Investigaciones (únicamente):
+Economías de la fiesta (con portada)
+Actualización de la Encuesta de Consumo Cultural
+Emprendimientos culturales
+Territorios Bioculturales (revisar el título, que aparece sin la letra inicial
+Churo cósmico
+Cartografía de saberes
+Al integrarse estos contenidos en Investigaciones, se elimina el apartado de "Casos de estudio piloto".
+Publicaciones:
+Cuadernillo de financiación (con portada)
+Cuadernillo de propiedad intelectual (con portada)
+Tierra de aguas (con portada)
+FARO (sin portadas)
+Contenidos que se retiran:
+Documento de Escuelas Taller
+Diversidad biocultural en el río Magdalena
+Turismo cultural y comunitario
+Coca
+Estación de la Sabana
+Revista La Abundancia
+Apartado de la revista de la Red Nacional de Observatorios, junto con la sección siguiente de artículos, diagnósticos, entrevistas y su descripción
+Reubicación:
+La información de Estímulos pasa al Repositorio y deja de ser un apartado individual.
+Agradecemos su disposición para incorporar estos ajustes. Quedamos atentos a sus comentarios y a la nueva versión.
+
+Diana Cristina Vargas Quintero
+Coordinadora Grupo de Gestión del Conocimiento para la Economía Cultural
+Dirección de Estrategia, Desarrollo y Emprendimiento
+
+---
+
+Maria Jose Silva Zanna
+Para: Diana Cristina Vargas Quintero; Alicia Cristina Jimenez Mantilla; Jazmin Rodriguez Cespedes; William Mauricio Sotaquira Garavito; Jaime Hernan Cortes Fonseca; Alejandro Tamayo Montoya; Marcos Fidel Hernandez Vergara
+
+Estimada Alicia,
+
+Dando alcance al último correo de Diana, en el que se compartieron los ajustes de distribución de contenidos y la retroalimentación sobre la navegación de la propuesta, te comparto el archivo de Excel actualizado.
+
+2026_10_08_Matriz_Montaje_Micrositio_Observatorio.xlsx
+
+En este incluimos una hoja adicional con los call to action que teníamos pendientes.
+
+Quedamos atentas a tus comentarios y a resolver las dudas que te compartí el lunes sobre opciones de distribución y circulación del boletín.
+
+Saludos,
+María José
+
+---
+
+Nota del usuario: esta tarea está asociada al proyecto del Observatorio; es una actualización que llega desde los documentos y se debe vincular a ese proyecto.
