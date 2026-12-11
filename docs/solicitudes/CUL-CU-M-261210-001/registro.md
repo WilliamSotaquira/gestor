@@ -4,6 +4,7 @@
 - **Solicitante:** Paola Andrea Sanabria Mahecha, contratista, Oficina Asesora de Comunicaciones. Reenvía el requerimiento de Daniel Stiven Garay Sánchez, Profesional Especializado.
 - **Fecha:** 9 de diciembre de 2026 (correo original 6:11 p. m., reenvío 7:29 p. m.). Los insumos se pedían a más tardar el viernes 11 de diciembre de 2026; el recordatorio de Paola dice que el plazo vence en la tarde del día en que se envía.
 - **Asunto:** Solicitud Insumos Petición MC62487E2026
+- **Estado:** cerrada
 - **Cambios en archivos:** ninguno en el portal. Solo este registro y su recurso.
 - **Recursos:** recursos/respuesta-numeral-27.md (aprox. 4 KB)
 
@@ -15,7 +16,7 @@ Insumos para responder el numeral 27 del derecho de petición MC62487E2026 (repr
 
 ## Respuesta
 
-Se respondió que sí. Se elaboró un documento con dos tablas (retiros y reemplazos; modificaciones y actualizaciones) con fecha, cambio realizado, razón y solicitante. Va en recursos/respuesta-numeral-27.md. El envío por correo a Paola lo hizo el usuario.
+Se respondió que sí. Se elaboró un documento con dos tablas (retiros y reemplazos; modificaciones y actualizaciones) con fecha, cambio realizado, razón y solicitante. Va en recursos/respuesta-numeral-27.md. La respuesta se envió por correo a Paola el 10 de diciembre de 2026 (el usuario la dio por enviada el día anterior a la conversación de cierre). Al día siguiente se dio una instrucción a Fran sobre el manejo de datos abiertos, que el usuario consideró con lo que se cierra la solicitud. El contenido de esa instrucción no se detalló en la conversación.
 
 
 ## Criterios acordados en la conversación
