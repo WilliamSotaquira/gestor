@@ -34,4 +34,4 @@ Solo lo que se creó durante esta solicitud y ya no hace falta:
 3. Borra solo lo que quedó en la lista y confirma lo eliminado. Si un archivo está abierto en otro proceso y no se puede borrar, indícalo y deja la ruta para que el usuario lo elimine.
 4. Verifica con `git status --short` que no quedaron temporales sin versionar creados por esta solicitud.
 
-No pidas confirmación aparte para los archivos que sin duda creaste tú en esta solicitud y que están en `.agents/` o en `.tmp-*`; basta con informarlo. Para cualquier otro archivo, espera el "sí" del usuario.
+No pidas confirmación aparte para los archivos que sin duda se crearon durante esta solicitud (en `.agents/`, `.tmp-*`, o intermedios sin versionar como imágenes optimizadas ya publicadas en el gestor de contenidos); bórralos y repórtalo en el mismo mensaje del commit. Solo pregunta si hay dudas sobre quién creó un archivo o si estaba versionado.
