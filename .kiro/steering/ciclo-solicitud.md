@@ -28,6 +28,18 @@ Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, 
 - Si en el camino surge un cambio de archivos, la solicitud pasa al ciclo completo.
 - Al cerrar el caso, marca la conversación como completada.
 
+## Solicitudes pausadas
+
+Una solicitud puede quedar en pausa (pausado, suspendido, aplazado u otro estado que indique el usuario) a la espera de insumos o decisiones. No debe quedar en el olvido.
+
+- **Estado:** lo da el usuario, en texto libre. Se anota en una línea `Estado:` del `registro.md`.
+- **Registro al pausar:** se crea `docs/solicitudes/<número>/registro.md` con lo que haya (solicitud original completa y `Pendientes:` con lo que falta y de quién).
+- **Índice:** `docs/solicitudes/pendientes.md`, una línea por solicitud abierta: `<número> | <estado> | <fecha de pausa> | <qué falta>`.
+- **Commit al pausar:** solo el registro y el índice, con `docs: registrar solicitud pendiente (<número>)`. No incluye cambios de código a medias, que quedan sin commitear hasta el cierre. El push exige confirmación previa, como siempre.
+- **Retomar:** el usuario da el número de servicio; se lee el `registro.md` y se continúa desde `Pendientes:`. Al cerrar, se quita la línea de `pendientes.md`, se quita o actualiza `Estado:` y se sigue con el ciclo normal (limpieza y commit `<tipo>: <descripción> (<número>)`).
+- **Consulta:** si el usuario pregunta por pendientes, se lee `pendientes.md`. Al iniciar una conversación nueva con pendientes abiertas, se recuerda una sola vez.
+- **Conversación:** se deja con el título `<número> | <Entidad> | <tema corto>` y estado "esperando al usuario", sin marcarla como completada.
+
 ## Registro de la solicitud
 
 Toda solicitud deja un archivo de texto que conserva la solicitud completa y un resumen de lo atendido. Es el commit mínimo de cualquier solicitud: en una solicitud sin desarrollo es lo único que se versiona, y en una con desarrollo va en el mismo commit que los archivos modificados.
