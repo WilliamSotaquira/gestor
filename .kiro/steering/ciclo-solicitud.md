@@ -11,13 +11,14 @@ Toda solicitud (correo, llamada, WhatsApp) sigue el mismo ciclo. Cambia la compl
 1. **Interpretar.** El usuario pega la solicitud. Identifica entidad (Movilidad o Culturas), plataforma de publicación (Drupal o SharePoint), solicitante y dependencia, fecha del correo, y qué se pide en concreto. Si algo cambia el alcance, pregunta antes de seguir.
 2. **ITIL (automática).** Genérala sin preguntar, junto con la interpretación, siguiendo `itil-output-format`. Es el primer entregable: el usuario la usa para abrir el caso en la plataforma de servicio.
 3. **Número de servicio (obligatorio).** Lo entrega el usuario después de abrir el caso con la ITIL. No lo pidas antes de entregar la ITIL. Es la clave que ordena todo lo relacionado con la solicitud: nombre de la conversación, texto del historial y commit. Sin él no entregues el texto del historial, no pidas la confirmación de publicación ni hagas el commit: pídelo de nuevo. No inventes, deduzcas ni completes el prefijo: varía entre solicitudes y no es fijo por entidad. Usa el número exactamente como lo pegue el usuario y renombra la conversación al recibirlo.
-4. **Ubicar y responder.** Busca la página en `sites/<entidad>/cms/`. Si no existe en el repositorio (varias páginas de Movilidad viven solo en Drupal), pide de entrada el HTML vigente y créalo con ese contenido como migración, no como vista nueva. Haz el cambio directamente, sin workflow, salvo que la tarea sea grande.
+4. **Ubicar y responder.** Busca la página en `sites/<entidad>/cms/` (y, en Culturas, también en `sites/culturas/landings/`). Si no existe en el repositorio (varias páginas de Movilidad viven solo en Drupal), pide de entrada el HTML vigente y créalo con ese contenido como migración, no como vista nueva. Haz el cambio directamente, sin workflow, salvo que la tarea sea grande.
 5. **Entregar código y texto del historial, juntos.** El usuario reemplaza el código en SharePoint o Drupal y pega el texto del historial al publicar. Sin ese texto no puede publicar, así que entrégalo siempre en el mismo mensaje que el código y **antes** de pedir la confirmación de publicación. Formato del texto, breve:
    `<número de servicio> | <pestaña o sección> > <bloque>: <cambio>. Solicitado por <nombre> (<dependencia>).`
 6. **Confirmación de publicación.** Solo después de entregar el código y el texto del historial, pregunta si el cambio ya quedó publicado.
 7. **Correo de confirmación al solicitante (opcional).** Ofrécelo como opción tras la confirmación de publicación, con todas las actividades realizadas. No siempre se hace desde aquí; no lo generes sin que el usuario lo acepte o lo pida.
 8. **Cierre en la plataforma de servicio.** Lo hace el usuario (evidencia y respuesta del caso).
 9. **Versionar.** Solo tras el cierre del caso, **sin pedir confirmaciones intermedias** (ni para la limpieza, ni para el commit, ni para el push): crea el registro de la solicitud (ver "Registro de la solicitud"), limpia los archivos temporales (`limpieza-temporales`), haz commit y haz push. El commit incluye siempre ese registro, además de los archivos modificados. El mensaje del commit sigue la convención del repositorio e incluye el número de servicio al final: `<tipo>: <descripción> (<número de servicio>)`. El push se hace directamente a la rama actual (por ejemplo `git push origin main`), **sin pedir confirmación**, y nunca con `--force`. Informa en un solo mensaje lo limpiado, el commit y el resultado del push, con la lista de commits subidos (`git log origin/<rama>..<rama> --oneline` antes del push). Si un push queda mal, se corrige después con un commit nuevo o, si el usuario lo pide, revirtiéndolo. Si el entorno bloquea el push, muestra el mensaje y deja el comando para que el usuario lo ejecute.
+
 ## Solicitudes sin desarrollo
 
 Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, una aclaración, una respuesta, un trámite), el ciclo se acorta:
@@ -26,18 +27,18 @@ Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, 
 - El texto del historial del gestor de contenidos solo se entrega si hubo un cambio publicado.
 - **El commit es solo el registro de la solicitud** (ver "Registro de la solicitud"). No se hace un commit vacío. El push sigue la misma regla: directo, sin confirmación previa.
 - Si en el camino surge un cambio de archivos, la solicitud pasa al ciclo completo.
-- Al cerrar el caso, marca la conversación como completada.
+- Al cerrar el caso (registro, commit y push hechos), marca la conversación como completada.
 
 ## Solicitudes pausadas
 
 Una solicitud puede quedar en pausa (pausado, suspendido, aplazado u otro estado que indique el usuario) a la espera de insumos o decisiones. No debe quedar en el olvido.
 
-- **Estado:** lo da el usuario, en texto libre. Se anota en una línea `Estado:` del `registro.md`.
-- **Registro al pausar:** se crea `docs/solicitudes/<número>/registro.md` con lo que haya (solicitud original completa y `Pendientes:` con lo que falta y de quién).
+- **Estado:** lo da el usuario, en texto libre. Se anota en una línea `Estado:` del `registro.md`, justo después de `Servicio:`. Es un campo opcional del registro: solo existe mientras la solicitud está pausada.
+- **Número de servicio al pausar:** el registro, el índice y el commit exigen el número. Si el usuario pausa antes de tenerlo, pídeselo (recuerda que nace al abrir el caso con la ITIL) y no crees el registro ni el commit hasta recibirlo. No inventes uno provisional. `docs/solicitudes/<número>/registro.md` con lo que haya (solicitud original completa y `Pendientes:` con lo que falta y de quién).
 - **Índice:** `docs/solicitudes/pendientes.md`, una línea por solicitud abierta: `<número> | <estado> | <fecha de pausa> | <qué falta>`.
 - **Motivo de la pausa:** al pausar, entrega al usuario en un párrafo muy breve (dos o tres frases) el motivo de la pausa: qué se pidió, por qué queda en pausa y qué falta para retomarla. Si el usuario no ha dado el motivo y no se deduce de la conversación, pídeselo antes de crear el registro y no lo inventes. Se da en el mismo mensaje en que se informa el commit del registro.
 - **Commit al pausar:** solo el registro y el índice, con `docs: registrar solicitud pendiente (<número>)`. No incluye cambios de código a medias, que quedan sin commitear hasta el cierre. El push se hace directo, sin confirmación previa.
-- **Retomar:** el usuario da el número de servicio; se lee el `registro.md` y se continúa desde `Pendientes:`. Al cerrar, se quita la línea de `pendientes.md`, se quita o actualiza `Estado:` y se sigue con el ciclo normal (limpieza y commit `<tipo>: <descripción> (<número>)`).
+- **Retomar:** el usuario da el número de servicio; se lee el `registro.md` y se continúa desde `Pendientes:`. Al cerrar, se quita la línea de `pendientes.md`, se quita o actualiza `Estado:` y se completa el registro con lo resuelto (`Respuesta:`, `Cambios en archivos:`, `Pendientes:`) y se sigue con el ciclo normal (limpieza, commit `<tipo>: <descripción> (<número>)` y push).
 - **Consulta:** si el usuario pregunta por pendientes, se lee `pendientes.md`. Al iniciar una conversación nueva con pendientes abiertas, se recuerda una sola vez.
 - **Conversación:** se deja con el título `<número> | <Entidad> | <tema corto>` y estado "esperando al usuario", sin marcarla como completada.
 
@@ -52,6 +53,7 @@ Toda solicitud deja un archivo de texto que conserva la solicitud completa y un 
 - **Conversación posterior.** Además de la solicitud original, registra en `Respuesta:` y `Pendientes:` lo que se resolvió o decidió con el usuario en la conversación, con el detalle suficiente para reconstruirlo (decisiones, criterios acordados, datos confirmados).
 - **Contenido**, un campo por línea:
   - `Servicio:` número de servicio.
+  - `Estado:` solo si la solicitud está pausada (ver "Solicitudes pausadas"); se quita o actualiza al cerrar.
   - `Entidad:` Movilidad o Culturas.
   - `Solicitante:` nombre y dependencia.
   - `Fecha:` fecha de la solicitud.
@@ -79,7 +81,7 @@ Nombra cada conversación al interpretar la solicitud, con este formato:
 
 Ejemplo: `Movilidad | PQRSD petición anónima`.
 
-Cuando el usuario dé el número de servicio, antepónselo: `<número> | <Entidad> | <tema corto>`. Al cerrar el ciclo (commit hecho), marca la conversación como completada.
+Cuando el usuario dé el número de servicio, antepónselo: `<número> | <Entidad> | <tema corto>`. Al cerrar el ciclo (commit y push hechos), marca la conversación como completada.
 
 ## Reglas relacionadas
 
