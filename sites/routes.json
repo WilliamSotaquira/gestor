@@ -115,6 +115,13 @@
           "localPath": "sites/culturas/landings/intranet/index.html",
           "publicPath": "/intranet",
           "description": "Intranet del Ministerio de las Culturas, las Artes y los Saberes - Home (maqueta interna, SharePoint)"
+        },
+        {
+          "slug": "intranet-clasificados",
+          "type": "landings",
+          "localPath": "sites/culturas/landings/intranet/clasificados.html",
+          "publicPath": "/intranet/clasificados",
+          "description": "Intranet - Clasificados (vista vacía, pendiente de contenido)"
         }
       ]
     },
