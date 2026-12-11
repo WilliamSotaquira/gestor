@@ -3,12 +3,12 @@
   "hooks": [
     {
       "name": "LTM Post-Turn Capture",
-      "description": "Records agent activity to LTM memory store after each turn",
       "trigger": "Stop",
       "action": {
         "type": "command",
         "command": "python3 ltm/bin/ltm.py capture-turn"
       },
+      "description": "Records agent activity to LTM memory store after each turn",
       "enabled": true
     }
   ]
