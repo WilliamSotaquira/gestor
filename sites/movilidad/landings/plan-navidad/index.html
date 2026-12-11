@@ -109,11 +109,10 @@
 #plan-navidad .pn-accion__icono::before { content: ""; width: 42px; height: 42px; background: var(--pn-vino, #7a0f22); -webkit-mask: var(--pn-ico) center / contain no-repeat; mask: var(--pn-ico) center / contain no-repeat; }
 #plan-navidad .pn-accion h3 { margin: 0 0 .35rem; font-size: 1.2rem; font-weight: 900; color: var(--pn-vino); }
 #plan-navidad .pn-accion p { margin: 0; font-size: .95rem; }
-#plan-navidad .pn-bloque__img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 0 1rem; border-radius: 12px; }
 #plan-navidad .pn-footer { background: var(--pn-pie); color: #fff; padding: 1.2rem 0; font-size: .9rem; text-align: center; }
 #plan-navidad .pn-footer p { margin: 0; font-size: inherit; }
 /* Bloques informativos de Recomendaciones y datos de actividades/acciones */
-#plan-navidad .pn-bloques { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; align-items: start; }
+#plan-navidad .pn-bloques { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
 @media (min-width: 992px) { #plan-navidad .pn-bloques { grid-template-columns: repeat(2, minmax(0, 1fr)); } #plan-navidad .pn-bloque--ancho { grid-column: 1 / -1; } }
 #plan-navidad .pn-bloque { background: #fff; color: var(--pn-texto); border: 3px solid var(--pn-amarillo); border-radius: 22px; padding: 1.25rem 1.5rem; }
 #plan-navidad .pn-bloque h3 { font-size: 1.5rem; font-weight: 900; color: var(--pn-vino); margin: 0 0 .5rem; }
@@ -243,7 +242,6 @@
             <p>La ciudad cuenta con 40 zonas amarillas habilitadas para tomar el servicio de taxi, con 216 cupos. De esta forma se evita abordar vehículos en lugares no autorizados.</p>
             <h4>Antes de tomar un servicio de taxi, escanear y verificar</h4>
             <p>Para consultar la información del taxi y su conductor, es importante escanear el código QR ubicado en la ventana del vehículo.</p>
-            <img class="pn-bloque__img" src="https://www.movilidadbogota.gov.co/sites/default/files/micrositios/assets/2026-12-11/taxi-codigo-qr.webp" alt="Persona en un taxi mostrando el código QR de verificación desde la ventana del vehículo" width="1200" height="800" loading="lazy">
             <p>Consulta la información del taxi y de su conductor en <a href="https://portalmimovilidad.movilidadbogota.gov.co/#/pages/taxis">Mi Movilidad a un Clic</a>.</p>
           </section>
           <section id="pn-operacion" class="pn-bloque pn-bloque--ancho" aria-labelledby="pn-operacion-titulo">
