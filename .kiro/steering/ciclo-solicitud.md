@@ -54,6 +54,7 @@ Toda solicitud deja un archivo de texto que conserva la solicitud completa y un 
 - **Contenido**, un campo por línea:
   - `Servicio:` número de servicio.
   - `Estado:` solo si la solicitud está pausada (ver "Solicitudes pausadas"); se quita o actualiza al cerrar.
+  - `Estado:` solo si la solicitud está pausada (ver "Solicitudes pausadas"); se quita o actualiza al cerrar.
   - `Entidad:` Movilidad o Culturas.
   - `Solicitante:` nombre y dependencia.
   - `Fecha:` fecha de la solicitud.
@@ -72,6 +73,10 @@ Toda solicitud deja un archivo de texto que conserva la solicitud completa y un 
   - No subas videos, comprimidos (`.zip`, `.7z`), hojas de cálculo grandes ni copias de contenido que ya está en el repositorio. Tampoco archivos con credenciales o datos personales innecesarios.
   - Comprueba el peso antes del commit y lista los recursos en `registro.md`.
 - **Commit:** el mensaje sigue la convención del repositorio. Para una solicitud sin desarrollo usa `docs: registrar solicitud (<número de servicio>)`.
+
+## Cambios sin explicar
+
+Antes de modificar código, reglas o contenido, explica al usuario en qué consiste el ajuste y por qué, y espera su aprobación. Aplica también a correcciones que detectes tú durante la solicitud. No aplica a lo que este ciclo ya manda hacer sin preguntar: el registro, la limpieza, el commit y el push del cierre. Si hay cambios sin commitear que no son de esta solicitud, no los toques.
 
 ## Nombre de la conversación
 
