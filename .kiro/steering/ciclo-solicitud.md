@@ -35,6 +35,7 @@ Una solicitud puede quedar en pausa (pausado, suspendido, aplazado u otro estado
 
 - **Estado:** lo da el usuario, en texto libre. Se anota en una línea `Estado:` del `registro.md`, justo después de `Servicio:`. Es un campo opcional del registro: solo existe mientras la solicitud está pausada.
 - **Número de servicio al pausar:** el registro, el índice y el commit exigen el número. Si el usuario pausa antes de tenerlo, pídeselo (recuerda que nace al abrir el caso con la ITIL) y no crees el registro ni el commit hasta recibirlo. No inventes uno provisional. `docs/solicitudes/<número>/registro.md` con lo que haya (solicitud original completa y `Pendientes:` con lo que falta y de quién).
+- **Registro al pausar:** se crea `docs/solicitudes/<número>/registro.md` con lo que haya (solicitud original completa y `Pendientes:` con lo que falta y de quién).
 - **Índice:** `docs/solicitudes/pendientes.md`, una línea por solicitud abierta: `<número> | <estado> | <fecha de pausa> | <qué falta>`.
 - **Motivo de la pausa:** al pausar, entrega al usuario en un párrafo muy breve (dos o tres frases) el motivo de la pausa: qué se pidió, por qué queda en pausa y qué falta para retomarla. Si el usuario no ha dado el motivo y no se deduce de la conversación, pídeselo antes de crear el registro y no lo inventes. Se da en el mismo mensaje en que se informa el commit del registro.
 - **Commit al pausar:** solo el registro y el índice, con `docs: registrar solicitud pendiente (<número>)`. No incluye cambios de código a medias, que quedan sin commitear hasta el cierre. El push se hace directo, sin confirmación previa.
@@ -53,7 +54,6 @@ Toda solicitud deja un archivo de texto que conserva la solicitud completa y un 
 - **Conversación posterior.** Además de la solicitud original, registra en `Respuesta:` y `Pendientes:` lo que se resolvió o decidió con el usuario en la conversación, con el detalle suficiente para reconstruirlo (decisiones, criterios acordados, datos confirmados).
 - **Contenido**, un campo por línea:
   - `Servicio:` número de servicio.
-  - `Estado:` solo si la solicitud está pausada (ver "Solicitudes pausadas"); se quita o actualiza al cerrar.
   - `Estado:` solo si la solicitud está pausada (ver "Solicitudes pausadas"); se quita o actualiza al cerrar.
   - `Entidad:` Movilidad o Culturas.
   - `Solicitante:` nombre y dependencia.
