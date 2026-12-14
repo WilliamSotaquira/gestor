@@ -1,15 +1,25 @@
 # CUL-CU-M-261211-022
 
 - Servicio: CUL-CU-M-261211-022
-- Estado: suspendido (2026-12-11). La actividad requiere análisis y una nueva reescritura del documento con las correcciones solicitadas.
 - Entidad: Culturas
 - Solicitante: Edwin Ricardo Rodelo López (Oficina Asesora de Planeación – Grupo de Fortalecimiento Organizacional)
 - Fecha: 2026-12-11 (fecha de apertura del caso; los correos no traen fecha explícita)
 - Tipo de solicitud: cadena de correos
 - Solicitud: Edwin Rodelo entregó el Procedimiento Gestión de contenidos web, versión 0, con revisión metodológica (ajustes en rojo). Pide: (1) validar el contenido en rojo, en especial los plazos de las actividades 8 y 9 (5 y 10 días hábiles); (2) indicar el nombre de la herramienta de gestión de requerimientos y del administrador de contenidos de la página web y la intranet; (3) confirmar si los contenidos que genera la Oficina Asesora de Comunicaciones siguen excluidos del alcance y, de ser así, qué documento los regula; (4) indicar los participantes de las mesas técnicas para el cuadro de firmas. Con eso consolida la versión final para revisión técnica del coordinador del GIT Divulgación y Prensa y aprobación de la jefatura.
-- Respuesta: ninguna todavía. Subservicio ITIL: Tareas administrativas e informes. El responsable decidió suspender la actividad porque requiere análisis y una nueva reescritura del documento con las correcciones solicitadas.
-- Cambios en archivos: ninguno
-- Pendientes: analizar las observaciones, reescribir el documento con las correcciones y luego responder a Edwin Rodelo los cuatro puntos. Quien lo hace: el responsable del procedimiento (William Sotaquirá).
+- Respuesta: subservicio ITIL: Tareas administrativas e informes. La solicitud se suspendió el 2026-12-11 para analizar y reescribir el documento, y luego se retomó. Se corrigió el documento de Word (control de cambios, con ediciones mínimas) y se respondió por correo a Edwin Ricardo Rodelo López y Andrés Alfonso Ramírez Muriel, con el documento ajustado adjunto. Asunto: "RE: Versión ajustada del procedimiento de gestión de contenidos web, revisión prioritaria. Respuesta a la revisión metodológica". El caso se cerró en la plataforma de servicio. Decisiones y criterios acordados:
+  - El texto en rojo de la revisión metodológica se acoge, salvo las aclaraciones siguientes.
+  - "Programación" se reemplaza por "agendamiento" para evitar confusión con la programación de software: Alcance, política "Priorización y agendamiento", Definiciones (Cronograma de publicación), Tabla 3 ("solicitudes agendadas") y actividades 2.2 y 4.1 ("fecha agendada"). En la política, la frase quedó "el profesional web la valida o ajusta durante la revisión y agenda la gestión en el cronograma de publicación de la herramienta".
+  - Prioridad: la dependencia la propone al radicar (1.1 y política) y el profesional web la valida o ajusta (2.1, "prioridad propuesta"). Se descartó usar "indicar" o "declarar".
+  - Clasificación de la información: el profesional web no clasifica la información (reservada, clasificada, datos personales, transparencia). La declara la dependencia en 1.1: "Declarar en la solicitud que la información no es reservada ni clasificada, que no contiene datos personales sin autorización, credenciales ni configuraciones, y si corresponde a contenido de transparencia (Ley 1712 de 2014)". El registro de 1.1 quedó "Solicitud radicada en la herramienta con soportes y declaraciones de clasificación de la información; aval del responsable de la dependencia, cuando aplique".
+  - Actividad 2.1: se quitó "verificar si se trata de un contenido de transparencia" y se agregó "validar o ajustar la prioridad y el tipo de gestión". El punto de control verifica "las declaraciones de clasificación de la información diligenciadas por la dependencia" y conserva "Previene la divulgación de información inexacta, no autorizada o que exponga datos personales o la seguridad de la entidad (riesgos R-01 y R-05). Evidencia: cambio de estado registrado en la herramienta con sus observaciones", por coherencia con 5.1, 7.1 y 8.1.
+  - Actividad 9.1: se incluyó "de ser necesario" antes de formular las acciones de mejora.
+  - Plazos de las actividades 8 y 9 (5 y 10 días hábiles): se mantienen como están.
+  - Herramienta de gestión de requerimientos: hoy es GLPI, pero el procedimiento la nombra de forma genérica ("la herramienta") porque el software puede cambiar. El administrador de contenidos también queda genérico, a criterio de Andrés y Edwin.
+  - Contenidos de la Oficina Asesora de Comunicaciones: quedan excluidos del alcance porque se rigen por el Manual de Comunicaciones.
+  - Cuadro de firmas: lo gestiona Andrés. Ya incluye a Juan Martín Martín Camargo (revisión técnica), Edwin Ricardo Rodelo López (revisión metodológica) y José Yesid Bernal (aprobación).
+  - Flujograma: las imágenes no se pueden editar en el documento; se pidió a Edwin cambiar en la parte 1 "programación" por "agendamiento".
+- Cambios en archivos: ninguno en el repositorio (el documento de Word se editó fuera del repositorio).
+- Pendientes: Edwin Ricardo Rodelo López ajusta el flujograma parte 1 ("programación" pasa a "agendamiento") y consolida la versión final; Andrés Alfonso Ramírez Muriel gestiona el cuadro de firmas.
 - Recursos: ninguno
 
 ## Solicitud original
