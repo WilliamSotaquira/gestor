@@ -1,14 +1,13 @@
 # CUL-CU-M-261211-021
 - Servicio: CUL-CU-M-261211-021
-- Estado: pausado
 - Entidad: Culturas
 - Solicitante: Juan Pablo Ortega Arévalo (Grupo de Infraestructura Cultural, Ministerio de Cultura)
 - Fecha: no indicada en los correos
 - Tipo de solicitud: cadena de correos
 - Solicitud: publicar en el micrositio del Grupo de Infraestructura Cultural (GIC) las cinco publicaciones digitales del proyecto editorial 'Saberes Ancestrales de Construcción', en el orden y con los nombres indicados, para obtener un enlace que se entregará a las autoridades indígenas de cada resguardo. Las publicaciones llegaron por WeTransfer al correo de William. Inicialmente eran cuatro; finalmente son cinco.
-- Respuesta: se generó la ITIL como Publicación de Documento. William ya había respondido al solicitante que gestionaría la publicación y compartiría los enlaces. En la conversación se buscó el micrositio en `sites/culturas/cms/` y no existe con ese nombre (solo `despacho/oficina-de-tecnologias-de-la-informacion/grupo-de-infraestructura-tecnologica`, que es de TI). Se acordó pausar la solicitud.
-- Cambios en archivos: ninguno
-- Pendientes: confirmar dónde vive el micrositio del GIC. Si está solo en SharePoint, obtener el HTML vigente de la página para migrarla al repositorio. Definir cómo se ubican los cinco archivos de WeTransfer (subida a SharePoint con URLs o ubicación en el repositorio). Al publicar, enviar los enlaces a Juan Pablo Ortega Arévalo.
+- Respuesta: se generó la ITIL como Publicación de Documento. William ya había respondido al solicitante que gestionaría la publicación y compartiría los enlaces. En la conversación se buscó el micrositio en `sites/culturas/cms/` y no existe con ese nombre (solo `despacho/oficina-de-tecnologias-de-la-informacion/grupo-de-infraestructura-tecnologica`, que es de TI). Se acordó pausar la solicitud. Cerrada: la solicitud se atendió en el caso CUL-CU-M-261214-001, que publicó las seis publicaciones finales (El Refugio, La Fuga, Cofán Villanueva, Coayaré-El Coco, Atánquez y Motilón Barí y Catalaura) en la página de programas y proyectos del micrositio del Grupo de Infraestructura Cultural.
+- Cambios en archivos: ninguno en este caso (los cambios se registraron en CUL-CU-M-261214-001)
+- Pendientes: ninguno. Se resolvió en CUL-CU-M-261214-001.
 - Recursos: ninguno
 ## Solicitud original
 Asunto: 'Saberes de Construcción Ancestral' para web MinCulturas

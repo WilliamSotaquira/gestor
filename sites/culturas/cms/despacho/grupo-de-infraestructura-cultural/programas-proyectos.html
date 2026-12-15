@@ -1,0 +1,195 @@
+<style>
+  .envoltura-publicaciones,
+  .envoltura-publicaciones * {
+    box-sizing: border-box;
+  }
+  .envoltura-publicaciones {
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: inherit;
+  }
+  .envoltura-publicaciones h2 {
+    color: #4b3f91;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  .envoltura-publicaciones .intro-publicaciones {
+    margin: 0 0 20px;
+    color: #333333;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .envoltura-publicaciones .grid-publicaciones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+  }
+  .envoltura-publicaciones .tarjeta-publicacion {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .envoltura-publicaciones .portada-publicacion {
+    width: 100%;
+    height: 280px;
+    background: #f6f6f6;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+  }
+  .envoltura-publicaciones .portada-publicacion img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .envoltura-publicaciones .contenido-publicacion {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .envoltura-publicaciones .titulo-publicacion {
+    color: #4b3f91;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    min-height: 4.8em;
+  }
+  .envoltura-publicaciones .fecha-publicacion {
+    color: #555555;
+    font-size: 0.95rem;
+    margin: 0 0 16px;
+  }
+  .envoltura-publicaciones .boton-publicacion {
+    display: inline-block;
+    width: 100%;
+    margin-top: auto;
+    padding: 10px 14px;
+    background: #3366cc;
+    color: #ffffff !important;
+    text-align: center;
+    text-decoration: none !important;
+    font-weight: 600;
+    border-radius: 4px;
+    line-height: 1.3;
+  }
+  .envoltura-publicaciones .boton-publicacion:hover {
+    background: #254f9f;
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+  .envoltura-publicaciones .boton-publicacion:focus,
+  .envoltura-publicaciones .boton-publicacion:focus-visible {
+    outline: 3px solid #ffcc00;
+    outline-offset: 3px;
+  }
+  @media (max-width: 1200px) {
+    .envoltura-publicaciones .grid-publicaciones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .envoltura-publicaciones .grid-publicaciones {
+      grid-template-columns: 1fr;
+    }
+    .envoltura-publicaciones .portada-publicacion {
+      height: 240px;
+    }
+    .envoltura-publicaciones .titulo-publicacion {
+      min-height: auto;
+    }
+  }
+</style> 
+<div class="envoltura-publicaciones"> 
+   <section aria-labelledby="tituloPublicaciones"> 
+      <h2 id="tituloPublicaciones">Publicaciones​<br/></h2> 
+      <p class="intro-publicaciones" id="descripcionPublicaciones"> Consulte y descargue las publicaciones disponibles en formato PDF. </p> 
+      <div class="grid-publicaciones" aria-describedby="descripcionPublicaciones"> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/1.JPG" alt="Portada de la publicación Saberes Ancestrales de Construcción, Resguardo indígena El Refugio (San José del Guaviare, Guaviare)" loading="lazy"/> </div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Resguardo indígena El Refugio (San José del Guaviare, Guaviare) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-12-14</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/2026-12-14_el-refugio.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Saberes Ancestrales de Construcción, Resguardo indígena El Refugio (San José del Guaviare, Guaviare), publicado el 2026-12-14, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/2.JPG" alt="Portada de la publicación Saberes Ancestrales de Construcción, Resguardo indígena La Fuga (San José del Guaviare, Guaviare)" loading="lazy"/> </div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Resguardo indígena La Fuga (San José del Guaviare, Guaviare) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-12-14</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/2026-12-14_la-fuga.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Saberes Ancestrales de Construcción, Resguardo indígena La Fuga (San José del Guaviare, Guaviare), publicado el 2026-12-14, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/3.JPG" alt="Portada de la publicación Saberes Ancestrales de Construcción, Resguardo indígena Cofán Villanueva (Orito, Putumayo)" loading="lazy"/> </div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Resguardo indígena Cofán Villanueva (Orito, Putumayo) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-12-14</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/2026-12-14_cofan.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Saberes Ancestrales de Construcción, Resguardo indígena Cofán Villanueva (Orito, Putumayo), publicado el 2026-12-14, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/4.JPG" alt="Portada de la publicación Saberes Ancestrales de Construcción, Resguardo indígena Coayaré-El Coco (Inírida, Guainía)" loading="lazy"/> </div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Resguardo indígena Coayaré-El Coco (Inírida, Guainía) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-12-14</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/2026-12-14_coayare.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Saberes Ancestrales de Construcción, Resguardo indígena Coayaré-El Coco (Inírida, Guainía), publicado el 2026-12-14, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/5.JPG" alt="Portada de la publicación Saberes Ancestrales de Construcción, Resguardo indígena kankuamo (Atánquez, Cesar)" loading="lazy"/> </div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Resguardo indígena kankuamo (Atánquez, Cesar) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-12-14</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/2026-12-14_atanquez.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Saberes Ancestrales de Construcción, Resguardo indígena kankuamo (Atánquez, Cesar), publicado el 2026-12-14, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/6.png" alt="Portada de la publicación Saberes Ancestrales de Construcción, Resguardos indígenas Motilón Barí y Catalaura (Norte de Santander)" loading="lazy"/> </div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Resguardos indígenas Motilón Barí y Catalaura (Norte de Santander) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-12-14</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/2026-12-14_bari.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Saberes Ancestrales de Construcción, Resguardos indígenas Motilón Barí y Catalaura (Norte de Santander), publicado el 2026-12-14, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/3mJDKJwXx2.jpg" alt="Portada de la publicación Casas Bioculturales, Conversaciones Foro COP16" loading="lazy"/> &#160;</div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Casas Bioculturales (Conversaciones Foro COP16) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-06-30</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/(Casas%20Bio)%20Foro%20COP16.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Casas Bioculturales, Conversaciones Foro COP16, publicado el 2026-06-30, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/q8xV6mjCCJ.jpg" alt="Portada de la publicación Casas Bioculturales, Guía técnica para Gobierno y comunidad" loading="lazy"/> &#160;</div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Casas Bioculturales (Guía técnica para Gobierno y comunidad) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-06-30</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/(Casas%20Bio)%20Gu%C3%ADa%20T%C3%A9cnica.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Casas Bioculturales, Guía técnica para Gobierno y comunidad, publicado el 2026-06-30, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/HRWBCuqHXR.jpg" alt="Portada de la publicación Plan Vivo de Memoria y Paisaje de Bojayá" loading="lazy"/> &#160;</div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Plan Vivo de Memoria y Paisaje de Bojayá </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-06-30</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/Plan%20Vivo%20Bojay%C3%A1.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Plan Vivo de Memoria y Paisaje de Bojayá, publicado el 2026-06-30, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> 
+         <article class="tarjeta-publicacion"> 
+            <div class="portada-publicacion"> 
+               <img src="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/portadas/juHmnXU9xs.jpg" alt="Portada de la publicación Actualización de proyecto tipo, biblioteca y casa de cultura" loading="lazy"/> &#160;</div> 
+            <div class="contenido-publicacion"> 
+               <h3 class="titulo-publicacion"> Actualización de proyecto tipo (biblioteca y casa de cultura) </h3> 
+               <p class="fecha-publicacion">Publicado: 2026-06-30</p> 
+               <a class="boton-publicacion" href="/despacho/Paginas/grupo-de-infraestructura-cultural/programas-proyectos/Proyecto%20tipo.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Descargar PDF Actualización de proyecto tipo, biblioteca y casa de cultura, publicado el 2026-06-30, se abre en una nueva pestaña"> Descargar PDF </a> </div> </article> </div> </section> ​​<br/></div>
