@@ -1,14 +1,13 @@
 # CUL-CU-M-261211-023
 - Servicio: CUL-CU-M-261211-023
-- Estado: suspendido, URGENTE (2026-12-11). Se retoma el 2026-12-12 con total urgencia.
 - Entidad: Culturas
 - Solicitante: Juan Martin Martin Camargo (Coordinador GIT Divulgación y Prensa)
-- Fecha: 2026-12-11 (fecha de apertura del caso). Fecha límite de la OTI: 2026-12-10, 12:00 m. (vencida).
+- Fecha: 2026-12-11 (fecha de apertura del caso). Fecha límite de la OTI: 2026-12-10, 12:00 m. (vencida). Cerrada el 2026-12-12.
 - Tipo de solicitud: cadena de correos
 - Solicitud: La OTI (Mary Sol Ramírez Calderón, Jefe (e) de la Oficina de Tecnologías de la Información) pidió a las dependencias reportar las iniciativas, proyectos y necesidades de TI previstos para 2027, con la plantilla PETIC_2027_Formato_Solicitud_Iniciativas.xlsx (Hoja 1 Iniciativas y Hoja 2 Hitos_Avance, con avance acumulado para los cortes de abril, agosto y diciembre). Juan Martin Martin Camargo reenvió el correo preguntando si se debe incluir la intranet y si se incluyen herramientas o licencias que necesiten, y pidió organizar la información en caso afirmativo.
-- Respuesta: ninguna todavía. Subservicio ITIL: Tareas administrativas e informes. Criterio inicial: por el texto de la OTI (sistemas de información, servicios digitales, contratación de servicios de TI), la intranet, las herramientas y las licencias parecen aplicar.
+- Respuesta: correo a Juan Martin Martin Camargo (se responde por correo; cierre del caso en la plataforma de servicio). Subservicio ITIL: Tareas administrativas e informes. Criterio acordado: (1) la intranet y las herramientas de elaboración de contenidos son las que dispone Tecnologías de la Información; el GIT las usa, pero no decide cuál herramienta se utiliza ni qué tecnologías se implementan en el portal, la intranet y los sitios transversales, por lo que no son iniciativas propias del GIT; (2) la innovación del GIT se basa en las herramientas existentes, sin salirse de las que ya hay en la entidad, por lo que no se prevén desarrollos, contratos ni licencias nuevas de TI para 2027; (3) la única herramienta con características particulares es la de correspondencia, para envío de mailings o correos masivos, y aun así la OTI define cuál herramienta se usa, su implementación, disponibilidad, estabilidad, infraestructura y seguridad; el GIT solo la usa. No se diligenció la plantilla: el correo informa que el GIT no tiene iniciativas propias de TI para 2027.
 - Cambios en archivos: ninguno
-- Pendientes: definir el alcance con el usuario (solo responder a Juan Martín, o también preparar el borrador de la Hoja 1 y la Hoja 2) y, según eso, preparar el borrador y el correo de respuesta. Hacerlo con total urgencia el 2026-12-12.
+- Pendientes: ninguno. Opcional: avisar a la OTI de la entrega posterior a la fecha límite (10 de diciembre, 12:00 m.).
 - Recursos: ninguno
 
 ## Solicitud original
