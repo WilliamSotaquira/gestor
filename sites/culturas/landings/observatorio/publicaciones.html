@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html data-bs-theme="light" lang="es-CO">
-
 <head>
     <meta charset="utf-8">
     <link rel="icon" href="/_catalogs/masterpage/Gobierno/img/icons/favicon-white-32x32.png" sizes="32x32" type="image/png" />
@@ -12,688 +11,385 @@
         gtag('config', 'G-7SBQV6YKFY');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Publicaciones | Observatorio de las economías en las culturas, las artes y los saberes</title>
-    <meta name="description" content="Publicaciones del Observatorio: Revista Faro, ABORDA, ABUNDANCIA y MAPAS. Productos de conocimiento sobre economías culturales.">
+    <title>Publicaciones | Observatorio de las economías en la cultura | Ministerio de las Culturas</title>
+    <meta name="description" content="Consulta documentos, publicaciones y recursos que reúnen análisis, experiencias y datos clave sobre las economías culturales, creativas y de los saberes en Colombia.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Publicaciones | Observatorio Minculturas">
-    <meta property="og:description" content="Revista Faro: economías populares, culturales y comunitarias a través de historias, oficios y saberes.">
+    <meta property="og:title" content="Publicaciones | Observatorio de las economías en la cultura">
+    <meta property="og:description" content="Revista Faro, Tierra de aguas y guías para fortalecer la gestión cultural del Observatorio.">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
+        /*
+          PUBLICACIONES DEL OBSERVATORIO (vista 3 de la visualización).
+          Misma base que inicio.html: --u = 1 px del lienzo de escritorio (1920 px), --m = 1 px del lienzo móvil (1080 px).
+          En pantallas menores a 1200 px se usa la composición móvil, con tamaños mínimos legibles.
+        */
         :root {
-            --obs-primary: #1a2744;
-            --obs-accent: #5a2a83;
-            --obs-accent-dark: #3f1d60;
-            --obs-yellow: #f4c542;
-            --obs-ink: #1f2937;
-            --obs-muted: #536171;
-            --obs-surface-soft: #f4f6f8;
-            --obs-border: #d7dde5;
+            --u: calc(min(100vw, 1920px) / 1920);
+            --m: calc(100vw / 1080);
+            --ob-pink: #ff4ac4;
+            --ob-sand: #d0cec2;
+            --ob-blue: #bcd1d6;
+            --ob-navy: #272759;
+            --ob-violet: #4b3c87;
+            --ob-link: #9c9ce2;
+            --ob-yellow: #f4c542;
+            --ob-salmon: #fc8696;
+            --ob-rose: #ff6f91;
         }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Nunito Sans', Arial, Helvetica, sans-serif; color: var(--obs-ink); }
-        .bg-obs-govbar { background: #004884; }
-        .navbar-obs { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .navbar-obs .nav-link { color: var(--obs-primary); font-weight: 600; font-size: 0.9rem; }
-        .navbar-obs .nav-link:hover { color: var(--obs-accent); }
-        .navbar-obs .nav-link[aria-current="page"] { color: #fff; background: var(--obs-accent); border-radius: 6px; }
-        .text-obs-primary { color: var(--obs-primary); }
-        .footer-obs a:hover { color: #fff !important; }
+        body { margin: 0; font-family: 'Nunito Sans', Arial, Helvetica, sans-serif; color: #000; background: var(--ob-blue); }
+        .ob-cond { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 800; text-transform: uppercase; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--ob-yellow); outline-offset: 3px; border-radius: 4px; }
+        .ob-skip { position: absolute; top: 0; left: 0; z-index: 9999; padding: .5rem 1rem; background: #fff; color: #000; font-weight: 700; }
 
-        .hero-obs {
-            position: relative;
-            overflow: hidden;
-            color: #fff;
-            min-height: 480px;
-            max-height: 620px;
-            padding: 5rem 0;
-            display: flex;
-            align-items: center;
+        /* ---------- Banner principal ---------- */
+        .ob-hero {
+            position: relative; overflow: hidden; color: #fff;
+            background: var(--ob-blue) url("assets/img/publicaciones-hero-movil.webp") no-repeat 50% 0 / cover;
+            padding: 0 max(20px, calc(66 * var(--m))) max(32px, calc(60 * var(--m)));
         }
-        .hero-obs__img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-        }
-        .hero-obs__overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(26,39,68,.82) 0%, rgba(90,42,131,.55) 45%, rgba(26,39,68,.35) 100%);
-        }
-        @media (max-width: 768px) {
-            .hero-obs { min-height: auto; padding: 3rem 0; }
-            .resource-card .btn { font-size: .82rem; padding: .4rem .7rem; }
-            .resource-card__visual { min-height: 160px; }
-        }
-        .hero-obs .eyebrow { color: var(--obs-yellow); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
-        .hero-obs h1 { font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
-        .hero-obs .lead { color: #edf4fb; font-size: 1.1rem; }
-        .btn-obs-yellow { background: var(--obs-yellow); color: #1c2430; font-weight: 700; border-radius: 8px; }
-        .btn-obs-yellow:hover { background: #ffd869; color: #1c2430; }
-        .btn-obs-outline { border: 2px solid #fff; color: #fff; font-weight: 700; border-radius: 8px; background: transparent; }
-        .btn-obs-outline:hover { background: #fff; color: var(--obs-accent-dark); }
-        .btn-obs-secondary { color: var(--obs-accent); border: 2px solid var(--obs-accent); background: #fff; font-weight: 700; border-radius: 8px; }
-        .btn-obs-secondary:hover { background: var(--obs-accent); color: #fff; }
+        .ob-nav { position: relative; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; padding-top: max(16px, calc(45 * var(--m))); }
+        .ob-logo { display: block; width: max(64px, calc(120 * var(--m))); text-align: center; }
+        .ob-logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+        .ob-logo__bars { display: flex; width: 38%; margin: 5px auto 0; height: 3px; }
+        .ob-logo__bars i { flex: 1; }
+        .ob-logo__bars i:nth-child(1) { background: #ffa300; }
+        .ob-logo__bars i:nth-child(2) { background: #1a3a75; }
+        .ob-logo__bars i:nth-child(3) { background: #f10001; }
+        .ob-toggler { width: max(48px, calc(75 * var(--m))); height: max(48px, calc(75 * var(--m))); border: 0; border-radius: 12px; background: var(--ob-blue); color: var(--ob-violet); display: inline-flex; align-items: center; justify-content: center; font-size: 1.9rem; }
+        .ob-menu { list-style: none; margin: 0; padding: 0; }
+        .ob-menu a { display: block; padding: .55rem 1rem; border-radius: 999px; background: var(--ob-blue); color: var(--ob-violet); font-size: .85rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; text-decoration: none; text-align: center; }
+        .ob-menu a:hover { background: #fff; }
+        .ob-menu a[aria-current="page"] { background: var(--ob-violet); color: #fff; }
+        .ob-nav__panel { position: absolute; top: 100%; right: 0; left: 0; z-index: 10; padding: .75rem; margin-top: .5rem; background: rgba(39,39,89,.96); border-radius: 12px; }
+        .ob-nav__panel .ob-menu { display: grid; gap: .5rem; }
+        .ob-hero__txt { position: relative; z-index: 2; display: flex; flex-direction: column; margin-top: max(24px, calc(40 * var(--m))); text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+        .ob-kicker { display: flex; align-items: center; gap: max(10px, calc(24 * var(--m))); margin: 0; font-size: max(13px, calc(30 * var(--m))); line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; }
+        .ob-kicker img { flex: none; width: max(30px, calc(60 * var(--m))); height: auto; }
+        .ob-hero h1 { margin: max(4px, calc(10 * var(--m))) 0 0; font-size: max(48px, calc(138 * var(--m))); line-height: .95; }
+        .ob-hero__lead { order: 3; max-width: 100%; margin: max(18px, calc(40 * var(--m))) 0 0; font-size: max(16px, calc(29 * var(--m))); line-height: 1.17; }
+        .ob-btns { order: 2; display: flex; flex-wrap: wrap; gap: max(10px, calc(35 * var(--m))); margin-top: max(18px, calc(50 * var(--m))); text-shadow: none; }
+        .ob-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 max(18px, calc(30 * var(--m))); border: 0; border-radius: 999px; font-family: inherit; font-size: max(14px, calc(25 * var(--m))); text-transform: uppercase; text-decoration: none; color: #000; cursor: pointer; }
+        .ob-btn--pink { background: var(--ob-pink); }
+        .ob-btn--sand { background: var(--ob-sand); }
+        .ob-btn strong { font-weight: 800; }
+        .ob-btn:hover { filter: brightness(1.08); color: #000; }
+        .ob-btn[aria-disabled="true"] { cursor: not-allowed; filter: grayscale(.35) opacity(.7); }
 
-        .section-obs { padding: 4rem 0; }
-        .section-obs-soft { background: var(--obs-surface-soft); }
-        .section-heading h2 { font-weight: 800; color: var(--obs-primary); }
-        .section-heading p { color: var(--obs-muted); }
-        /* Fact box */
-        .fact-box {
-            padding: 1.5rem; border-left: 6px solid var(--obs-yellow);
-            border-radius: 0 16px 16px 0;
-            background: #fff9e8;
-            box-shadow: 0 8px 24px rgba(22,34,51,.07);
-        }
-        .fact-box h3 { color: var(--obs-accent-dark); font-size: 1.2rem; margin-top: 0; }
-        .fact-box ul { margin: 0; padding-left: 1.2rem; }
 
-        /* Faro edition cards */
-        .faro-card {
-            border: 1px solid var(--obs-border);
-            border-radius: 16px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 6px 20px rgba(22,34,51,.07);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            transition: transform .2s, box-shadow .2s;
-        }
-        .faro-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(22,34,51,.12); }
-        .faro-card__cover {
-            position: relative;
-            min-height: 180px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 1rem;
-            color: #fff;
-            background-size: cover;
-            background-position: center;
-        }
-        .faro-card__cover strong {
-            font-size: 3.5rem;
-            font-weight: 900;
-            line-height: 1;
-            opacity: .25;
-        }
-        .faro-card__badge {
-            position: absolute;
-            top: .75rem;
-            left: .75rem;
-            padding: .25rem .6rem;
-            background: var(--obs-yellow);
-            color: #1c2430;
-            font-size: .72rem;
-            font-weight: 800;
-            border-radius: 6px;
-            text-transform: uppercase;
-            letter-spacing: .04em;
-        }
-        .faro-card__body {
-            flex: 1;
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-        }
-        .faro-card__body h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; color: var(--obs-primary); }
-        .faro-card__body p { font-size: .82rem; color: var(--obs-muted); margin: 0 0 .8rem; }
-        .faro-card__body .btn { margin-top: auto; align-self: flex-start; }
+        /* ---------- Franjas negras de sección (Ediciones, Revistas) ---------- */
+        .ob-fran { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: max(14px, calc(30 * var(--m))) max(20px, calc(66 * var(--m))); background: #000; color: #fff; overflow: hidden; }
+        .ob-fran h2 { margin: 0; font-size: max(44px, calc(100 * var(--m))); line-height: 1; }
+        .ob-fran p { margin: max(2px, calc(6 * var(--m))) 0 0; font-size: max(12px, calc(25 * var(--m))); line-height: 1.12; text-transform: uppercase; }
+        .ob-fran__go { flex: none; display: block; width: max(56px, calc(150 * var(--m))); }
+        .ob-fran__go svg { display: block; width: 100%; height: auto; }
+        .ob-fran--hero { margin: max(24px, calc(60 * var(--m))) calc(-1 * max(20px, calc(66 * var(--m)))) calc(-1 * max(32px, calc(60 * var(--m)))); }
+        .ob-fran--hero h2 { color: #fff; }
+        .ob-fran--rev h2 { color: var(--ob-rose); }
 
-        /* Cover gradients per edition (replace with background-image when portadas available) */
-        .faro-cover--15 { background: linear-gradient(135deg, #5a2a83, #8b47b5); }
-        .faro-cover--14 { background: linear-gradient(135deg, #1a4068, #2d6ca8); }
-        .faro-cover--13 { background: linear-gradient(135deg, #087e8b, #0fb5a2); }
-        .faro-cover--12 { background: linear-gradient(135deg, #8b2f56, #c94a6e); }
-        .faro-cover--11 { background: linear-gradient(135deg, #2c5530, #4a9050); }
-        .faro-cover--10 { background: linear-gradient(135deg, #6b3a0a, #c47620); }
-        .faro-cover--9 { background: linear-gradient(135deg, #3a1d6e, #6d3fbf); }
-        .faro-cover--8 { background: linear-gradient(135deg, #004884, #1a6bc4); }
-        .faro-cover--7 { background: linear-gradient(135deg, #6b1a1a, #b83030); }
-        .faro-cover--6 { background: linear-gradient(135deg, #1a2744, #3a5080); }
-        .faro-cover--5 { background: linear-gradient(135deg, #4a2060, #7b3ea0); }
-        .faro-cover--4 { background: linear-gradient(135deg, #0a4a4a, #148080); }
+        /* ---------- Revista Faro (4 ediciones) ---------- */
+        .ob-faro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #fff; }
+        .ob-ed { position: relative; display: flex; flex-direction: column; min-height: max(230px, calc(320 * var(--m))); padding: max(14px, calc(30 * var(--m))) max(14px, calc(34 * var(--m))) max(16px, calc(34 * var(--m))); border: 1px solid #6f6f6f; margin: 0 -1px -1px 0; }
+        .ob-ed h3 { margin: 0; max-width: 78%; font-size: max(17px, calc(37 * var(--m))); font-weight: 800; line-height: 1.02; text-transform: uppercase; }
+        .ob-ed__no { margin: 2px 0 0; font-size: max(14px, calc(27 * var(--m))); line-height: 1.1; }
+        .ob-ed__arrow { position: absolute; top: max(16px, calc(34 * var(--m))); right: max(14px, calc(34 * var(--m))); width: max(22px, calc(44 * var(--m))); }
+        .ob-ed__cover { position: absolute; right: max(14px, calc(34 * var(--m))); top: max(66px, calc(120 * var(--m))); width: max(76px, calc(200 * var(--m))); height: auto; }
+        .ob-ed .ob-link { margin-top: auto; }
+        .ob-link { align-self: flex-start; padding: 0 0 2px; border: 0; border-bottom: 2px solid currentColor; background: none; color: #000; font-family: inherit; font-size: max(14px, calc(27 * var(--m))); font-weight: 800; text-decoration: none; cursor: pointer; }
+        .ob-link[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+        .ob-link:hover { color: #000; }
+        .ob-gancho { margin: 0; padding: max(18px, calc(40 * var(--m))) max(20px, calc(66 * var(--m))) max(8px, calc(14 * var(--m))); background: #fff; font-size: max(16px, calc(32 * var(--m))); font-weight: 800; line-height: 1.2; }
+        .ob-pend { margin: 0; padding: max(4px, calc(8 * var(--m))) max(20px, calc(66 * var(--m))) max(18px, calc(36 * var(--m))); background: #fff; font-size: max(12px, calc(20 * var(--m))); }
 
-        /* Publication cards */
-        .pub-card {
-            border: 1px solid var(--obs-border);
-            border-radius: 16px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 8px 22px rgba(22,34,51,.07);
-            display: flex; flex-direction: column;
-            height: 100%;
-        }
-        .pub-card__cover {
-            min-height: 200px; padding: 1.2rem;
-            display: flex; flex-direction: column; justify-content: space-between;
-            color: #fff; position: relative; overflow: hidden;
-        }
-        .pub-card__cover::after {
-            content: ""; position: absolute;
-            width: 120px; height: 120px;
-            right: -30px; bottom: -40px;
-            border: 20px solid rgba(255,255,255,.15); border-radius: 50%;
-        }
-        .pub-card__cover span { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; position: relative; z-index: 1; }
-        .pub-card__cover strong { font-size: 2.2rem; line-height: .85; letter-spacing: -.04em; position: relative; z-index: 1; }
-        .pub-card__body { flex: 1; padding: 1.1rem; display: flex; flex-direction: column; }
-        .pub-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--obs-accent-dark); margin: 0 0 .4rem; }
-        .pub-card p { color: var(--obs-muted); font-size: 0.88rem; margin: 0 0 .8rem; }
-        .pub-card .status-pill {
-            display: inline-block; margin-top: auto;
-            padding: .3rem .55rem; color: #594d19;
-            border-radius: 999px; background: #fff1b7;
-            font-size: .78rem; font-weight: 700;
-        }
+        /* ---------- Revistas (Tierra de aguas) ---------- */
+        .ob-revistas { background: var(--ob-salmon); }
+        .ob-rev { position: relative; display: flex; flex-direction: column; min-height: max(280px, calc(500 * var(--m))); padding: max(18px, calc(40 * var(--m))) max(20px, calc(66 * var(--m))) max(24px, calc(50 * var(--m))); }
+        .ob-rev__tag { margin: 0; font-size: max(15px, calc(30 * var(--m))); line-height: 1.1; text-transform: uppercase; }
+        .ob-rev h3 { margin: 0; max-width: 62%; font-size: max(21px, calc(44 * var(--m))); font-weight: 800; line-height: 1.02; text-transform: uppercase; }
+        .ob-rev__gancho { margin: max(10px, calc(20 * var(--m))) 0 0; max-width: 62%; font-size: max(14px, calc(27 * var(--m))); font-weight: 800; line-height: 1.12; }
+        .ob-rev__txt { margin: max(8px, calc(14 * var(--m))) 0 0; max-width: 62%; font-size: max(14px, calc(27 * var(--m))); line-height: 1.1; }
+        .ob-rev__arrow { position: absolute; top: max(18px, calc(40 * var(--m))); right: max(20px, calc(66 * var(--m))); width: max(22px, calc(44 * var(--m))); }
+        .ob-rev__cover { position: absolute; right: max(20px, calc(66 * var(--m))); top: max(70px, calc(150 * var(--m))); width: max(100px, calc(286 * var(--m))); height: auto; }
+        .ob-rev .ob-link { margin-top: auto; padding-top: 0; }
+        .ob-rev__go { margin-top: max(20px, calc(40 * var(--m))); }
 
-        /* Related */
-        .related-card {
-            display: block; padding: 1.4rem;
-            border: 1px solid var(--obs-border); border-radius: 16px;
-            background: #fff; text-decoration: none; color: var(--obs-ink);
-            box-shadow: 0 8px 22px rgba(22,34,51,.06);
-            height: 100%; transition: transform .2s;
-        }
-        .related-card:hover { transform: translateY(-3px); border-color: var(--obs-accent); }
-        .related-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--obs-accent-dark); margin: 0 0 .4rem; }
-        .related-card p { color: var(--obs-muted); font-size: 0.9rem; margin: 0; }
-        .related-card span { display: block; margin-top: .8rem; color: #004884; font-weight: 700; }
+        /* ---------- Herramientas ---------- */
+        .ob-herr { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(480px, calc(780 * var(--m))); padding: max(24px, calc(50 * var(--m))) max(20px, calc(40 * var(--m))) max(24px, calc(60 * var(--m))); background: linear-gradient(100deg, #ff49c4 0%, #ff49c4 38%, #d59fcf 66%, #c6bbd3 100%); }
+        .ob-herr__tag { position: relative; z-index: 2; margin: 0; font-size: max(15px, calc(32 * var(--m))); line-height: 1.1; text-transform: uppercase; }
+        .ob-herr h2 { position: relative; z-index: 2; margin: 0; max-width: 100%; font-size: max(22px, calc(54 * var(--m))); font-weight: 800; line-height: 1; text-transform: uppercase; color: var(--ob-navy); }
+        .ob-herr__txt { position: relative; z-index: 2; max-width: 100%; margin: max(10px, calc(24 * var(--m))) 0 0; font-size: max(15px, calc(32 * var(--m))); line-height: 1.12; }
+        .ob-herr__btn { position: relative; z-index: 2; align-self: flex-start; margin-top: max(16px, calc(34 * var(--m))); background: #fff; }
+        .ob-herr__img { position: absolute; z-index: 1; right: calc(-60 * var(--m)); bottom: calc(-40 * var(--m)); width: max(250px, calc(780 * var(--m))); max-width: 130%; height: auto; }
 
-        /* Resource cards */
-        .resource-card {
-            border: 1px solid var(--obs-border);
-            border-radius: 16px; overflow: hidden;
-            background: #fff;
-            box-shadow: 0 8px 24px rgba(22,34,51,.07);
-            display: flex; flex-direction: column;
-            height: 100%;
-        }
-        .resource-card__visual {
-            min-height: 200px; padding: 1.4rem;
-            display: flex; flex-direction: column; justify-content: space-between;
-            color: #fff; position: relative; overflow: hidden;
-        }
-        .resource-card__visual::after {
-            content: ""; position: absolute;
-            width: 180px; height: 180px;
-            right: -70px; bottom: -80px;
-            border: 30px solid rgba(255,255,255,.14); border-radius: 50%;
-        }
-        .resource-card__visual span { position: relative; z-index: 1; padding: .25rem .55rem; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; width: fit-content; background: rgba(0,0,0,.1); }
-        .resource-card__visual strong { position: relative; z-index: 1; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: .95; word-break: break-word; }
-        .visual--aborda { background: linear-gradient(145deg, #8b2f56, #df5b55); }
-        .visual--abundancia { background: linear-gradient(145deg, #50307e, #8f60b8); }
-        .visual--mapas { background: linear-gradient(145deg, #075f6b, #15927e); }
-        .visual--cultura-festiva { background: linear-gradient(145deg, #8b4513, #cd853f); }
-        .visual--autodiagnostico { background: linear-gradient(145deg, #146c43, #28a070); }
-        .resource-card__body { flex: 1; padding: 1.4rem; display: flex; flex-direction: column; overflow: hidden; }
-        .resource-card h3 { font-size: 1.2rem; font-weight: 800; margin: 0 0 .5rem; overflow-wrap: break-word; }
-        .resource-card p { color: var(--obs-muted); font-size: 0.92rem; overflow-wrap: break-word; }
-        .resource-meta { list-style: none; padding: 0; margin: .5rem 0 1rem; font-size: 0.9rem; }
-        .resource-meta li { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid #e6eaf0; }
-        .resource-meta strong { color: var(--obs-ink); }
-        .resource-card .btn { margin-top: auto; align-self: flex-start; }
-        .external-note { display: block; margin-top: .5rem; color: var(--obs-muted); font-size: .82rem; }
-        .btn-obs-primary { color: #fff; background: #004884; font-weight: 700; border-radius: 8px; }
-        .btn-obs-primary:hover { background: #003568; color: #fff; }
+        /* ---------- Guías (cuadernillos) ---------- */
+        .ob-guias { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--ob-sand); }
+        .ob-guia { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: max(20px, calc(40 * var(--m))) max(20px, calc(66 * var(--m))) max(24px, calc(50 * var(--m))); }
+        .ob-guia + .ob-guia { border-top: 2px solid rgba(255,255,255,.4); }
+        .ob-guia h3 { margin: 0; font-size: max(20px, calc(41 * var(--m))); font-weight: 800; line-height: 1.02; text-transform: uppercase; }
+        .ob-guia p { margin: max(10px, calc(20 * var(--m))) 0 0; max-width: 90%; font-size: max(14px, calc(30 * var(--m))); line-height: 1.1; }
+        .ob-guia .ob-btn { margin-top: max(16px, calc(34 * var(--m))); }
+        .ob-guia__pend { margin: max(8px, calc(14 * var(--m))) 0 0; font-size: max(12px, calc(20 * var(--m))); }
 
-        a:focus-visible, button:focus-visible { outline: 3px solid var(--obs-yellow); outline-offset: 2px; border-radius: 4px; }
-        @media print {
-            .bg-obs-govbar, .navbar-obs, .footer-obs, [aria-label="Volver arriba"] { display: none !important; }
-            .hero-obs { color: #000; background: #fff !important; }
+        /* ---------- Pie ---------- */
+        .ob-footer { background: var(--ob-navy); color: #fff; padding: 2.5rem max(20px, calc(66 * var(--m))); font-size: .9rem; }
+        .ob-footer__grid { display: grid; gap: 1.75rem; }
+        .ob-footer__logo { width: 64px; height: auto; }
+        .ob-footer h2 { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; color: #fff; }
+        .ob-footer p { margin: 0 0 .8rem; color: var(--ob-link); line-height: 1.35; }
+        .ob-footer ul { list-style: none; margin: 0 0 1.1rem; padding: 0; }
+        .ob-footer li { margin: 0 0 .15rem; }
+        .ob-footer a { color: var(--ob-link); text-decoration: none; }
+        .ob-footer a:hover { color: #fff; text-decoration: underline; }
+        .ob-main { display: block; }
+        .ob-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ob-violet); color: #fff; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+        .ob-top:hover { color: #fff; background: #3a2e6b; }
+
+        /* ---------- Escritorio (composición 1920) ---------- */
+        @media (min-width: 1200px) {
+            .ob-hero { height: calc(1080 * var(--u)); padding: 0; background-image: url("assets/img/publicaciones-hero-escritorio.webp"); background-size: 100% 100%; background-position: 0 0; }
+            .ob-nav { position: absolute; top: 0; left: 0; right: 0; padding: 0; }
+            .ob-logo { position: absolute; left: calc(125 * var(--u)); top: calc(76 * var(--u)); width: calc(86 * var(--u)); }
+            .ob-logo__bars { height: calc(3 * var(--u)); margin-top: calc(8 * var(--u)); }
+            .ob-toggler { display: none; }
+            .ob-nav__panel { position: absolute; top: calc(69 * var(--u)); right: calc(112 * var(--u)); left: auto; display: block !important; padding: 0; margin: 0; background: none; border-radius: 0; }
+            .ob-nav__panel .ob-menu { display: flex; gap: calc(19 * var(--u)); }
+            .ob-menu a { height: calc(33 * var(--u)); display: flex; align-items: center; padding: 0 calc(20 * var(--u)); font-size: max(11px, calc(16 * var(--u))); }
+            .ob-hero__txt { position: static; display: block; margin: 0; }
+            .ob-kicker { position: absolute; left: calc(113 * var(--u)); top: calc(255 * var(--u)); gap: calc(24 * var(--u)); font-size: calc(32 * var(--u)); line-height: calc(34 * var(--u)); }
+            .ob-kicker img { width: calc(58 * var(--u)); }
+            .ob-hero h1 { position: absolute; left: calc(108 * var(--u)); top: calc(318 * var(--u)); margin: 0; font-size: calc(138 * var(--u)); line-height: calc(130 * var(--u)); }
+            .ob-hero__lead { position: absolute; left: calc(117 * var(--u)); top: calc(672 * var(--u)); width: calc(720 * var(--u)); max-width: none; margin: 0; font-size: calc(31 * var(--u)); line-height: calc(34 * var(--u)); }
+            .ob-btns { position: absolute; left: calc(126 * var(--u)); top: calc(936 * var(--u)); gap: calc(36 * var(--u)); margin: 0; }
+            .ob-btn { min-height: calc(53 * var(--u)); padding: 0 calc(21 * var(--u)); font-size: calc(25 * var(--u)); }
+            .ob-fran { height: calc(212 * var(--u)); padding: 0 calc(116 * var(--u)); }
+            .ob-fran h2 { font-size: calc(80 * var(--u)); }
+            .ob-fran p { margin-top: calc(8 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(28 * var(--u)); }
+            .ob-fran__go { width: calc(164 * var(--u)); margin-right: calc(50 * var(--u)); }
+            .ob-fran--hero { position: absolute; left: calc(960 * var(--u)); top: calc(885 * var(--u)); width: calc(960 * var(--u)); height: calc(195 * var(--u)); margin: 0; padding: 0 0 0 calc(66 * var(--u)); justify-content: flex-start; }
+            .ob-fran--hero .ob-fran__go { position: absolute; left: calc(674 * var(--u)); top: calc(36 * var(--u)); width: calc(176 * var(--u)); margin: 0; }
+            .ob-fran--hero h2 { font-size: calc(78 * var(--u)); }
+            .ob-faro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .ob-ed { min-height: calc(356 * var(--u)); padding: calc(28 * var(--u)) calc(32 * var(--u)) calc(34 * var(--u)); }
+            .ob-ed h3 { max-width: 80%; font-size: calc(40 * var(--u)); }
+            .ob-ed__no { font-size: calc(28 * var(--u)); }
+            .ob-ed__arrow { top: calc(34 * var(--u)); right: calc(30 * var(--u)); width: calc(44 * var(--u)); }
+            .ob-ed__cover { right: calc(30 * var(--u)); top: auto; bottom: calc(14 * var(--u)); width: calc(180 * var(--u)); }
+            .ob-link { font-size: calc(26 * var(--u)); }
+            .ob-gancho { padding: calc(36 * var(--u)) calc(116 * var(--u)) calc(8 * var(--u)); font-size: calc(32 * var(--u)); }
+            .ob-pend { padding: calc(6 * var(--u)) calc(116 * var(--u)) calc(34 * var(--u)); font-size: max(12px, calc(18 * var(--u))); }
+            .ob-rev { min-height: calc(518 * var(--u)); padding: calc(40 * var(--u)) calc(116 * var(--u)) calc(60 * var(--u)); }
+            .ob-rev__tag { font-size: calc(30 * var(--u)); }
+            .ob-rev h3 { max-width: calc(760 * var(--u)); font-size: calc(44 * var(--u)); }
+            .ob-rev__gancho, .ob-rev__txt { max-width: calc(760 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(30 * var(--u)); }
+            .ob-rev__arrow { display: none; }
+            .ob-rev__cover { right: auto; left: calc(1566 * var(--u)); top: calc(50 * var(--u)); width: calc(286 * var(--u)); }
+            .ob-guia__pend { font-size: max(12px, calc(18 * var(--u))); }
+            .ob-hero__lead { width: calc(660 * var(--u)); }
+            .ob-herr { min-height: calc(561 * var(--u)); padding: calc(34 * var(--u)) 0 0 calc(156 * var(--u)); }
+            .ob-herr__tag { font-size: calc(30 * var(--u)); }
+            .ob-herr h2 { font-size: calc(52 * var(--u)); line-height: calc(50 * var(--u)); }
+            .ob-herr__txt { max-width: calc(780 * var(--u)); margin-top: calc(26 * var(--u)); font-size: calc(32 * var(--u)); line-height: calc(33 * var(--u)); }
+            .ob-herr__btn { margin-top: calc(34 * var(--u)); min-height: calc(53 * var(--u)); padding: 0 calc(36 * var(--u)); }
+            .ob-herr__img { right: auto; left: calc(698 * var(--u)); top: calc(-141 * var(--u)); bottom: auto; width: calc(1390 * var(--u)); max-width: none; }
+            .ob-guias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ob-guia + .ob-guia { border-top: 0; }
+            .ob-guia { min-height: calc(330 * var(--u)); padding: calc(40 * var(--u)) calc(78 * var(--u)) calc(60 * var(--u)); }
+            .ob-guia h3 { font-size: calc(40 * var(--u)); }
+            .ob-guia p { max-width: calc(760 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(31 * var(--u)); }
+            .ob-footer { padding: calc(98 * var(--u)) calc(108 * var(--u)) calc(100 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
+            .ob-footer__grid { grid-template-columns: calc(176 * var(--u)) calc(582 * var(--u)) calc(576 * var(--u)) 1fr; gap: 0; }
+            .ob-footer__logo { width: calc(90 * var(--u)); margin-top: calc(6 * var(--u)); }
+            .ob-footer h2 { font-size: max(14px, calc(19 * var(--u))); margin-bottom: calc(28 * var(--u)); }
+            .ob-footer p { margin-bottom: calc(29 * var(--u)); }
+            .ob-footer li { margin: 0; line-height: calc(27 * var(--u)); }
+            .ob-footer ul { margin-bottom: calc(27 * var(--u)); }
+        }
+        @media (min-width: 576px) and (max-width: 1199.98px) {
+            .ob-footer__grid { grid-template-columns: repeat(3, 1fr); }
+            .ob-footer__logo { grid-column: 1 / -1; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            *, *::before, *::after { transition: none !important; animation: none !important; }
-            .related-card:hover, .faro-card:hover { transform: none; }
         }
-    </style>
+        </style>
 </head>
+<body>
 
-<body id="top">
-    <header>
-        <a href="#contenido-principal" class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-white text-dark fw-bold" style="z-index:9999;">Saltar al contenido principal</a>
-
-        <div class="bg-obs-govbar">
-            <div class="container d-flex align-items-center py-1">
-                <a href="https://www.gov.co/" rel="noopener noreferrer" aria-label="Ir al portal GOV.CO">
-                    <img src="https://cdn.www.gov.co/assets/images/logo.svg" height="30" width="90" alt="Logo GOV.CO" style="filter: brightness(2);">
-                </a>
+    <!-- 1. BANNER PRINCIPAL (matriz, hoja Publicaciones, filas 1 y 2) -->
+    <header class="ob-hero" id="top">
+        <a href="#contenido-principal" class="ob-skip visually-hidden-focusable">Saltar al contenido principal</a>
+        <nav class="ob-nav" aria-label="Navegación principal">
+            <a class="ob-logo" href="https://www.mincultura.gov.co/" aria-label="Ir al sitio del Ministerio de las Culturas, las Artes y los Saberes">
+                <img src="assets/img/inicio-logo-culturas.png" width="260" height="167" alt="Ministerio de las Culturas">
+                <span class="ob-logo__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </a>
+            <button class="ob-toggler d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#obMenu" aria-controls="obMenu" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <div class="collapse ob-nav__panel" id="obMenu">
+                <ul class="ob-menu">
+                    <li><a href="inicio.html">Observatorio</a></li>
+                    <li><a href="mediciones.html">Mediciones</a></li>
+                    <li><a href="publicaciones.html" aria-current="page">Publicaciones</a></li>
+                    <li><a href="investigaciones.html">Investigaciones</a></li>
+                    <li><a href="repositorio.html">Repositorio</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="ob-hero__txt">
+            <!-- Rótulo de la visualización (no figura en la matriz; se conserva por diseño). -->
+            <p class="ob-kicker"><img src="assets/img/publicaciones-icono-publicaciones.png" width="124" height="106" alt=""><span>Documentos, ediciones<br>y recursos de conocimiento</span></p>
+            <h1 class="ob-cond">Publicaciones</h1>
+            <!-- PENDIENTE: la visualización dibuja aquí un buscador (pastilla blanca con lupa). La matriz lo deja "si es técnicamente viable" y no hay destino de búsqueda definido; no se construye un campo que no funcione. -->
+            <p class="ob-hero__lead">Consulta documentos, publicaciones y recursos que reúnen análisis, experiencias y datos clave sobre las economías culturales, creativas y de los saberes en Colombia.</p>
+            <!-- Botones: textos de la matriz (la visualización dice "Ver Publicaciones" e "Ir al Observatorio"). -->
+            <div class="ob-btns">
+                <a class="ob-btn ob-btn--pink" href="#ediciones">Explora&nbsp;<strong>publicaciones</strong></a>
+                <a class="ob-btn ob-btn--sand" href="inicio.html">Volver al&nbsp;<strong>inicio</strong></a>
             </div>
         </div>
+        <div class="ob-fran ob-fran--hero">
+            <div>
+                <h2 class="ob-cond" id="ediciones-titulo">Ediciones</h2>
+                <p><strong>Publicaciones y documentos</strong><br>desarrollados por el Observatorio.</p>
+            </div>
+            <a class="ob-fran__go" href="#ediciones" aria-label="Ir a las ediciones"><svg viewBox="0 0 173 173" fill="none" stroke="#fff" stroke-width="6" aria-hidden="true" focusable="false"><circle cx="86.5" cy="86.5" r="82"/><path d="M44 74 86.5 117 129 74" stroke-linecap="square"/><path d="M86.5 36v80" stroke-linecap="square"/></svg></a>
+        </div>
+    </header>
 
-        <nav class="navbar navbar-expand-lg navbar-obs sticky-top" aria-label="Navegación principal">
-            <div class="container">
-                <div class="d-flex align-items-center gap-4 py-2">
-                    <a href="https://www.mincultura.gov.co/" aria-label="Ir al sitio del Ministerio de las Culturas">
-                        <img src="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/PublishingImages/logo-ministerio-culturas.png" height="80" alt="Logo Ministerio de las Culturas, las Artes y los Saberes">
-                    </a>
-                    <span class="d-none d-md-block" style="width:1px;height:50px;background:#ccc;" aria-hidden="true"></span>
-                    <a href="observatorio.html" class="text-decoration-none">
-                        <img src="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/PublishingImages/logo-observatorio-economias-culturales-alto.png" height="50" class="my-2" alt="Logo Observatorio de las economías en las culturas, las artes y los saberes">
-                    </a>
+    <main id="contenido-principal" class="ob-main" tabindex="-1">
+        <!-- 2. EDICIONES: Revista Faro (matriz, filas 6 y 7; hoja Call to action, Revista Faro) -->
+        <!-- PENDIENTE (DA-5): el correo dice "FARO (sin portadas)"; la visualización y la matriz muestran portada por edición. Se siguen la visualización y la matriz. -->
+        <!-- PENDIENTE: URL del PDF de cada edición (matriz fila 7: "cada portada debe tener su propio enlace PDF"; hoy sin completar). Los botones quedan inactivos. -->
+        <section id="ediciones" aria-labelledby="ediciones-titulo-2">
+            <h2 class="visually-hidden" id="ediciones-titulo-2">Revista Faro: ediciones</h2>
+            <div class="ob-faro">
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 14 (2026)</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-14-2026.webp" width="180" height="234" alt="Portada de la Revista Faro número 14" loading="lazy">
+                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 14 (2026)</span></button>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 13 (2025)</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-13-2025.webp" width="180" height="234" alt="Portada de la Revista Faro número 13" loading="lazy">
+                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 13 (2025)</span></button>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 12 (2024)</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-12-2024.webp" width="180" height="234" alt="Portada de la Revista Faro número 12" loading="lazy">
+                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 12 (2024)</span></button>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 11 (2023)</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-11-2023.webp" width="180" height="234" alt="Portada de la Revista Faro número 11" loading="lazy">
+                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 11 (2023)</span></button>
+                </article>
+            </div>
+            <p class="ob-gancho">¿Quiénes hacen posible que un libro llegue a tus manos, una película a la pantalla o una obra de teatro a tu municipio? Artistas, colectivos y gestores culturales de todo el país lo cuentan en Faro. Descarga la revista y conoce.</p>
+            <p class="ob-pend" id="faro-pend">Enlaces de las ediciones próximamente.</p>
+        </section>
+
+        <!-- 3. REVISTAS (matriz, filas 8 y 10; hoja Call to action, Tierra de aguas). La Abundancia se retira por el correo. -->
+        <section class="ob-revistas" aria-labelledby="revistas-titulo">
+            <div class="ob-fran ob-fran--rev">
+                <div>
+                    <h2 class="ob-cond" id="revistas-titulo">Revistas</h2>
+                    <p><strong>Revistas especializadas</strong> que analizan<br>y reflexionan sobre diversos temas culturales.</p>
                 </div>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navObservatorio" aria-controls="navObservatorio" aria-expanded="false" aria-label="Abrir menú de navegación">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navObservatorio">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="observatorio.html">Observatorio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="mediciones.html">Mediciones</a></li>
-                        <li class="nav-item"><a class="nav-link" aria-current="page" href="publicaciones.html">Publicaciones</a></li>
-                        <li class="nav-item"><a class="nav-link" href="investigaciones.html">Investigaciones</a></li>
-                        <li class="nav-item"><a class="nav-link" href="otras-publicaciones.html">Otras Publicaciones</a></li>
-                        <li class="nav-item"><a class="nav-link" href="repositorio.html">Repositorio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+                <span class="ob-fran__go" aria-hidden="true"><svg viewBox="0 0 173 173" fill="none" stroke="#ff6f91" stroke-width="6" aria-hidden="true" focusable="false"><circle cx="86.5" cy="86.5" r="82"/><path d="M44 74 86.5 117 129 74" stroke-linecap="square"/><path d="M86.5 36v80" stroke-linecap="square"/></svg></span>
+            </div>
+            <article class="ob-rev">
+                <p class="ob-rev__tag">Libro</p>
+                <h3>Tierra de aguas, bioculturalidades en La Mojana.</h3>
+                <svg class="ob-rev__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                <p class="ob-rev__gancho">A cien años del nacimiento de Orlando Fals Borda, diez artículos revisitan su idea de cultura anfibia. Pescadores, maestras e investigadores escriben juntos sobre la vida en La Mojana. Descubre cómo se vive, se trabaja y se sostiene la vida alrededor del agua.</p>
+                <p class="ob-rev__txt">Exploración de la relación entre agua, territorio y comunidades.</p>
+                <img class="ob-rev__cover" src="assets/img/publicaciones-tierra-de-aguas.webp" width="286" height="267" alt="Portada del libro Tierra de aguas, bioculturalidades en La Mojana" loading="lazy">
+                <!-- PENDIENTE: URL de la publicación (matriz fila 10 trae solo "2026_07_14_Tierra_Aguas", sin enlace). -->
+                <div class="ob-rev__go"><button type="button" class="ob-link" aria-disabled="true" aria-describedby="tierra-pend">Ver publicación</button></div>
+                <p class="ob-guia__pend" id="tierra-pend">Enlace próximamente.</p>
+            </article>
+        </section>
+
+        <!-- 4. MAPAS PARA ILUSTRAR LA CULTURA: la visualización dibuja aquí 4 tarjetas (Diversidad biocultural en el río Magdalena, Turismo cultural y comunitario, Coca, Estación de la Sabana). El correo retira las cuatro y no hay decisión sobre los mapas que quedan (DA-4). No se construye. -->
+
+        <!-- 5. HERRAMIENTAS (matriz, filas 3 a 5; correo C5: cuadernillos con portada) -->
+        <section aria-labelledby="herr-titulo">
+            <div class="ob-herr">
+                <p class="ob-herr__tag">Herramientas</p>
+                <h2 id="herr-titulo">Recursos para fortalecer<br>la gestión cultural</h2>
+                <p class="ob-herr__txt">Descubre guías prácticas y contenidos especializados para orientar decisiones, fortalecer capacidades y apoyar la sostenibilidad del sector cultural.</p>
+                <a class="ob-btn ob-herr__btn" href="#guias">Conoce la&nbsp;<strong>guía</strong></a>
+                <img class="ob-herr__img" src="assets/img/publicaciones-herramientas.webp" width="1390" height="1042" alt="Persona con tocado de flores que sostiene la Gaceta, una publicación del Ministerio" loading="lazy">
+            </div>
+            <!-- PENDIENTE (DA-6): el correo las llama "Cuadernillo de financiación" y "Cuadernillo de propiedad intelectual", con portada; la matriz las llama "Fuentes de Financiación" y "Propiedad Intelectual". Se usan los nombres de la matriz. No hay portadas entregadas ni ficha de call to action. -->
+            <div class="ob-guias" id="guias">
+                <article class="ob-guia">
+                    <h3>Fuentes de Financiación</h3>
+                    <p>Explora la guía práctica para orientar a los agentes del sector cultural en la identificación y acceso a fuentes de financiación disponibles en Colombia.</p>
+                    <a class="ob-btn ob-btn--pink" href="https://mcultura.sharepoint.com/:f:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F05%5FContenido%5FFuentes%5FFinanciacion&amp;p=true&amp;share=cgpqUBhPM3FWR5%2DvE15rDCiuEgUDm%5F5PzXCAca%5FcHfxZ%5Fppc7A" target="_blank" rel="noopener">Consulta la&nbsp;<strong>guía</strong><span class="visually-hidden"> de Fuentes de Financiación (se abre en una pestaña nueva)</span></a>
+                </article>
+                <article class="ob-guia">
+                    <h3>Propiedad Intelectual</h3>
+                    <p>Visita la guía práctica para proteger y valorar la creación en las culturas, las artes y los saberes.</p>
+                    <a class="ob-btn ob-btn--pink" href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F06%5FContenido%5FPropiedad%5FIntelectual%2F2026%5F07%5F28%5FHerramientas%5FCreador%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F06%5FContenido%5FPropiedad%5FIntelectual&amp;p=true&amp;share=cQp4rsoiZ4y9QJLEF634jRyuEgUDp8gEmCga6z2%5F4cGdFy9aUA" target="_blank" rel="noopener">Consulta la&nbsp;<strong>guía</strong><span class="visually-hidden"> de Propiedad Intelectual (se abre en una pestaña nueva)</span></a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+        <!-- PIE (visualización: tres columnas, sin redes sociales) -->
+        <footer class="ob-footer" aria-label="Pie de página del Ministerio de las Culturas">
+            <div class="ob-footer__grid">
+                <div><img class="ob-footer__logo" src="assets/img/inicio-logo-colombia.png" width="71" height="70" alt="Logo Colombia" loading="lazy"></div>
+                <div>
+                    <h2>Ministerio de las Culturas,<br>las Artes y los Saberes</h2>
+                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
+                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
+                </div>
+                <div>
+                    <h2>Contacto Correspondencia:</h2>
+                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a><br>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
+                    <p>Registro de denuncias de corrupción:<br><a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
+                </div>
+                <div>
+                    <h2>Servicios a la Ciudadanía</h2>
+                    <ul>
+                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a></li>
+                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Glosario</a></li><!-- PENDIENTE: URL -->
+                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a></li>
+                    </ul>
+                    <h2>Acerca del sitio</h2>
+                    <ul>
+                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas">Políticas</a></li>
+                        <li><a href="#">Política de privacidad y protección de datos</a></li><!-- PENDIENTE: URL -->
+                        <li><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a></li>
+                        <li><a href="#">Términos y condiciones</a></li><!-- PENDIENTE: URL -->
                     </ul>
                 </div>
             </div>
-        </nav>
-    </header>
+            <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+        </footer>
 
-    <main id="contenido-principal">
-        <!-- Hero -->
-        <section class="hero-obs" aria-labelledby="titulo-pagina">
-            <img src="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/PublishingImages/hero-publicaciones-mochila-wayuu.jpg" class="hero-obs__img" alt="Detalle de mochila wayúu tejida con patrones geométricos en rosa y crema">
-            <div class="hero-obs__overlay"></div>
-            <div class="container position-relative" style="z-index:2;">
-                <p class="eyebrow mb-2">Conocimiento editorial</p>
-                <h1 id="titulo-pagina">Publicaciones</h1>
-                <p class="lead mt-3">Consulta <strong>Revista Faro</strong>, una publicación que visibiliza las economías populares, culturales y comunitarias a través de historias, oficios, saberes y experiencias territoriales.</p>
-                <div class="d-flex flex-wrap gap-2 mt-4">
-                    <a class="btn btn-lg btn-obs-yellow px-4" href="#revista-faro">Conocer Revista Faro</a>
-                    <a class="btn btn-lg btn-obs-outline px-4" href="#otros-recursos">Otros recursos</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Revista Faro -->
-        <section class="section-obs" id="revista-faro" aria-labelledby="titulo-revista">
-            <div class="container">
-                <div class="row g-4 align-items-start">
-                    <div class="col-lg-7">
-                        <div class="section-heading">
-                            <p class="eyebrow mb-1" style="color:var(--obs-accent);font-size:.82rem;">Colección principal</p>
-                            <h2 id="titulo-revista">Revista Faro</h2>
-                        </div>
-                        <p>La revista de economías culturales, populares y comunitarias, de la Dirección de Estrategia, Desarrollo y Emprendimiento del MinCulturas, viene cargada de historias de campos y ciudades de diferentes regiones del país.</p>
-                        <p>En ellas se exponen saberes, oficios, rasgos y singularidades propias de ecosistemas que son reflejos vivos del Pacífico nariñense, el Chocó, el suroccidente caucano, el norte del Tolima y las regiones central e insular.</p>
-                        <p>Los relatos aquí presentados se alejan de visiones políticas desarrollistas y mercantilistas de la economía del trabajo, en donde prima el individualismo, y, en cambio, en ellos se destacan formas de organización de las vidas comunitarias que tienen en su centro el trabajo colectivo, la reciprocidad y la solidaridad.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ediciones Revista Faro -->
-        <section class="section-obs section-obs-soft" id="ediciones" aria-labelledby="titulo-ediciones">
-            <div class="container">
-                <div class="section-heading mb-4">
-                    <h2 id="titulo-ediciones">Ediciones</h2>
-                    <p>Explora las ediciones disponibles de Revista Faro. Descarga o visualiza cada número.</p>
-                </div>
-                <div class="row g-3" id="faro-grid">
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--15">
-                                <span class="faro-card__badge">Nueva</span>
-                                <strong>15</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>15.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 15 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--14">
-                                <strong>14</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>14.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 14 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--13">
-                                <strong>13</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>13.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 13 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--12">
-                                <strong>12</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>12.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 12 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <!-- Ediciones ocultas -->
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--11">
-                                <strong>11</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>11.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 11 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--10">
-                                <strong>10</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>10.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 10 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--9">
-                                <strong>9</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>9.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 9 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--8">
-                                <strong>8</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>8.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 8 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--7">
-                                <strong>7</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>7.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 7 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--6">
-                                <strong>6</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>6.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 6 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--5">
-                                <strong>5</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>5.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 5 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3 faro-hidden" hidden>
-                        <article class="faro-card">
-                            <div class="faro-card__cover faro-cover--4">
-                                <strong>4</strong>
-                            </div>
-                            <div class="faro-card__body">
-                                <h3>4.ª Edición</h3>
-                                <p>Contenido editorial pendiente.</p>
-                                <a class="btn btn-sm btn-obs-primary" href="#" aria-label="Descargar Revista Faro edición 4 en PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <div class="text-center mt-4">
-                    <button class="btn btn-obs-secondary px-4" id="btn-ver-mas" aria-expanded="false" aria-controls="faro-grid">
-                        <i class="bi bi-chevron-down me-1" aria-hidden="true"></i> Ver más ediciones
-                    </button>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Otros recursos del Observatorio -->
-        <section class="section-obs section-obs-soft" id="otros-recursos" aria-labelledby="titulo-recursos">
-            <div class="container">
-                <div class="section-heading mb-4">
-                    <h2 id="titulo-recursos">Otros recursos del Observatorio</h2>
-                    <p>Productos de conocimiento derivados de investigaciones, ejercicios de observación y experiencias territoriales.</p>
-                </div>
-                <div class="row g-3">
-                    <div class="col-sm-6 col-md-4">
-                        <article class="resource-card">
-                            <div class="resource-card__visual visual--autodiagnostico" role="img" aria-label="Representación gráfica del Instrumento de Autodiagnóstico para Fiestas">
-                                <span>Excel descargable</span>
-                                <strong>AUTODIAGNÓSTICO</strong>
-                            </div>
-                            <div class="resource-card__body">
-                                <h3>Autodiagnóstico para Fiestas</h3>
-                                <p>Instrumento de autoevaluación para el fortalecimiento de fiestas y celebraciones culturales.</p>
-                                <ul class="resource-meta">
-                                    <li><strong>Tipo</strong><span>Instrumento descargable</span></li>
-                                    <li><strong>Formato</strong><span>Excel (.xlsx)</span></li>
-                                </ul>
-                                <a class="btn btn-obs-primary" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Documents/2026_07_14_Instrumento_Autodiagnostico_Fiestas1.xlsx" target="_blank"><i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i> Ver Excel</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-md-4">
-                        <article class="resource-card">
-                            <div class="resource-card__visual visual--cultura-festiva" role="img" aria-label="Representación gráfica de la publicación Cultura Festiva">
-                                <span>Documento PDF</span>
-                                <strong>CULTURA FESTIVA</strong>
-                            </div>
-                            <div class="resource-card__body">
-                                <h3>Cultura Festiva</h3>
-                                <p>Publicación editorial sobre cultura festiva. Disponible en versión web y versión para impresión.</p>
-                                <ul class="resource-meta">
-                                    <li><strong>Tipo</strong><span>Documento descargable</span></li>
-                                    <li><strong>Formato</strong><span>PDF (web e impresión)</span></li>
-                                </ul>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a class="btn btn-obs-primary btn-sm" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Documents/Cultura%20Festiva%20Diagramaci%C3%B3n%20WEB_opt.pdf" target="_blank" rel="external">Ver PDF Web <span aria-hidden="true">↗</span></a>
-                                    <a class="btn btn-obs-primary btn-sm" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Documents/Cultura%20Festiva%20Diagramaci%C3%B3n%20%20%2B%20lineas%20de%20corte_opt.pdf" target="_blank" rel="external">Ver PDF Impresión <span aria-hidden="true">↗</span></a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-md-4">
-                        <article class="resource-card">
-                            <div class="resource-card__visual visual--aborda" role="img" aria-label="Representación gráfica del recurso ABORDA">
-                                <span>Sitio externo</span>
-                                <strong>ABORDA</strong>
-                            </div>
-                            <div class="resource-card__body">
-                                <h3>ABORDA</h3>
-                                <p>Recurso alojado en una plataforma externa de publicación visual.</p>
-                                <ul class="resource-meta">
-                                    <li><strong>Tipo</strong><span>Publicación web externa</span></li>
-                                    <li><strong>Plataforma</strong><span>Behance</span></li>
-                                    <li><strong>Metadatos</strong><span>Autoría y fecha pendientes</span></li>
-                                </ul>
-                                <a class="btn btn-obs-primary" href="https://www.behance.net/gallery/122143987/FABRICA-DE-LA-CULTURA" rel="external">Consultar ABORDA <span class="visually-hidden">en sitio externo</span> <span aria-hidden="true">↗</span></a>
-                                <span class="external-note">El enlace conduce a un sitio externo.</span>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-md-4">
-                        <article class="resource-card">
-                            <div class="resource-card__visual visual--abundancia" role="img" aria-label="Representación gráfica del documento ABUNDANCIA">
-                                <span>Documento PDF</span>
-                                <strong>ABUNDANCIA</strong>
-                            </div>
-                            <div class="resource-card__body">
-                                <h3>ABUNDANCIA</h3>
-                                <p>Documento disponible en formato PDF.</p>
-                                <ul class="resource-meta">
-                                    <li><strong>Tipo</strong><span>Documento descargable</span></li>
-                                    <li><strong>Formato</strong><span>PDF</span></li>
-                                    <li><strong>Metadatos</strong><span>Año, tamaño y páginas pendientes</span></li>
-                                </ul>
-                                <a class="btn btn-obs-primary" href="https://6ae21364-2ec7-4513-8947-bdc856f454c1.filesusr.com/ugd/dc7cf3_916f823894e54cfa937121d4aad14f9b.pdf" target="_blank" rel="external">Ver ABUNDANCIA en PDF <span aria-hidden="true">↗</span></a>
-                                <span class="external-note">Documento alojado fuera del servidor del prototipo.</span>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-md-4">
-                        <article class="resource-card">
-                            <div class="resource-card__visual visual--mapas" role="img" aria-label="Representación gráfica del recurso MAPAS">
-                                <span>Mapa interactivo</span>
-                                <strong>MAPAS</strong>
-                            </div>
-                            <div class="resource-card__body">
-                                <h3>MAPAS</h3>
-                                <p>Recurso cartográfico publicado mediante StoryMaps.</p>
-                                <ul class="resource-meta">
-                                    <li><strong>Tipo</strong><span>StoryMap externo</span></li>
-                                    <li><strong>Plataforma</strong><span>ArcGIS StoryMaps</span></li>
-                                    <li><strong>Accesibilidad</strong><span>Requiere alternativa textual</span></li>
-                                </ul>
-                                <a class="btn btn-obs-primary" href="https://storymaps.arcgis.com/stories/d6c4fa69899b480a9d061ac050593621" rel="external">Explorar MAPAS <span class="visually-hidden">en StoryMaps</span> <span aria-hidden="true">↗</span></a>
-                                <span class="external-note">Enlace a experiencia cartográfica externa.</span>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Continúa consultando -->
-        <section class="section-obs" aria-labelledby="titulo-relacionados">
-            <div class="container">
-                <div class="section-heading mb-4">
-                    <h2 id="titulo-relacionados">Continúa consultando</h2>
-                    <p>Accede a otras líneas de conocimiento del Observatorio.</p>
-                </div>
-                <div class="row g-3">
-                    <div class="col-md-6"><a class="related-card" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Paginas/observatorio.aspx"><h3>Observatorio</h3><p>Regresa a la vista principal y conoce sus líneas de trabajo.</p><span>Volver al Observatorio →</span></a></div>
-                    <div class="col-md-6"><a class="related-card" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Paginas/mediciones.aspx"><h3>Mediciones</h3><p>Consulta datos, indicadores e instrumentos de medición cultural.</p><span>Consultar Mediciones →</span></a></div>
-                </div>
-            </div>
-        </section>
-
-        <div class="container py-4 border-top">
-            <a class="btn btn-obs-secondary" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Paginas/observatorio.aspx">← Volver al Observatorio</a>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer-obs" aria-label="Pie de página del Ministerio de las Culturas">
-        <div style="background: var(--obs-primary); padding: 40px 0;">
-            <div class="container">
-                <div class="row g-4">
-                    <div class="col-md-12 col-lg-3 text-center text-lg-start">
-                        <img loading="lazy" src="https://cdn.www.gov.co/assets/images/logo.svg" height="30" alt="Logo GOV.CO" style="filter: brightness(2); margin-bottom: 15px;"><br>
-                        <img loading="lazy" src="https://cdn.www.gov.co/layout-govco-v5/assets/images/logo-colombia.svg" height="48" alt="Logo Colombia Potencia de la Vida">
-                    </div>
-                    <div class="col-md-12 col-lg-3">
-                        <h6 class="text-white fw-bold mb-3">Ministerio de las Culturas,<br>las Artes y los Saberes</h6>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Horario: 8:00 a.m. a 5:00 p.m. jornada continua</p>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Teléfono: <a href="tel:+576013424100" style="color:#aaa;text-decoration:underline;">+57 (601) 3424100</a></p>
-                        <p style="font-size:0.85rem;color:#ccc;">Línea gratuita: <a href="tel:018000938081" style="color:#aaa;text-decoration:underline;">018000 938081</a></p>
-                        <div class="d-flex gap-3 mt-3">
-                            <a href="http://www.youtube.com/user/Mincultura" target="_blank" rel="noopener noreferrer" aria-label="YouTube MinCulturas (abre en nueva ventana)"><i class="bi bi-youtube" style="font-size:20px;color:#ccc;"></i></a>
-                            <a href="http://www.instagram.com/mincultura/" target="_blank" rel="noopener noreferrer" aria-label="Instagram MinCulturas (abre en nueva ventana)"><i class="bi bi-instagram" style="font-size:20px;color:#ccc;"></i></a>
-                            <a href="https://www.facebook.com/MinisterioCultura/" target="_blank" rel="noopener noreferrer" aria-label="Facebook MinCulturas (abre en nueva ventana)"><i class="bi bi-facebook" style="font-size:20px;color:#ccc;"></i></a>
-                            <a href="http://www.twitter.com/mincultura" target="_blank" rel="noopener noreferrer" aria-label="X MinCulturas (abre en nueva ventana)"><i class="bi bi-twitter-x" style="font-size:20px;color:#ccc;"></i></a>
-                            <a href="https://www.tiktok.com/@minculturas" target="_blank" rel="noopener noreferrer" aria-label="TikTok MinCulturas (abre en nueva ventana)"><i class="bi bi-tiktok" style="font-size:20px;color:#ccc;"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-md-12 col-lg-3">
-                        <h6 class="text-white fw-bold mb-3">Contacto Correspondencia</h6>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Lunes a viernes de 8:00 a.m. a 4:00 p.m.</p>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;">Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co" style="color:#aaa;text-decoration:underline;">servicioalciudadano@mincultura.gov.co</a></p>
-                        <p style="font-size:0.85rem;color:#ccc;margin-bottom:4px;"><strong>Denuncias de corrupción:</strong> <a href="mailto:soytransparente@mincultura.gov.co" style="color:#aaa;text-decoration:underline;">soytransparente@mincultura.gov.co</a></p>
-                        <p style="font-size:0.85rem;color:#ccc;"><strong>Notificaciones judiciales:</strong> <a href="mailto:notificaciones@mincultura.gov.co" style="color:#aaa;text-decoration:underline;">notificaciones@mincultura.gov.co</a></p>
-                    </div>
-                    <div class="col-md-12 col-lg-3">
-                        <h6 class="text-white fw-bold mb-3">Servicios a la Ciudadanía</h6>
-                        <ul class="list-unstyled" style="font-size:0.85rem;">
-                            <li class="mb-1"><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx" style="color:#aaa;text-decoration:underline;">PQRSD</a></li>
-                            <li class="mb-1"><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx" style="color:#aaa;text-decoration:underline;">Preguntas Frecuentes</a></li>
-                            <li class="mb-1"><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx" style="color:#aaa;text-decoration:underline;">Trámites y servicios</a></li>
-                        </ul>
-                        <h6 class="text-white fw-bold mb-2 mt-3">Acerca del sitio</h6>
-                        <ul class="list-unstyled" style="font-size:0.85rem;">
-                            <li class="mb-1"><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas" style="color:#aaa;text-decoration:underline;">Políticas</a></li>
-                            <li class="mb-1"><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx" style="color:#aaa;text-decoration:underline;">Mapa del sitio</a></li>
-                            <li class="mb-1"><a href="https://www.mincultura.gov.co/Paginas/guia-del-usuario.aspx" style="color:#aaa;text-decoration:underline;">Accesibilidad</a></li>
-                        </ul>
-                        <p style="font-size:0.8rem;color:#666;margin-top:15px;">Copyright © 2026</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <a href="#top" class="position-fixed bottom-0 end-0 m-4 btn rounded-circle d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:var(--obs-accent);color:#fff;z-index:1000;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.3);" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        (function () {
-            var btn = document.getElementById('btn-ver-mas');
-            var items = document.querySelectorAll('.faro-hidden');
-            var expanded = false;
-
-            btn.addEventListener('click', function () {
-                expanded = !expanded;
-                items.forEach(function (el) {
-                    if (expanded) { el.removeAttribute('hidden'); }
-                    else { el.setAttribute('hidden', ''); }
-                });
-                btn.setAttribute('aria-expanded', String(expanded));
-                btn.innerHTML = expanded
-                    ? '<i class="bi bi-chevron-up me-1" aria-hidden="true"></i> Ver menos'
-                    : '<i class="bi bi-chevron-down me-1" aria-hidden="true"></i> Ver más ediciones';
-            });
-        })();
-    </script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+﻿INVESTIGACIONES  |  MATRIZ DE MONTAJE WEB;;;;;;;;;;
+Orden de arriba hacia abajo según mockup. Editar celdas de texto y enlaces pendientes antes de entregar al webmaster.;;;;;;;;;;
+;;;;;;;;;;
+Orden;Bloque / ubicación;Elemento;Título / etiqueta EXACTA;Texto para copiar y pegar;Botón / CTA;URL de destino (completar);Imagen / recurso (ruta o enlace);Instrucción de montaje para webmaster;Estado del texto;Validación / observaciones
+1;01 Encabezado;Menú y búsqueda;Investigaciones;;;;;Activar Investigaciones y buscador si es técnicamente viable.;Según mockup;
+2;02 Banner;Título y descripción;Investigaciones y Estudios;Documentos técnicos, diagnósticos, evaluaciones y producción de conocimiento del Grupo de Gestión del Conocimiento de la Dirección de Estrategia, Desarrollo y Emprendimiento (DEDE).;Conoce los contenidos | Volver al inicio;https://mcultura.sharepoint.com/:f:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/01_Contenido_Inicio_Imagenes_Videos/01_Imagen_Banner_principal_vista_Observatorio?d=w88a7d2c180974910a75cf2b6f1726e34&csf=1&web=1&e=rQgQet;Fotografía de mujer señalando territorio;Los botones llevan a anclas internas correspondientes.;Según mockup;
+3;03 ¿Qué es?;Descripción;¿Qué es?;"Organizamos, consolidamos y visibilizamos estudios, investigaciones y otros productos de conocimiento desarrollados por el Grupo de Gestión del Conocimiento de la Dirección de Estrategia, Desarrollo y Emprendimiento (DEDE).
+
+Este sección facilita la consulta, el análisis y la apropiación de información rigurosa y pertinente sobre las dinámicas culturales, creativas, populares y comunitarias del país, contribuyendo a la toma de decisiones, la formulación de políticas públicas y el fortalecimiento del sector cultural.";;;;Mostrar en bloque simple sin recuadro azul de objetivo.;Según mockup;
+4;04 Investigación destacada;Tarjeta principal;Economías culturales de la Fiesta;"Investigación sobre las prácticas económicas vinculadas a las fiestas y carnavales en Colombia.
+
+Este estudio analiza el impacto económico, social y cultural de las fiestas y carnavales en el país, reconociendo su valor como motores de desarrollo local, identidad y cohesión social. A través de un enfoque territorial y participativo, se identifican dinámicas productivas, cadenas de valor y oportunidades de fortalecimiento para la sostenibilidad de estas expresiones culturales.";Consulta el documento | Autodiagnóstico para Fiestas;;https://mcultura.sharepoint.com/:b:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/08_Contenido_Cultura_Festiva_Imagenes_Videos/Cultura%20festiva_online.pdf?d=w993cc72afa8d437ab03e4e254ed379bf&csf=1&web=1&e=tybA5h;"PRIMERA tarjeta destacada; autodiagnóstico requiere enlace independiente.";Según mockup;
+8;04 Investigación destacada;;Actualización de la encuesta de consumo cultural;;Consulta más;;;;;
+9;04 Investigación destacada;;Emprendimientos culturales ;;Consulta más;;;;;
+10;04 Investigación destacada;;Territorios Bioculturales;;Consulta más;;;;;
+11;04 Investigación destacada;;Churu cósmico;;Consulta más;;;;;
+12;04 Investigación destacada;;Cartografía de saberes ;;Consulta más;;;;;
+16;08 Cierre;Franja navegación;Continúa explorando el Observatorio;Consulta mediciones, publicaciones y herramientas de gestión cultural.;Ir a Mediciones | Ir a Publicaciones;;;Conservar cierre.;Según mockup;

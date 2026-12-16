@@ -1,0 +1,14 @@
+﻿GUÍA DE USO | IMPLEMENTACIÓN MICROSITIO OBSERVATORIO;;;;;
+;;;;;
+REGLA PRINCIPAL;"El mockup define ubicación y jerarquía visual; el presente Excel contiene los textos definitivos que deben incorporarse literalmente, una vez marcados como validados.";;;;
+SECUENCIA;Seguir el número de orden de cada pestaña. No intercambiar bloques ni tomar como vigente una versión anterior del prototipo.;;;;
+TEXTO EXACTO;"La columna E contiene el cuerpo de texto; D el título y F los botones. Los textos marcados «Por validar» o «Por completar» no deben publicarse como definitivos.";;;;
+ENLACES;"La columna G está reservada para la URL final de destino del botón. La columna H contiene recursos visuales o carpetas de origen; NO confundir carpeta SharePoint con URL pública de consulta.";;;;
+CAMBIO PRIORITARIO 1;En Mediciones, sustituir el tablero ECC del prototipo anterior por el Cuadernillo Encuesta de Consumo Cultural 2025.;;;;
+CAMBIO PRIORITARIO 2;En Publicaciones, la secuencia es Banner principal → Herramientas → Ediciones (FARO) → Revistas → Mapas para ilustrar la cultura → Cierre.;;;;
+DATOS REFERENCIALES;Las cifras y gráficos mostrados en mockups pueden ser ilustrativos. Verificar todos los indicadores, años y fuentes antes de publicarlos.;;;;
+BOTONES;Ningún botón debe quedar enlazado a una carpeta interna por error. Comprobar acceso público y apertura de cada PDF, tablero, mapa o ancla.;;;;
+REVISIÓN;Completar columnas G, H y K, resolver filas amarillas y pasar la matriz por revisión editorial y funcional antes de dar por terminado el montaje.;;;;
+ALCANCE;"El libro refleja los cinco mockups recibidos. Los enlaces faltantes y contenidos de ejemplo se identifican explícitamente; no se inventaron URL públicas.";;;;
+ARCHIVOS VISUALES;"Mockups recibidos: 1 Observatorio_Mockup_Ajustado.png; 2 Mockup del Observatorio de Economías Culturales.png; 3 Publicaciones_Mockup_RERDISTRIBUIDO-01(1).png; 4 Investigaciones_Mockup_Ajustado.png; 5 Repositorio_Mockup_Ajustado.png.";;;;
+ESTADO;El equipo de Gestión del Conocimiento podrá completar o modificar directamente las celdas antes de remitir la versión final al webmaster.;;;;

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="es-CO">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="/_catalogs/masterpage/Gobierno/img/icons/favicon-white-32x32.png" sizes="32x32" type="image/png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7SBQV6YKFY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7SBQV6YKFY');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Observatorio de las economías en la cultura | Ministerio de las Culturas</title>
+    <meta name="description" content="Generamos, sistematizamos y divulgamos información para comprender las dimensiones económicas, sociales y territoriales del sector cultural en Colombia.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Observatorio de las economías en la cultura">
+    <meta property="og:description" content="Información estratégica para el sector cultural.">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /*
+          INICIO DEL OBSERVATORIO (vista Home de la visualización).
+          Medidas: --u = 1 px del lienzo de escritorio (1920 px). --m = 1 px del lienzo móvil (1080 px).
+          En pantallas menores a 1200 px se usa la composición móvil, con tamaños mínimos legibles.
+        */
+        :root {
+            --u: calc(min(100vw, 1920px) / 1920);
+            --m: calc(100vw / 1080);
+            --ob-pink: #ff4ac4;
+            --ob-sand: #d0cec2;
+            --ob-blue: #bcd1d6;
+            --ob-navy: #272759;
+            --ob-violet: #4b3c87;
+            --ob-link: #9c9ce2;
+            --ob-yellow: #f4c542;
+        }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Nunito Sans', Arial, Helvetica, sans-serif; color: #000; background: #000; }
+        .ob-cond { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 800; text-transform: uppercase; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--ob-yellow); outline-offset: 3px; border-radius: 4px; }
+        .ob-skip { position: absolute; top: 0; left: 0; z-index: 9999; padding: .5rem 1rem; background: #fff; color: #000; font-weight: 700; }
+
+        /* ---------- Banner principal (hero) ---------- */
+        .ob-hero {
+            position: relative; color: #fff;
+            background: var(--ob-blue) url("assets/img/inicio-hero.webp") no-repeat 47.5% 4% / auto 116%;
+            min-height: calc(1130 * var(--m));
+            padding: 0 max(20px, calc(66 * var(--m))) max(32px, calc(60 * var(--m)));
+        }
+        .ob-nav { position: relative; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; padding-top: max(16px, calc(45 * var(--m))); }
+        .ob-logo { display: block; width: max(64px, calc(120 * var(--m))); text-align: center; }
+        .ob-logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+        .ob-logo__bars { display: flex; width: 38%; margin: 5px auto 0; height: 3px; }
+        .ob-logo__bars i { flex: 1; }
+        .ob-logo__bars i:nth-child(1) { background: #ffa300; }
+        .ob-logo__bars i:nth-child(2) { background: #1a3a75; }
+        .ob-logo__bars i:nth-child(3) { background: #f10001; }
+        .ob-toggler { width: max(48px, calc(75 * var(--m))); height: max(48px, calc(75 * var(--m))); border: 0; border-radius: 12px; background: var(--ob-blue); color: var(--ob-violet); display: inline-flex; align-items: center; justify-content: center; font-size: 1.9rem; }
+        .ob-menu { list-style: none; margin: 0; padding: 0; }
+        .ob-menu a { display: block; padding: .55rem 1rem; border-radius: 999px; background: var(--ob-blue); color: var(--ob-violet); font-size: .85rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; text-decoration: none; text-align: center; }
+        .ob-menu a:hover { background: #fff; }
+        .ob-menu a[aria-current="page"] { background: var(--ob-violet); color: #fff; }
+        .ob-nav__panel { position: absolute; top: 100%; right: 0; left: 0; z-index: 10; padding: .75rem; margin-top: .5rem; background: rgba(39,39,89,.96); border-radius: 12px; }
+        .ob-nav__panel .ob-menu { display: grid; gap: .5rem; }
+        .ob-hero__txt { position: relative; z-index: 2; margin-top: max(24px, calc(40 * var(--m))); text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+        .ob-hero h1 { margin: 0; font-size: max(34px, calc(97 * var(--m))); line-height: .81; }
+        .ob-hero__sub { margin: max(14px, calc(30 * var(--m))) 0 0; font-size: max(14px, calc(29 * var(--m))); line-height: 1.17; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .ob-hero__lead { max-width: 62%; margin: max(28px, calc(260 * var(--m))) 0 0; font-size: max(16px, calc(31 * var(--m))); line-height: 1.1; }
+        .ob-btns { display: flex; flex-wrap: wrap; gap: max(10px, calc(35 * var(--m))); margin-top: max(24px, calc(70 * var(--m))); text-shadow: none; }
+        .ob-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 max(18px, calc(30 * var(--m))); border-radius: 999px; font-size: max(14px, calc(25 * var(--m))); text-transform: uppercase; text-decoration: none; color: #000; }
+        .ob-btn--pink { background: var(--ob-pink); font-weight: 800; }
+        .ob-btn--sand { background: var(--ob-sand); }
+        .ob-btn--sand strong { font-weight: 800; }
+        .ob-btn--white { background: #fff; }
+        .ob-btn--white strong { font-weight: 800; }
+        .ob-btn:hover { filter: brightness(1.08); color: #000; }
+
+        /* ---------- Cifras ---------- */
+        .ob-cifras { order: 1; background: #000; color: #fff; padding: max(20px, calc(60 * var(--m))) max(20px, calc(66 * var(--m))); }
+        .ob-cifras ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: max(12px, calc(30 * var(--m))); }
+        .ob-cifras li { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; min-width: 0; }
+        .ob-cifras__num { font-size: max(34px, calc(65 * var(--m))); line-height: 1; }
+        .ob-cifras__txt { font-size: max(12px, calc(15 * var(--m))); line-height: 1.2; }
+
+        /* ---------- Líneas estratégicas ---------- */
+        .ob-lineas { order: 2; position: relative; background: #000; }
+        .ob-lineas__head { position: relative; padding: max(20px, calc(40 * var(--m))) max(20px, calc(66 * var(--m))) max(24px, calc(50 * var(--m))); }
+        .ob-lineas__head h2 { margin: 0; max-width: 72%; color: var(--ob-blue); font-size: max(36px, calc(72 * var(--m))); line-height: .97; }
+        .ob-lineas__flecha { position: absolute; right: max(16px, calc(100 * var(--m))); bottom: max(10px, calc(20 * var(--m))); z-index: 3; width: max(80px, calc(155 * var(--m))); height: auto; }
+        .ob-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ob-card { position: relative; display: flex; flex-direction: column; min-height: calc(400 * var(--m)); padding: max(16px, calc(38 * var(--m))) max(14px, calc(38 * var(--m))) max(16px, calc(40 * var(--m))); color: #000; text-decoration: none; }
+        .ob-card--sand { background: var(--ob-sand); }
+        .ob-card--blue { background: var(--ob-blue); }
+        .ob-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+        .ob-card h3 { margin: 0; font-size: max(13px, calc(40 * var(--m))); font-weight: 800; line-height: 1.2; text-transform: uppercase; }
+        .ob-card__arrow { flex: none; width: max(22px, calc(46 * var(--m))); }
+        .ob-card__ico { display: block; width: max(48px, calc(120 * var(--m))); height: auto; margin: max(14px, calc(60 * var(--m))) 0 max(14px, calc(50 * var(--m))); }
+        .ob-card p { margin: auto 0 0; font-size: max(14px, calc(33 * var(--m))); line-height: 1.02; }
+        .ob-card:hover { filter: brightness(.96); }
+        .ob-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+        /* ---------- Objetivo ---------- */
+        .ob-objetivo { order: 3; background: #fff; padding: max(32px, calc(80 * var(--m))) max(20px, calc(66 * var(--m))); }
+        .ob-objetivo h2 { margin: 0 0 1rem; color: var(--ob-navy); font-size: max(34px, calc(72 * var(--m))); line-height: 1; }
+        .ob-objetivo p { max-width: 62rem; margin: 0 0 1rem; font-size: max(16px, calc(31 * var(--m))); line-height: 1.3; }
+        .ob-objetivo p:last-child { margin-bottom: 0; }
+
+        /* ---------- Banner inferior ---------- */
+        .ob-banner { order: 4; position: relative; overflow: hidden; min-height: 0; background: radial-gradient(ellipse 80% 140% at 88% 8%, #bcd1d6 0%, #bcd1d6 25%, rgba(188,209,214,0) 100%), var(--ob-pink); }
+        .ob-banner__img { position: relative; display: block; left: -11.3%; width: 174%; max-width: none; height: auto; margin-top: -1.5rem; }
+        .ob-banner__txt { position: relative; z-index: 2; padding: max(20px, calc(40 * var(--m))) max(20px, calc(41 * var(--m))) 0; }
+        .ob-banner h2 { margin: 0; font-size: max(26px, calc(53 * var(--m))); line-height: 1.02; font-weight: 800; text-transform: uppercase; }
+        .ob-banner p { margin: .6rem 0 0; font-size: max(16px, calc(33 * var(--m))); line-height: 1.02; }
+        .ob-banner .ob-btn { margin-top: 1.1rem; }
+
+        /* ---------- Pie ---------- */
+        .ob-footer { background: var(--ob-navy); color: #fff; padding: 2.5rem max(20px, calc(66 * var(--m))); font-size: .9rem; }
+        .ob-footer__grid { display: grid; gap: 1.75rem; }
+        .ob-footer__logo { width: 64px; height: auto; }
+        .ob-footer h2 { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; color: #fff; }
+        .ob-footer p { margin: 0 0 .8rem; color: var(--ob-link); line-height: 1.35; }
+        .ob-footer ul { list-style: none; margin: 0 0 1.1rem; padding: 0; }
+        .ob-footer li { margin: 0 0 .15rem; }
+        .ob-footer a { color: var(--ob-link); text-decoration: none; }
+        .ob-footer a:hover { color: #fff; text-decoration: underline; }
+        .ob-main { display: flex; flex-direction: column; }
+        .ob-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ob-violet); color: #fff; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+        .ob-top:hover { color: #fff; background: #3a2e6b; }
+
+        /* ---------- Escritorio (composición 1920) ---------- */
+        @media (min-width: 1200px) {
+            .ob-hero { height: calc(1080 * var(--u)); min-height: 0; padding: 0; background-size: auto 161%; background-position: 45% 26%; }
+            .ob-nav { position: absolute; top: 0; left: 0; right: 0; padding: 0; }
+            .ob-logo { position: absolute; left: calc(125 * var(--u)); top: calc(76 * var(--u)); width: calc(86 * var(--u)); }
+            .ob-logo__bars { height: calc(3 * var(--u)); margin-top: calc(8 * var(--u)); }
+            .ob-toggler { display: none; }
+            .ob-nav__panel { position: absolute; top: calc(69 * var(--u)); right: calc(112 * var(--u)); left: auto; display: block !important; padding: 0; margin: 0; background: none; border-radius: 0; }
+            .ob-nav__panel .ob-menu { display: flex; gap: calc(19 * var(--u)); }
+            .ob-menu a { height: calc(33 * var(--u)); display: flex; align-items: center; padding: 0 calc(20 * var(--u)); font-size: max(11px, calc(16 * var(--u))); }
+            .ob-hero__txt { position: static; margin: 0; }
+            .ob-hero h1 { position: absolute; left: calc(113 * var(--u)); top: calc(180 * var(--u)); font-size: calc(103 * var(--u)); line-height: calc(82.5 * var(--u)); }
+            .ob-hero__sub { position: absolute; left: calc(113 * var(--u)); top: calc(444 * var(--u)); margin: 0; font-size: calc(30 * var(--u)); line-height: calc(34 * var(--u)); }
+            .ob-hero__lead { position: absolute; left: calc(116 * var(--u)); top: calc(731 * var(--u)); width: calc(660 * var(--u)); max-width: none; margin: 0; font-size: calc(31 * var(--u)); line-height: calc(34 * var(--u)); }
+            .ob-btns { position: absolute; left: calc(116 * var(--u)); top: calc(936 * var(--u)); gap: calc(36 * var(--u)); margin: 0; }
+            .ob-btn { min-height: calc(53 * var(--u)); padding: 0 calc(21 * var(--u)); font-size: calc(25 * var(--u)); }
+            .ob-lineas { position: relative; }
+            .ob-lineas__head { position: absolute; left: 0; right: 0; top: calc(-178 * var(--u)); padding: 0; z-index: 3; pointer-events: none; }
+            .ob-lineas__head h2 { position: absolute; left: calc(1015 * var(--u)); top: 0; max-width: none; width: calc(600 * var(--u)); font-size: calc(60 * var(--u)); line-height: calc(52 * var(--u)); }
+            .ob-lineas__flecha { right: auto; left: calc(1548 * var(--u)); top: calc(27 * var(--u)); bottom: auto; width: calc(173 * var(--u)); }
+            .ob-lineas { order: 1; }
+            .ob-objetivo { order: 2; }
+            .ob-cifras { order: 3; }
+            .ob-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .ob-card { min-height: calc(357 * var(--u)); padding: calc(21 * var(--u)) calc(33 * var(--u)) calc(30 * var(--u)); }
+            .ob-card h3 { font-size: calc(33 * var(--u)); letter-spacing: -.01em; }
+            .ob-card__arrow { width: calc(40 * var(--u)); }
+            .ob-card__ico { width: calc(112 * var(--u)); margin: calc(52 * var(--u)) 0 calc(24 * var(--u)); }
+            .ob-card p { font-size: calc(29 * var(--u)); line-height: calc(30 * var(--u)); }
+            .ob-objetivo { padding: calc(90 * var(--u)) calc(118 * var(--u)); }
+            .ob-objetivo h2 { font-size: calc(60 * var(--u)); }
+            .ob-objetivo p { max-width: calc(1300 * var(--u)); font-size: calc(31 * var(--u)); }
+            .ob-cifras { padding: calc(70 * var(--u)) calc(118 * var(--u)); }
+            .ob-cifras ul { display: flex; justify-content: space-between; gap: calc(40 * var(--u)); }
+            .ob-cifras li { flex: 1; flex-direction: row; align-items: center; gap: calc(24 * var(--u)); }
+            .ob-cifras__num { font-size: calc(115 * var(--u)); }
+            .ob-cifras__txt { flex: 1 1 0; font-size: calc(27 * var(--u)); }
+            .ob-banner { aspect-ratio: 1920 / 480; min-height: 0; background: radial-gradient(ellipse 80% 140% at 88% 8%, #bcd1d6 0%, #bcd1d6 25%, rgba(188,209,214,0) 100%), var(--ob-pink); }
+            .ob-banner__img { position: absolute; left: 31.3%; top: calc(-239 * var(--u)); width: 98%; margin: 0; }
+            .ob-banner__txt { padding: calc(50 * var(--u)) calc(118 * var(--u)); max-width: calc(880 * var(--u)); }
+            .ob-banner h2 { font-size: calc(53 * var(--u)); line-height: calc(54 * var(--u)); }
+            .ob-banner p { margin-top: calc(14 * var(--u)); font-size: calc(33 * var(--u)); line-height: calc(34 * var(--u)); }
+            .ob-banner .ob-btn { margin-top: calc(34 * var(--u)); }
+            .ob-footer { padding: calc(98 * var(--u)) calc(108 * var(--u)) calc(100 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
+            .ob-footer__grid { grid-template-columns: calc(176 * var(--u)) calc(582 * var(--u)) calc(576 * var(--u)) 1fr; gap: 0; }
+            .ob-footer__logo { width: calc(90 * var(--u)); margin-top: calc(6 * var(--u)); }
+            .ob-footer h2 { font-size: max(14px, calc(19 * var(--u))); margin-bottom: calc(28 * var(--u)); }
+            .ob-footer p { margin-bottom: calc(29 * var(--u)); }
+            .ob-footer li { margin: 0; line-height: calc(27 * var(--u)); }
+            .ob-footer ul { margin-bottom: calc(27 * var(--u)); }
+        }
+        @media (min-width: 576px) and (max-width: 1199.98px) {
+            .ob-footer__grid { grid-template-columns: repeat(3, 1fr); }
+            .ob-footer__logo { grid-column: 1 / -1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BANNER PRINCIPAL (matriz, hoja Observatorio, filas 1 y 2) -->
+    <header class="ob-hero" id="top">
+        <a href="#contenido-principal" class="ob-skip visually-hidden-focusable">Saltar al contenido principal</a>
+        <nav class="ob-nav" aria-label="Navegación principal">
+            <a class="ob-logo" href="https://www.mincultura.gov.co/" aria-label="Ir al sitio del Ministerio de las Culturas, las Artes y los Saberes">
+                <img src="assets/img/inicio-logo-culturas.png" width="260" height="167" alt="Ministerio de las Culturas">
+                <span class="ob-logo__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </a>
+            <button class="ob-toggler d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#obMenu" aria-controls="obMenu" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <div class="collapse ob-nav__panel" id="obMenu">
+                <ul class="ob-menu">
+                    <li><a href="inicio.html" aria-current="page">Observatorio</a></li>
+                    <li><a href="mediciones.html">Mediciones</a></li>
+                    <li><a href="publicaciones.html">Publicaciones</a></li>
+                    <li><a href="investigaciones.html">Investigaciones</a></li>
+                    <li><a href="repositorio.html">Repositorio</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="ob-hero__txt">
+            <h1 class="ob-cond">Observatorio<br>de las economías<br>en la cultura</h1>
+            <p class="ob-hero__sub">Información estratégica<br>para el sector cultural</p>
+            <!-- PENDIENTE: la visualización dibuja aquí un buscador (pastilla blanca con lupa). La matriz lo deja "si es técnicamente viable" y no hay destino de búsqueda definido; no se construye un campo que no funcione. -->
+            <p class="ob-hero__lead">Generamos, sistematizamos y divulgamos información para comprender las dimensiones económicas, sociales y territoriales del sector cultural en Colombia.</p>
+            <div class="ob-btns">
+                <!-- Destinos por confirmar (matriz: "confirmar destino real de cada uno"). Provisional: anclas internas. -->
+                <a class="ob-btn ob-btn--pink" href="#lineas-estrategicas">Explora contenidos</a>
+                <a class="ob-btn ob-btn--sand" href="#objetivo"><strong>Conoce</strong>&nbsp;el Observatorio</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="ob-main" tabindex="-1">
+        <!-- 2. CIFRAS (visualización móvil; fila nueva por el correo, DA-10). Cifras sin validar ni fuente. -->
+        <section class="ob-cifras" aria-label="Cifras destacadas">
+            <ul>
+                <li><span class="ob-cifras__num ob-cond">1M+</span><span class="ob-cifras__txt">Personas vinculadas a las economías culturales y creativas en Colombia.</span></li>
+                <li><span class="ob-cifras__num ob-cond">3.1%</span><span class="ob-cifras__txt">Aporte aproximado del sector cultural y creativo al PIB nacional.</span></li>
+                <li><span class="ob-cifras__num ob-cond">700+</span><span class="ob-cifras__txt">Municipios con dinámicas culturales, patrimoniales y creativas activas.</span></li>
+            </ul>
+        </section>
+
+        <!-- 3. LÍNEAS ESTRATÉGICAS (matriz, filas 4 a 8) -->
+        <section class="ob-lineas" id="lineas-estrategicas" aria-labelledby="lineas-titulo">
+            <div class="ob-lineas__head">
+                <h2 class="ob-cond" id="lineas-titulo">Líneas estratégicas<br>del Observatorio</h2>
+                <svg class="ob-lineas__flecha" viewBox="0 0 173 173" fill="none" stroke="#bcd1d6" stroke-width="6" aria-hidden="true" focusable="false">
+                    <circle cx="86.5" cy="86.5" r="82"/>
+                    <path d="M44 74 86.5 117 129 74" stroke-linecap="square"/>
+                    <path d="M86.5 36v80" stroke-linecap="square"/>
+                </svg>
+            </div>
+            <div class="ob-cards">
+                <a class="ob-card ob-card--sand" href="mediciones.html">
+                    <span class="ob-card__top"><h3>Mediciones</h3>
+                        <span class="ob-card__arrow"><svg viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg><span class="visually-hidden">Ir a Mediciones</span></span></span>
+                    <img class="ob-card__ico" src="assets/img/inicio-icono-medicion.png" width="200" height="200" alt="" loading="lazy">
+                    <p>Descubre información cuantitativa y análisis del sector.</p>
+                </a>
+                <a class="ob-card ob-card--blue" href="publicaciones.html">
+                    <span class="ob-card__top"><h3>Publicaciones</h3>
+                        <span class="ob-card__arrow"><svg viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg><span class="visually-hidden">Ir a Publicaciones</span></span></span>
+                    <img class="ob-card__ico" src="assets/img/inicio-icono-publicaciones.png" width="200" height="198" alt="" loading="lazy">
+                    <p>Conoce documentos, informes y recursos de referencia.</p>
+                </a>
+                <a class="ob-card ob-card--sand" href="investigaciones.html">
+                    <span class="ob-card__top"><h3>Investigaciones</h3>
+                        <span class="ob-card__arrow"><svg viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg><span class="visually-hidden">Ir a Investigaciones</span></span></span>
+                    <img class="ob-card__ico" src="assets/img/inicio-icono-investigaciones.png" width="200" height="200" alt="" loading="lazy">
+                    <p>Explora estudios, análisis y trabajos de investigación.</p>
+                </a>
+                <a class="ob-card ob-card--blue" href="repositorio.html">
+                    <span class="ob-card__top"><h3>Repositorio</h3>
+                        <span class="ob-card__arrow"><svg viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg><span class="visually-hidden">Ir a Repositorio</span></span></span>
+                    <img class="ob-card__ico" src="assets/img/inicio-icono-repositorio.png" width="200" height="200" alt="" loading="lazy">
+                    <p>Accede a datos, herramientas y materiales del Observatorio.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. OBJETIVO (matriz, fila 3). No aparece en la visualización Home; se agrega por la matriz. -->
+        <section class="ob-objetivo" id="objetivo" aria-labelledby="objetivo-titulo">
+            <h2 class="ob-cond" id="objetivo-titulo">Objetivo</h2>
+            <p>Es una plataforma a través de la cual se divulga información estratégica del sector cultural en el país. Aquí vive el corazón de las economías culturales e industrias creativas en Colombia.</p>
+            <p>Brinda mediciones, publicaciones, investigaciones, mapas y tableros, para fortalecer el conocimiento sectorial y la toma de decisiones de los diferentes actores.</p>
+        </section>
+
+        <!-- 5. BANNER INFERIOR (matriz, fila 9) -->
+        <section class="ob-banner" aria-labelledby="banner-titulo">
+            <div class="ob-banner__txt">
+                <h2 id="banner-titulo">Información que<br>inspira decisiones</h2>
+                <p>Recorre estudios, investigaciones y análisis sobre las dinámicas culturales, creativas, populares y comunitarias del país.</p>
+                <!-- Destino por confirmar. Provisional: Investigaciones. -->
+                <a class="ob-btn ob-btn--white" href="investigaciones.html">Explora&nbsp;<strong>contenido</strong></a>
+            </div>
+            <img class="ob-banner__img" src="assets/img/inicio-banner-decisiones.webp" width="1600" height="646" alt="Jóvenes con trajes tradicionales sonríen a la cámara." loading="lazy">
+        </section>
+
+    </main>
+
+        <!-- PIE (visualización: tres columnas, sin redes sociales) -->
+        <footer class="ob-footer" aria-label="Pie de página del Ministerio de las Culturas">
+            <div class="ob-footer__grid">
+                <div><img class="ob-footer__logo" src="assets/img/inicio-logo-colombia.png" width="71" height="70" alt="Logo Colombia" loading="lazy"></div>
+                <div>
+                    <h2>Ministerio de las Culturas,<br>las Artes y los Saberes</h2>
+                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
+                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
+                </div>
+                <div>
+                    <h2>Contacto Correspondencia:</h2>
+                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a><br>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
+                    <p>Registro de denuncias de corrupción:<br><a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
+                </div>
+                <div>
+                    <h2>Servicios a la Ciudadanía</h2>
+                    <ul>
+                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a></li>
+                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Glosario</a></li><!-- PENDIENTE: URL -->
+                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a></li>
+                    </ul>
+                    <h2>Acerca del sitio</h2>
+                    <ul>
+                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas">Políticas</a></li>
+                        <li><a href="#">Política de privacidad y protección de datos</a></li><!-- PENDIENTE: URL -->
+                        <li><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a></li>
+                        <li><a href="#">Términos y condiciones</a></li><!-- PENDIENTE: URL -->
+                    </ul>
+                </div>
+            </div>
+            <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+        </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

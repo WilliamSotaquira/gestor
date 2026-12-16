@@ -39,7 +39,7 @@ function discoverPages() {
 }
 
 // Ruta pública que ahora actúa como vista principal del proyecto.
-const HOME_ROUTE = '/sites/culturas/landings/observatorio/observatorio.html';
+const HOME_ROUTE = '/sites/culturas/landings/observatorio/inicio.html';
 
 /**
  * Redirige la raíz "/" hacia el Observatorio, que pasa a ser la vista
