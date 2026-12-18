@@ -99,7 +99,7 @@
         .ob-ed__no { margin: 2px 0 0; font-size: max(14px, calc(27 * var(--m))); line-height: 1.1; }
         .ob-ed__arrow { position: absolute; top: max(16px, calc(34 * var(--m))); right: max(14px, calc(34 * var(--m))); width: max(22px, calc(44 * var(--m))); }
         .ob-ed__cover { position: absolute; right: max(14px, calc(34 * var(--m))); top: max(66px, calc(120 * var(--m))); width: max(76px, calc(200 * var(--m))); height: auto; }
-        .ob-ed .ob-link { margin-top: auto; }
+        .ob-ed .ob-link { margin-top: auto; max-width: 56%; text-align: left; }
         .ob-link { align-self: flex-start; padding: 0 0 2px; border: 0; border-bottom: 2px solid currentColor; background: none; color: #000; font-family: inherit; font-size: max(14px, calc(27 * var(--m))); font-weight: 800; text-decoration: none; cursor: pointer; }
         .ob-link[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
         .ob-link:hover { color: #000; }
@@ -114,9 +114,21 @@
         .ob-rev__gancho { margin: max(10px, calc(20 * var(--m))) 0 0; max-width: 62%; font-size: max(14px, calc(27 * var(--m))); font-weight: 800; line-height: 1.12; }
         .ob-rev__txt { margin: max(8px, calc(14 * var(--m))) 0 0; max-width: 62%; font-size: max(14px, calc(27 * var(--m))); line-height: 1.1; }
         .ob-rev__arrow { position: absolute; top: max(18px, calc(40 * var(--m))); right: max(20px, calc(66 * var(--m))); width: max(22px, calc(44 * var(--m))); }
-        .ob-rev__cover { position: absolute; right: max(20px, calc(66 * var(--m))); top: max(70px, calc(150 * var(--m))); width: max(100px, calc(286 * var(--m))); height: auto; }
+        .ob-rev__cover { position: static; order: 5; width: 100%; max-width: 420px; margin: max(14px, calc(24 * var(--m))) 0 0; height: auto; aspect-ratio: 800 / 561; object-fit: cover; }
         .ob-rev .ob-link { margin-top: auto; padding-top: 0; }
         .ob-rev__go { margin-top: max(20px, calc(40 * var(--m))); }
+
+        /* ---------- Mapas (Story Maps) ---------- */
+        .ob-mapas { background: var(--ob-sand); }
+        .ob-fran--map h2 { color: var(--ob-yellow); }
+        .ob-mapas__txt { margin: 0; padding: max(18px, calc(36 * var(--m))) max(20px, calc(66 * var(--m))) 0; font-size: max(14px, calc(28 * var(--m))); line-height: 1.2; }
+        .ob-mapas__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: max(14px, calc(30 * var(--m))); padding: max(18px, calc(36 * var(--m))) max(20px, calc(66 * var(--m))); }
+        .ob-mapa { display: flex; flex-direction: column; padding: max(16px, calc(30 * var(--m))); background: #fff; border-radius: 12px; }
+        .ob-mapa h3 { margin: 0; font-size: max(17px, calc(34 * var(--m))); font-weight: 800; line-height: 1.05; text-transform: uppercase; }
+        .ob-mapa p { margin: max(8px, calc(14 * var(--m))) 0 max(14px, calc(24 * var(--m))); font-size: max(14px, calc(26 * var(--m))); line-height: 1.15; }
+        .ob-mapa .ob-link { margin-top: auto; }
+        .ob-mapas__go { padding: 0 max(20px, calc(66 * var(--m))) max(8px, calc(14 * var(--m))); }
+        .ob-mapas .ob-pend { background: transparent; }
 
         /* ---------- Herramientas ---------- */
         .ob-herr { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(480px, calc(780 * var(--m))); padding: max(24px, calc(50 * var(--m))) max(20px, calc(40 * var(--m))) max(24px, calc(60 * var(--m))); background: linear-gradient(100deg, #ff49c4 0%, #ff49c4 38%, #d59fcf 66%, #c6bbd3 100%); }
@@ -131,20 +143,24 @@
         .ob-guia { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: max(20px, calc(40 * var(--m))) max(20px, calc(66 * var(--m))) max(24px, calc(50 * var(--m))); }
         .ob-guia + .ob-guia { border-top: 2px solid rgba(255,255,255,.4); }
         .ob-guia h3 { margin: 0; font-size: max(20px, calc(41 * var(--m))); font-weight: 800; line-height: 1.02; text-transform: uppercase; }
+        .ob-guia__cover { width: max(110px, calc(220 * var(--m))); height: auto; aspect-ratio: 800 / 1257; object-fit: cover; margin: max(12px, calc(24 * var(--m))) 0 0; }
         .ob-guia p { margin: max(10px, calc(20 * var(--m))) 0 0; max-width: 90%; font-size: max(14px, calc(30 * var(--m))); line-height: 1.1; }
         .ob-guia .ob-btn { margin-top: max(16px, calc(34 * var(--m))); }
         .ob-guia__pend { margin: max(8px, calc(14 * var(--m))) 0 0; font-size: max(12px, calc(20 * var(--m))); }
 
         /* ---------- Pie ---------- */
-        .ob-footer { background: var(--ob-navy); color: #fff; padding: 2.5rem max(20px, calc(66 * var(--m))); font-size: .9rem; }
-        .ob-footer__grid { display: grid; gap: 1.75rem; }
-        .ob-footer__logo { width: 64px; height: auto; }
-        .ob-footer h2 { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; color: #fff; }
-        .ob-footer p { margin: 0 0 .8rem; color: var(--ob-link); line-height: 1.35; }
-        .ob-footer ul { list-style: none; margin: 0 0 1.1rem; padding: 0; }
-        .ob-footer li { margin: 0 0 .15rem; }
-        .ob-footer a { color: var(--ob-link); text-decoration: none; }
-        .ob-footer a:hover { color: #fff; text-decoration: underline; }
+        /* ---------- Pie (copia del pie de la página maestra de mincultura.gov.co; reglas de pruebamenu2.css acotadas a este pie) ---------- */
+        footer.bg-secondary-cultura { background-color: #4b3c8c !important; display: flex; padding: 40px; gap: 25px; word-wrap: break-word; font-family: "Nunito Sans", sans-serif; }
+        footer.bg-secondary-cultura .footer-column { padding: 40px 10px; border-bottom: 1px solid #FFFFFF; }
+        footer.bg-secondary-cultura h2 { font-family: 'Nunito Sans'; font-size: 19px; font-weight: 700; line-height: 23px; }
+        footer.bg-secondary-cultura .caption-box { font-family: 'Nunito Sans'; font-size: 18px; font-weight: 400; line-height: 22px; }
+        footer.bg-secondary-cultura .social-links a { padding-right: 20px; }
+        footer.bg-secondary-cultura a.link-footer, footer.bg-secondary-cultura a.link-footer:visited { color: #fff !important; text-decoration: underline; }
+        footer.bg-secondary-cultura a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+        @media (min-width: 1280px) {
+            footer.bg-secondary-cultura .footer-column:nth-child(n+2) { border-left: 1px solid; border-bottom: 0px solid; }
+            footer.bg-secondary-cultura .footer-column { border-bottom: 0px solid; padding: 0px 20px; }
+        }
         .ob-main { display: block; }
         .ob-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ob-violet); color: #fff; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
         .ob-top:hover { color: #fff; background: #3a2e6b; }
@@ -187,7 +203,7 @@
             .ob-rev h3 { max-width: calc(760 * var(--u)); font-size: calc(44 * var(--u)); }
             .ob-rev__gancho, .ob-rev__txt { max-width: calc(760 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(30 * var(--u)); }
             .ob-rev__arrow { display: none; }
-            .ob-rev__cover { right: auto; left: calc(1566 * var(--u)); top: calc(50 * var(--u)); width: calc(286 * var(--u)); }
+            .ob-rev__cover { position: absolute; margin: 0; max-width: none; right: auto; left: calc(1384 * var(--u)); top: calc(50 * var(--u)); width: calc(420 * var(--u)); }
             .ob-guia__pend { font-size: max(12px, calc(18 * var(--u))); }
             .ob-hero__lead { width: calc(660 * var(--u)); }
             .ob-herr { min-height: calc(561 * var(--u)); padding: calc(34 * var(--u)) 0 0 calc(156 * var(--u)); }
@@ -196,22 +212,18 @@
             .ob-herr__txt { max-width: calc(780 * var(--u)); margin-top: calc(26 * var(--u)); font-size: calc(32 * var(--u)); line-height: calc(33 * var(--u)); }
             .ob-herr__btn { margin-top: calc(34 * var(--u)); min-height: calc(53 * var(--u)); padding: 0 calc(36 * var(--u)); }
             .ob-herr__img { right: auto; left: calc(698 * var(--u)); top: calc(-141 * var(--u)); bottom: auto; width: calc(1390 * var(--u)); max-width: none; }
+            .ob-mapas__txt { padding: calc(34 * var(--u)) calc(116 * var(--u)) 0; font-size: calc(28 * var(--u)); line-height: calc(33 * var(--u)); max-width: calc(1500 * var(--u)); }
+            .ob-mapas__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(30 * var(--u)); padding: calc(36 * var(--u)) calc(116 * var(--u)); }
+            .ob-mapa { padding: calc(30 * var(--u)); }
+            .ob-mapa h3 { font-size: calc(32 * var(--u)); }
+            .ob-mapa p { font-size: calc(24 * var(--u)); line-height: calc(29 * var(--u)); }
+            .ob-mapas__go { padding: 0 calc(116 * var(--u)) calc(10 * var(--u)); }
             .ob-guias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .ob-guia + .ob-guia { border-top: 0; }
             .ob-guia { min-height: calc(330 * var(--u)); padding: calc(40 * var(--u)) calc(78 * var(--u)) calc(60 * var(--u)); }
             .ob-guia h3 { font-size: calc(40 * var(--u)); }
+            .ob-guia__cover { width: calc(220 * var(--u)); margin-top: calc(20 * var(--u)); }
             .ob-guia p { max-width: calc(760 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(31 * var(--u)); }
-            .ob-footer { padding: calc(98 * var(--u)) calc(108 * var(--u)) calc(100 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
-            .ob-footer__grid { grid-template-columns: calc(176 * var(--u)) calc(582 * var(--u)) calc(576 * var(--u)) 1fr; gap: 0; }
-            .ob-footer__logo { width: calc(90 * var(--u)); margin-top: calc(6 * var(--u)); }
-            .ob-footer h2 { font-size: max(14px, calc(19 * var(--u))); margin-bottom: calc(28 * var(--u)); }
-            .ob-footer p { margin-bottom: calc(29 * var(--u)); }
-            .ob-footer li { margin: 0; line-height: calc(27 * var(--u)); }
-            .ob-footer ul { margin-bottom: calc(27 * var(--u)); }
-        }
-        @media (min-width: 576px) and (max-width: 1199.98px) {
-            .ob-footer__grid { grid-template-columns: repeat(3, 1fr); }
-            .ob-footer__logo { grid-column: 1 / -1; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -264,42 +276,98 @@
 
     <main id="contenido-principal" class="ob-main" tabindex="-1">
         <!-- 2. EDICIONES: Revista Faro (matriz, filas 6 y 7; hoja Call to action, Revista Faro) -->
-        <!-- PENDIENTE (DA-5): el correo dice "FARO (sin portadas)"; la visualización y la matriz muestran portada por edición. Se siguen la visualización y la matriz. -->
-        <!-- PENDIENTE: URL del PDF de cada edición (matriz fila 7: "cada portada debe tener su propio enlace PDF"; hoy sin completar). Los botones quedan inactivos. -->
+        <!-- DECISIÓN (DA-5): se cargan todas las ediciones de la matriz y de publicaciones-antiguo.html (4 a 15), de la más reciente a la más antigua. Portadas nuevas de los PDF oficiales (ediciones 4 a 15). Las tarjetas no muestran año (decisión del usuario). -->
         <section id="ediciones" aria-labelledby="ediciones-titulo-2">
             <h2 class="visually-hidden" id="ediciones-titulo-2">Revista Faro: ediciones</h2>
             <div class="ob-faro">
                 <article class="ob-ed">
                     <h3>Revista Faro</h3>
-                    <p class="ob-ed__no">No. 14 (2026)</p>
+                    <p class="ob-ed__no">No. 15</p>
                     <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-14-2026.webp" width="180" height="234" alt="Portada de la Revista Faro número 14" loading="lazy">
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 14 (2026)</span></button>
+                    <!-- PENDIENTE: validar con el área que este PDF sea la edición 15 (la portada dice ISSN 3028-676X, julio de 2025; la edición 14 dice noviembre de 2025). No es visible. -->
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-15.webp" width="800" height="1035" alt="Portada de la Revista Faro número 15" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-15.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 15</span> (PDF,&nbsp;23,9&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
                 <article class="ob-ed">
                     <h3>Revista Faro</h3>
-                    <p class="ob-ed__no">No. 13 (2025)</p>
+                    <p class="ob-ed__no">No. 14</p>
                     <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-13-2025.webp" width="180" height="234" alt="Portada de la Revista Faro número 13" loading="lazy">
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 13 (2025)</span></button>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-14.webp" width="800" height="1035" alt="Portada de la Revista Faro número 14" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-14.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 14</span> (PDF,&nbsp;7,6&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
                 <article class="ob-ed">
                     <h3>Revista Faro</h3>
-                    <p class="ob-ed__no">No. 12 (2024)</p>
+                    <p class="ob-ed__no">No. 13</p>
                     <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-12-2024.webp" width="180" height="234" alt="Portada de la Revista Faro número 12" loading="lazy">
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 12 (2024)</span></button>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-13.webp" width="800" height="1035" alt="Portada de la Revista Faro número 13" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-13.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 13</span> (PDF,&nbsp;15,3&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
                 <article class="ob-ed">
                     <h3>Revista Faro</h3>
-                    <p class="ob-ed__no">No. 11 (2023)</p>
+                    <p class="ob-ed__no">No. 12</p>
                     <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-11-2023.webp" width="180" height="234" alt="Portada de la Revista Faro número 11" loading="lazy">
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="faro-pend">Consultar edición<span class="visually-hidden"> número 11 (2023)</span></button>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-12.webp" width="800" height="1025" alt="Portada de la Revista Faro número 12" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-12.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 12</span> (PDF,&nbsp;11,3&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 11</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-11.webp" width="800" height="1035" alt="Portada de la Revista Faro número 11" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-11.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 11</span> (PDF,&nbsp;38,4&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 10</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-10.webp" width="800" height="1035" alt="Portada de la Revista Faro número 10" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-10.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 10</span> (PDF,&nbsp;3,0&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 9</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-09.webp" width="715" height="932" alt="Portada de la Revista Faro número 9" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-09.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 9</span> (PDF,&nbsp;2,0&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 8</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-08.webp" width="715" height="932" alt="Portada de la Revista Faro número 8" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-08.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 8</span> (PDF,&nbsp;2,1&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 7</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-07.webp" width="800" height="1035" alt="Portada de la Revista Faro número 7" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-07.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 7</span> (PDF,&nbsp;51,5&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 6</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-06.webp" width="800" height="1035" alt="Portada de la Revista Faro número 6" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-06.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 6</span> (PDF,&nbsp;0,8&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 5</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-05.webp" width="800" height="1035" alt="Portada de la Revista Faro número 5" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-05.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 5</span> (PDF,&nbsp;3,6&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
+                </article>
+                <!-- PENDIENTE: las portadas de las ediciones 4, 5 y 6 son páginas de texto de boletín; por decidir si se dejan o se usa una portada genérica de la serie. -->
+                <article class="ob-ed">
+                    <h3>Revista Faro</h3>
+                    <p class="ob-ed__no">No. 4</p>
+                    <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                    <img class="ob-ed__cover" src="assets/img/publicaciones-faro-04.webp" width="800" height="1131" alt="Portada de la Revista Faro número 4" loading="lazy">
+                    <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-04.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 4</span> (PDF,&nbsp;1,4&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
             </div>
             <p class="ob-gancho">¿Quiénes hacen posible que un libro llegue a tus manos, una película a la pantalla o una obra de teatro a tu municipio? Artistas, colectivos y gestores culturales de todo el país lo cuentan en Faro. Descarga la revista y conoce.</p>
-            <p class="ob-pend" id="faro-pend">Enlaces de las ediciones próximamente.</p>
         </section>
 
         <!-- 3. REVISTAS (matriz, filas 8 y 10; hoja Call to action, Tierra de aguas). La Abundancia se retira por el correo. -->
@@ -317,14 +385,56 @@
                 <svg class="ob-rev__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
                 <p class="ob-rev__gancho">A cien años del nacimiento de Orlando Fals Borda, diez artículos revisitan su idea de cultura anfibia. Pescadores, maestras e investigadores escriben juntos sobre la vida en La Mojana. Descubre cómo se vive, se trabaja y se sostiene la vida alrededor del agua.</p>
                 <p class="ob-rev__txt">Exploración de la relación entre agua, territorio y comunidades.</p>
-                <img class="ob-rev__cover" src="assets/img/publicaciones-tierra-de-aguas.webp" width="286" height="267" alt="Portada del libro Tierra de aguas, bioculturalidades en La Mojana" loading="lazy">
-                <!-- PENDIENTE: URL de la publicación (matriz fila 10 trae solo "2026_07_14_Tierra_Aguas", sin enlace). -->
-                <div class="ob-rev__go"><button type="button" class="ob-link" aria-disabled="true" aria-describedby="tierra-pend">Ver publicación</button></div>
-                <p class="ob-guia__pend" id="tierra-pend">Enlace próximamente.</p>
+                <img class="ob-rev__cover" src="assets/img/publicaciones-portada-tierra-aguas.webp" width="800" height="561" alt="Portada del libro Tierra de aguas, bioculturalidades en La Mojana" loading="lazy">
+                <div class="ob-rev__go"><a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-02-publicaciones-guias-tierra-aguas/2026-07-03-tierra-aguas-web.pdf" target="_blank" rel="noopener noreferrer">Ver publicación<span class="visually-hidden"> Tierra de aguas</span> (PDF,&nbsp;35,2&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a></div>
             </article>
         </section>
 
-        <!-- 4. MAPAS PARA ILUSTRAR LA CULTURA: la visualización dibuja aquí 4 tarjetas (Diversidad biocultural en el río Magdalena, Turismo cultural y comunitario, Coca, Estación de la Sabana). El correo retira las cuatro y no hay decisión sobre los mapas que quedan (DA-4). No se construye. -->
+        <!-- 4. MAPAS PARA ILUSTRAR LA CULTURA (matriz v2, hoja Publicaciones, filas 10 a 17). DECISIÓN: los 6 mapas van, con los textos cortos de la v2 y las URL de StoryMaps de la matriz. -->
+        <!-- PENDIENTE: la matriz no trae URL para 'Ver todos los mapas'; el botón queda inactivo. -->
+        <section class="ob-mapas" aria-labelledby="mapas-titulo">
+            <div class="ob-fran ob-fran--map">
+                <div>
+                    <h2 class="ob-cond" id="mapas-titulo">Mapas para ilustrar la cultura</h2>
+                    <p>Visualizaciones territoriales que muestran datos e información cultural del país.</p>
+                </div>
+            </div>
+            <p class="ob-mapas__txt">Mapas para ilustrar la cultura reúne experiencias digitales que integran cartografía, narrativas territoriales, contenidos multimedia y análisis cultural para acercar a diferentes públicos a la diversidad cultural y biocultural de Colombia.</p>
+            <div class="ob-mapas__grid">
+                <article class="ob-mapa">
+                    <h3>Mapa Diversidad Biocultural en el Río Magdalena</h3>
+                    <p>La relevancia del territorio anfibio del r&#237;o Magdalena.</p>
+                    <a class="ob-link" href="https://storymaps.arcgis.com/stories/d6c4fa69899b480a9d061ac050593621" target="_blank" rel="noopener">Abrir mapa<span class="visually-hidden">: Mapa Diversidad Biocultural en el Río Magdalena (se abre en una pestaña nueva)</span></a>
+                </article>
+                <article class="ob-mapa">
+                    <h3>Mapa de Turismo Cultural y Comunitario</h3>
+                    <p>Santa Mar&#237;a la Antigua del Dari&#233;n, Ungu&#237;a y Acand&#237;.</p>
+                    <a class="ob-link" href="https://storymaps.arcgis.com/stories/1bcf9b4ef89545a1a553ebe5e9357352" target="_blank" rel="noopener">Abrir mapa<span class="visually-hidden">: Mapa de Turismo Cultural y Comunitario (se abre en una pestaña nueva)</span></a>
+                </article>
+                <article class="ob-mapa">
+                    <h3>Mapa de Coca</h3>
+                    <p>La econom&#237;a en las tradiciones ancestrales es una forma de redistribuci&#243;n de la abundancia y como ley de la casa implica un equilibrio con la vida, con el territorio y entre seres humanos y no humanos.</p>
+                    <a class="ob-link" href="https://storymaps.arcgis.com/stories/9748dbde131649b6b94b538f3bce0bcb" target="_blank" rel="noopener">Abrir mapa<span class="visually-hidden">: Mapa de Coca (se abre en una pestaña nueva)</span></a>
+                </article>
+                <article class="ob-mapa">
+                    <h3>Mapa Estación de la Sabana</h3>
+                    <p>En esta "Carta corogr&#225;fica de la regi&#243;n de Cundinamarca: entre Bogot&#225; y el Magdalena" de 1912 producida por el ingeniero Indalecio Li&#233;vano vemos las l&#237;neas sur, norte y sur-occidente. Esta &#250;ltima era la que conectaba a Bogot&#225; con el r&#237;o magdalena. En rojo est&#225; la proyecci&#243;n de la l&#237;nea del noroccidente que conectar&#237;a a Bogot&#225; con el Magdalena Bajo y ser&#237;a culminada hasta 1935.</p>
+                    <a class="ob-link" href="https://storymaps.arcgis.com/stories/7c1b1f28544d42b8bd158e5841d65472" target="_blank" rel="noopener">Abrir mapa<span class="visually-hidden">: Mapa Estación de la Sabana (se abre en una pestaña nueva)</span></a>
+                </article>
+                <article class="ob-mapa">
+                    <h3>Mapa Colombia Biocultural</h3>
+                    <p>Pueblos ind&#237;genas, afrodescendientes, campesinos y otras comunidades se consideran parte de la naturaleza, hijos de la tierra, del agua, del sol, o codependientes.</p>
+                    <a class="ob-link" href="https://storymaps.arcgis.com/stories/f7027cf16e664b898a2779c3c3ddf043" target="_blank" rel="noopener">Abrir mapa<span class="visually-hidden">: Mapa Colombia Biocultural (se abre en una pestaña nueva)</span></a>
+                </article>
+                <article class="ob-mapa">
+                    <h3>Mapa Turismo Cultural y Comunitario en el Norte del Tolima</h3>
+                    <p>Situado en la imponente Cordillera Central de Colombia -Honda, Mariquita, Armero, Guayabal, L&#233;rida, Ambalema-, este territorio andino y diverso, no solo cuenta con una gran riqueza h&#237;drica, sino tambi&#233;n con una variedad de microclimas que permiten que la flora prospere a diferentes alturas, entre los 229 hasta los 3100 m.s.n.m.</p>
+                    <a class="ob-link" href="https://storymaps.arcgis.com/stories/03b5e728a07a4c06b70f19ae559fc87f" target="_blank" rel="noopener">Abrir mapa<span class="visually-hidden">: Mapa Turismo Cultural y Comunitario en el Norte del Tolima (se abre en una pestaña nueva)</span></a>
+                </article>
+            </div>
+            <div class="ob-mapas__go"><button type="button" class="ob-btn ob-btn--pink" aria-disabled="true" aria-describedby="mapas-pend">Ver todos los&nbsp;<strong>mapas</strong></button></div>
+            <p class="ob-pend" id="mapas-pend">Enlace a todos los mapas próximamente.</p>
+        </section>
 
         <!-- 5. HERRAMIENTAS (matriz, filas 3 a 5; correo C5: cuadernillos con portada) -->
         <section aria-labelledby="herr-titulo">
@@ -335,61 +445,114 @@
                 <a class="ob-btn ob-herr__btn" href="#guias">Conoce la&nbsp;<strong>guía</strong></a>
                 <img class="ob-herr__img" src="assets/img/publicaciones-herramientas.webp" width="1390" height="1042" alt="Persona con tocado de flores que sostiene la Gaceta, una publicación del Ministerio" loading="lazy">
             </div>
-            <!-- PENDIENTE (DA-6): el correo las llama "Cuadernillo de financiación" y "Cuadernillo de propiedad intelectual", con portada; la matriz las llama "Fuentes de Financiación" y "Propiedad Intelectual". Se usan los nombres de la matriz. No hay portadas entregadas ni ficha de call to action. -->
+            <!-- PENDIENTE (DA-6): el correo las llama "Cuadernillo de financiación" y "Cuadernillo de propiedad intelectual"; la matriz las llama "Fuentes de Financiación" y "Propiedad Intelectual". Se usan los nombres de la matriz. Portadas generadas de los PDF oficiales. -->
             <div class="ob-guias" id="guias">
                 <article class="ob-guia">
                     <h3>Fuentes de Financiación</h3>
+                    <img class="ob-guia__cover" src="assets/img/publicaciones-portada-guia-financiacion.webp" width="800" height="1257" alt="Portada de la guía ¡Sí hay recursos 2.0! Guía de financiación para agentes de la economía cultural" loading="lazy">
                     <p>Explora la guía práctica para orientar a los agentes del sector cultural en la identificación y acceso a fuentes de financiación disponibles en Colombia.</p>
-                    <a class="ob-btn ob-btn--pink" href="https://mcultura.sharepoint.com/:f:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F05%5FContenido%5FFuentes%5FFinanciacion&amp;p=true&amp;share=cgpqUBhPM3FWR5%2DvE15rDCiuEgUDm%5F5PzXCAca%5FcHfxZ%5Fppc7A" target="_blank" rel="noopener">Consulta la&nbsp;<strong>guía</strong><span class="visually-hidden"> de Fuentes de Financiación (se abre en una pestaña nueva)</span></a>
+                    <a class="ob-btn ob-btn--pink" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-02-publicaciones-guias-tierra-aguas/2026-07-28-guia-financiacion.pdf" target="_blank" rel="noopener noreferrer">Consulta la&nbsp;<strong>guía</strong><span class="visually-hidden"> de Fuentes de Financiación</span>&nbsp;(PDF,&nbsp;5,9&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
-                <article class="ob-guia">
+                                <article class="ob-guia">
                     <h3>Propiedad Intelectual</h3>
-                    <p>Visita la guía práctica para proteger y valorar la creación en las culturas, las artes y los saberes.</p>
-                    <a class="ob-btn ob-btn--pink" href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F06%5FContenido%5FPropiedad%5FIntelectual%2F2026%5F07%5F28%5FHerramientas%5FCreador%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F06%5FContenido%5FPropiedad%5FIntelectual&amp;p=true&amp;share=cQp4rsoiZ4y9QJLEF634jRyuEgUDp8gEmCga6z2%5F4cGdFy9aUA" target="_blank" rel="noopener">Consulta la&nbsp;<strong>guía</strong><span class="visually-hidden"> de Propiedad Intelectual (se abre en una pestaña nueva)</span></a>
+                    <img class="ob-guia__cover" src="assets/img/publicaciones-portada-guia-propiedad-intelectual.webp" width="800" height="1257" alt="Portada de la guía Caja de herramientas para un creador" loading="lazy">
+                    <p>Visita la Guía práctica para proteger y valorar la creación en las culturas, las artes y los saberes.</p>
+                    <a class="ob-btn ob-btn--pink" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-02-publicaciones-guias-tierra-aguas/2026-07-28-herramientas-creador.pdf" target="_blank" rel="noopener noreferrer">Consulta la&nbsp;<strong>guía</strong><span class="visually-hidden"> de Propiedad Intelectual</span>&nbsp;(PDF,&nbsp;6,4&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
             </div>
         </section>
     </main>
-
-        <!-- PIE (visualización: tres columnas, sin redes sociales) -->
-        <footer class="ob-footer" aria-label="Pie de página del Ministerio de las Culturas">
-            <div class="ob-footer__grid">
-                <div><img class="ob-footer__logo" src="assets/img/inicio-logo-colombia.png" width="71" height="70" alt="Logo Colombia" loading="lazy"></div>
-                <div>
-                    <h2>Ministerio de las Culturas,<br>las Artes y los Saberes</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
-                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
-                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
-                </div>
-                <div>
-                    <h2>Contacto Correspondencia:</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
-                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a><br>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
-                    <p>Registro de denuncias de corrupción:<br><a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
-                </div>
-                <div>
-                    <h2>Servicios a la Ciudadanía</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a></li>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a></li>
-                        <li><a href="#">Glosario</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a></li>
-                    </ul>
-                    <h2>Acerca del sitio</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas">Políticas</a></li>
-                        <li><a href="#">Política de privacidad y protección de datos</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a></li>
-                        <li><a href="#">Términos y condiciones</a></li><!-- PENDIENTE: URL -->
-                    </ul>
-                </div>
-            </div>
-            <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
-        </footer>
-
-
+        <!-- PIE: copia del pie de la página maestra de mincultura.gov.co (idéntico en las cinco páginas). Rutas del portal sin cambios. -->
+        <footer class="bg-secondary-cultura text-white ">
+<div>
+<div class="row">
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column text-center">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/logo-gov.co.png" height="28" width="146" class="mx-3" alt="Logo gov.co" />
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/gov.co_co-footer.png" class="mx-3" width="54" height="51" alt="Logo Colombia" />
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Ministerio de las Culturas,<br />las Artes y los Saberes
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+<p class="caption-box">Teléfono: +57 (601) 3424100</p>
+<p class="caption-box">Línea gratuita: 018000 938081</p>
+<div class="social-links">
+<a href="http://www.youtube.com/user/Mincultura?feature=mhw4" target="_blank" title="Ir a YouTube del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-youtube-blanco-relleno.png" class="nav-medium-svg" alt="Youtube Ministerio de Cultura" />
+</a>
+<a href="http://www.instagram.com/mincultura/" target="_blank" title="Ir a Instagram del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-instagram-blanco-relleno.png" class="nav-medium-svg" alt="Instagram Ministerio de Cultura" />
+</a>
+<a href="https://www.facebook.com/MinisterioCultura/" target="_blank" title="Ir a Facebook del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-facebook-blanco-relleno.png" class="nav-medium-svg" alt="Facebook Ministerio de Cultura" />
+</a>
+<a href="http://www.twitter.com/mincultura" target="_blank" title="Ir a X (antes Twitter) del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-twitter-blanco.png" class="nav-medium-svg" alt="X" />
+</a>
+<a href="https://www.whatsapp.com/channel/0029VaAuobXJ93wQ0CBRV040" target="_blank" title="Ir al canal de WhatsApp del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-wa-blanco-relleno.png" class="nav-medium-svg" alt="Whatsapp Ministerio de Cultura" />
+</a>
+<a href="https://www.tiktok.com/@minculturas" target="_blank" title="Ir a TikTok del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-tiktok-blanco-relleno.png" class="nav-medium-svg" alt="tiktok Ministerio de Cultura" />
+</a>
+</div>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Contacto Correspondencia:
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+<p class="caption-box">
+                                    Correo:
+<a class="link-footer" href="mailto:servicioalciudadano@mincultura.gov.co" target="_blank">servicioalciudadano@mincultura.gov.co</a>
+<br />(Los correos que se reciban después de las 5:00&nbsp;p.&nbsp;m., se radicarán el siguiente día hábil)
+</p>
+ 								<p class="caption-box">
+ 									<b>Registro de denuncias de corrupción:</b>
+ 									<a class="link-footer" href="mailto:soytransparente@mincultura.gov.co" target="_blank">soytransparente@mincultura.gov.co</a>
+<br />
+<b>Línea Exclusiva de Denuncias:</b>
+<a class="link-footer" href="tel:+576013816290">(601) 381 6290</a>
+<br />
+<b>Notificaciones judiciales:</b>
+<br />
+ 									<a class="link-footer" href="mailto:notificaciones@mincultura.gov.co" target="_blank">notificaciones@mincultura.gov.co</a>
+ 								</p>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Servicios a la Ciudadanía
+</h2>
+<p class="caption-box">
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a>
+<br />
+<a class="link-footer" href="/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a>
+<br />
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a>
+</p>
+<h2>Acerca del sitio
+</h2>
+<p class="caption-box">
+<a href="/transparencia/Paginas/transparencia.aspx#politicas" class="link-footer">Políticas</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Política de privacidad y protección de datos</a>
+<br />
+<a class="link-footer" href="/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Términos y condiciones</a>
+<br />
+<a class="link-footer" href="/Paginas/guia-del-usuario.aspx">Accesibilidad</a>
+<br />
+                                    
+</p>
+<br />
+<p class="caption-box">Copyright © 2026
+</p>
+</div>
+</div>
+</div>
+        <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

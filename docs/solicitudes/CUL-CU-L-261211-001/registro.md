@@ -3,7 +3,7 @@
 - Estado: en curso, aplazado (2026-12-11). No alcanza a entregarse antes del 14 de diciembre; se estima entregar durante la vigencia de diciembre.
 - Entidad: Culturas
 - Solicitante: Diana Cristina Vargas Quintero (Dirección de Estrategia, Desarrollo y Emprendimiento, DEDE). Solicitud de aprobación de diseño de Alicia Jiménez Mantilla (Grupo Divulgación y Prensa) y matriz de call to action de María José Silva Zanna.
-- Fecha: 2026-12-11 (fecha de apertura del caso; los correos no traen fecha explícita)
+- Fecha: correos del 3, 7 y 9 de diciembre de 2026; caso abierto el 2026-12-11
 - Tipo de solicitud: cadena de correos
 - Proyecto: asociada al proyecto del Observatorio (actualización que llega desde los documentos). Se vincula a ese proyecto en la plataforma de servicio.
 - Subservicio ITIL: Gestión de Secciones Especiales y Campañas
@@ -11,6 +11,8 @@
 - Respuesta: ninguna todavía. ITIL generada y caso abierto. El responsable decidió procesarla como actividad en curso y aplazarla porque no alcanza a entregarse antes del 14 de diciembre.
 - Cambios en archivos: ninguno
 - Pendientes: obtener el Excel de la matriz (con la hoja de call to action) y las visualizaciones horizontal y vertical del Drive; luego aplicar los ajustes a la landing, publicar y responder. Entrega estimada: vigencia de diciembre. Quien lo hace: William Sotaquirá.
+- Decisiones del usuario (2026-12-17), sobre la matriz nueva (recursos/matriz-v2): (1) La Abundancia se conserva en Repositorio con visualización discreta; los 6 mapas van en Publicaciones; los botones de las fichas de Investigaciones apuntan provisionalmente al Repositorio; "Trabajo en red" queda retirado. (2) FARO: se cargan todas las ediciones más la 15. (3) Propiedad Intelectual: enlace al PDF. (4) Banner de Investigaciones sin cambios, solo baja el documento de Escuelas Taller. (5) Los textos se basan en la hoja Call to action.
+- Puntos por confirmar con el área (Divulgación y Prensa / DEDE): "Trabajo en red" (Red Nacional e Internacional) en Repositorio, retirado según el correo del 7 de diciembre y conservado en la matriz nueva; botones del banner de Investigaciones (la matriz nueva solo trae "Economías de la Fiesta"); destino de los botones "Consulta más sobre…" de Investigaciones; Territorios Bioculturales en Publicaciones y Repositorio (matriz nueva) frente a solo Investigaciones (correo); nombre de la guía de financiación (matriz: "Fuentes de Financiación"; correo: "Cuadernillo de financiación"; documento: "¡Sí hay recursos 2.0!"); año del cuadernillo de la Encuesta de Consumo Cultural (matriz: 2025; portada del PDF: 2026); tres PDF de Estímulos 2022–2023 (jutes, KIRIGAI y bocadillo) que no se tenían: el área los entregó el 2026-12-18 y ya están recibidos; peso de la guía Tierra de aguas (original de 84 MB; se sube la versión web de 35 MB, que conviene revisar completa).
 - Recursos: ninguno
 
 ## Solicitud original
@@ -18,6 +20,8 @@
 Landing Observatorio de Cultura y Economía
 
 Alicia Cristina Jimenez Mantilla
+Enviado: jueves, 3 de diciembre de 2026 17:51
+Asunto: Landing Observatorio de Cultura y Economía
 Para: Jazmin Rodriguez Cespedes; Diana Cristina Vargas Quintero; Adela Marcela Triana Arevalo; William Mauricio Sotaquira Garavito; Wilson Alexander Estrada Ardila; Jaime Hernan Cortes Fonseca; Alejandro Tamayo Montoya
 
 Estimadas, buenas tardes:
@@ -35,6 +39,8 @@ Grupo Divulgación y Prensa
 ---
 
 Diana Cristina Vargas Quintero
+Enviado: lunes, 7 de diciembre de 2026 15:10:16
+Asunto: RE: Landing Observatorio de Cultura y Economía
 Para: Alicia Cristina Jimenez Mantilla; Jazmin Rodriguez Cespedes; Maria Jose Silva Zanna; William Mauricio Sotaquira Garavito; Wilson Alexander Estrada Ardila; Jaime Hernan Cortes Fonseca; Alejandro Tamayo Montoya; Marcos Fidel Hernandez Vergara
 
 Estimado equipo de Divulgación y Prensa.
@@ -81,6 +87,7 @@ Dirección de Estrategia, Desarrollo y Emprendimiento
 ---
 
 Maria Jose Silva Zanna
+Enviado: miércoles, 9 de diciembre de 2026 19:25
 Para: Diana Cristina Vargas Quintero; Alicia Cristina Jimenez Mantilla; Jazmin Rodriguez Cespedes; William Mauricio Sotaquira Garavito; Jaime Hernan Cortes Fonseca; Alejandro Tamayo Montoya; Marcos Fidel Hernandez Vergara
 
 Estimada Alicia,
@@ -99,3 +106,7 @@ María José
 ---
 
 Nota del usuario: esta tarea está asociada al proyecto del Observatorio; es una actualización que llega desde los documentos y se debe vincular a ese proyecto.
+
+- Estímulos 2022–2023 (repositorio.html): tarjetas con datos literales extraídos de los PDF; sin acceso a 3 documentos; ver "Novedades de datos de Estímulos" en recursos-a-cargar.md.
+- Decisiones del usuario (2026-12-18, segunda tanda): (a) Estímulos: se solicita al área acceso a los tres PDF sin acceso o la confirmación de documentos nuevos. (b) Territorios Bioculturales: solo se tiene el quinto cuadernillo; se solicitan los otros cuatro. (c) Investigaciones: se pide confirmar los PDF recibidos y se publican los que se tienen. (d) Inicio: se valida si llega la fuente de las cifras; si no, se retiran. (e) FARO: las tarjetas no muestran años y se pide validar que la edición 15 sea la correcta. (f) Cuadernillo de la Encuesta de Consumo Cultural: sin año y a consulta. (g) Guía de Propiedad Intelectual: créditos a consulta, sin bloquear. Borrador del correo al área en correo-solicitud-insumos.md.
+- Actualización 2026-12-18: el área confirmó los recursos de Estímulos 2022–2023; los 10 documentos están recibidos (carpeta D:\04_Estímulos_2022_2023). La versión de bocadillo que se sube es la web de 14,7 MB (original de 70,7 MB sin cambios).

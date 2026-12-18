@@ -11,7 +11,8 @@
 | Fuente | Qué aporta |
 |---|---|
 | `registro.md` | Correo de la DEDE (Diana Vargas) con los ajustes de distribución, y correo de María José Silva con la hoja de call to action. |
-| `recursos/matriz/` (7 hojas en CSV) | Call to action, Instrucciones generales, Investigaciones, Mediciones, Observatorio, Publicaciones, Repositorio. Hojas del archivo `2026_10_08_Matriz_Montaje_Micrositio_Observatorio.xlsx`. |
+| `recursos/matriz-v2/` (7 hojas en CSV, sufijo `(1)`) | **Fuente vigente de textos**, junto con la hoja Call to action (idéntica en ambas versiones). Informe de comparación: `.agents/tasks/matriz-v2-diferencias.md`. |
+| `recursos/matriz/` (7 hojas en CSV, versión anterior) | Call to action, Instrucciones generales, Investigaciones, Mediciones, Observatorio, Publicaciones, Repositorio. Hojas del archivo `2026_10_08_Matriz_Montaje_Micrositio_Observatorio.xlsx`. |
 | `recursos/visualizaciones/` | Carpeta vacía. Las visualizaciones horizontal y vertical del Drive aún no están cargadas. |
 | `ACTA-DECISIONES-MESA.md`, `REVISION-IMPLEMENTACION.md`, `CRONOGRAMA-IMPLEMENTACION.md`, `VALIDACION-SECCIONES.md`, `LEEME-REVISION.txt`, `BORRADOR-RESPUESTA.md`, `insumos/LEEME-insumos.md` | Decisiones D1 a D9 sin marcar en el acta, comparación previa de cada página contra una versión anterior de la matriz, orden de montaje y plan de tiempos. |
 
@@ -121,15 +122,15 @@ Leyenda de estado: pendiente / construido / validado. Todos los componentes part
 - Archivo construido: `publicaciones.html` (nombre definitivo). La versión anterior quedó como `publicaciones-antiguo.html`.
 - Estado anterior: banner, Revista Faro con 12 ediciones sin contenido, "Otros recursos" (Autodiagnóstico para Fiestas, Cultura Festiva, ABORDA, ABUNDANCIA, MAPAS), cierre.
 - Orden construido: el de la visualización (Ediciones, Revistas, Herramientas). La matriz pide Herramientas antes de Ediciones (X11); por confirmar.
-- Quedan sin publicar: URL de cada edición de Faro y de Tierra de aguas, portadas de las dos guías, buscador y botón "Ver más contenidos" (DA-4, DA-5, DA-6).
+- Portadas nuevas (generadas de los PDF oficiales) en `assets/img/`: Faro 4 a 15, Tierra de aguas y las dos guías. Quedan sin publicar: URL de cada edición de Faro, de Tierra de aguas y de las dos guías, buscador y botón "Ver más contenidos" (DA-4, DA-5, DA-6).
 - Estado de la página: **construido** (pendiente de validación del usuario).
 
 | # | Componente | Fuente | Cambio necesario | Estado |
 |---|---|---|---|---|
 | 1 | Banner "Publicaciones" con "Explorar publicaciones" y "Volver al inicio" | Publicaciones, f.2 | Texto de la hoja; botones distintos a los actuales. | construido |
-| 2 | Franja de herramientas "Recursos para fortalecer la gestión cultural" con 2 guías con portada | Publicaciones, f.3 a f.5 (importante: va antes de Ediciones). Correo C5 | Traer desde `herramientas.html`. Nombre: "Fuentes de Financiación" y "Propiedad Intelectual" en la hoja; "Cuadernillo de financiación" y "…de propiedad intelectual" en el correo (DA-6). Sin gancho propio en la hoja Call to action. La URL de Propiedad Intelectual puede estar duplicada (acta, pendiente 6). En la visualización la franja va al final; sin portadas entregadas. | construido |
-| 3 | Revista FARO (ediciones) | Publicaciones, f.6 y f.7. Call to action (Revista Faro). Correo C5 | El correo dice "sin portadas"; la hoja pide portada, número y año con PDF por edición. Ver X4 / DA-5. Gancho de Call to action disponible. Se construyó con portada (visualización y matriz) y 4 ediciones (14 a 11); enlaces pendientes. | construido |
-| 4 | Tierra de aguas, con portada | Publicaciones, f.10. Call to action (Tierra de aguas) | Tarjeta verde. Gancho y reseña disponibles. La sección "Revistas" quedaría con una sola tarjeta tras retirar La Abundancia. Enlace pendiente. | construido |
+| 2 | Franja de herramientas "Recursos para fortalecer la gestión cultural" con 2 guías con portada | Publicaciones, f.3 a f.5 (importante: va antes de Ediciones). Correo C5 | Traer desde `herramientas.html`. Nombre: "Fuentes de Financiación" y "Propiedad Intelectual" en la hoja; "Cuadernillo de financiación" y "…de propiedad intelectual" en el correo (DA-6). Sin gancho propio en la hoja Call to action. La URL de Propiedad Intelectual puede estar duplicada (acta, pendiente 6). En la visualización la franja va al final; portadas de las dos guías en `assets/img/`. | construido |
+| 3 | Revista FARO (ediciones) | Publicaciones, f.6 y f.7. Call to action (Revista Faro). Correo C5 | El correo dice "sin portadas"; la hoja pide portada, número y año con PDF por edición. Ver X4 / DA-5. Gancho de Call to action disponible. Se construyó con las 12 ediciones (15 a 4) y sus portadas nuevas en `assets/img/`; botones con formato y peso; enlaces pendientes. Sin años (decisión del usuario, 2026-12-18). Ver recursos-a-cargar.md. | construido |
+| 4 | Tierra de aguas, con portada | Publicaciones, f.10. Call to action (Tierra de aguas) | Tarjeta verde. Gancho y reseña disponibles. La sección "Revistas" quedaría con una sola tarjeta tras retirar La Abundancia. Enlace pendiente. Portada nueva horizontal en `assets/img/`. | construido |
 | 5 | Mapas para ilustrar la cultura | Publicaciones, f.11 a f.16 | Por decidir (X2 / DA-4). Si se aplica el correo, retirar 4 mapas; si se mueve a Investigaciones, no va aquí. No se construyó: la visualización dibuja los 4 mapas que el correo retira; espera DA-4. | pendiente |
 | 6 | Cierre "Continúa explorando el Observatorio" con "Ir a Mediciones" e "Ir a Investigaciones" | Publicaciones, f.17 | Alinear. | pendiente |
 | 7 | Retiros | Correo C6 | Quitar La Abundancia, "Otros recursos" actuales (ABORDA, ABUNDANCIA, MAPAS) y las ediciones sin contenido. Autodiagnóstico para Fiestas y Cultura Festiva se quitan de aquí (pasan a Investigaciones o desaparecen; DA-13). | construido |
@@ -140,7 +141,7 @@ Leyenda de estado: pendiente / construido / validado. Todos los componentes part
 - Hoja de origen: `Mediciones` (7 filas) y `Call to action` (2 fichas: Encuesta de consumo cultural y Cuenta Satélite).
 - Archivos anteriores: `mediciones-antiguo.html` (antes `mediciones.html`) y variantes `mediciones-v2-antiguo.html` / `mediciones-v3-antiguo.html` (otra solicitud; DA-1).
 - Estado anterior: en `mediciones-antiguo.html`, banner, ¿Qué es? con objetivo, CSECC, ECC con placeholder de tablero, "Otras mediciones", "Acceso rápido", relacionados. v3 trae 2 tarjetas sin cuadernillo ni banda.
-- Archivo construido: `mediciones.html` (nombre definitivo; antes `mediciones-nuevo.html`). Las versiones anteriores quedan como `mediciones-antiguo.html`, `mediciones-v2-antiguo.html` y `mediciones-v3-antiguo.html`; DA-1 sigue abierta. Quedan sin publicar: cifras destacadas y mapa del banner (DA-10), URL del tablero CSECC, portada del cuadernillo, descripción larga de la ECC (DA-8 / DA-12).
+- Archivo construido: `mediciones.html` (nombre definitivo; antes `mediciones-nuevo.html`). Las versiones anteriores quedan como `mediciones-antiguo.html`, `mediciones-v2-antiguo.html` y `mediciones-v3-antiguo.html`; DA-1 sigue abierta. Quedan sin publicar: cifras destacadas y mapa del banner (DA-10), URL del tablero CSECC, descripción larga de la ECC (DA-8 / DA-12).
 - Estado de la página: **construido** (pendiente de validación del usuario).
 - Nota: la hoja pide cifras destacadas y un mapa con protagonismo en el banner ("INCLUIR CIFRAS DESTACADAS Y UNO DE LOS MAPAS"). Coincide con el pedido del correo C1. Ese texto es una instrucción interna, no se publica.
 
@@ -192,7 +193,7 @@ Leyenda de estado: pendiente / construido / validado. Todos los componentes part
 | # | Componente | Cambio necesario | Estado |
 |---|---|---|---|
 | 1 | `header.html` (menú) | 5 ítems. Buscador por definir (la hoja dice "si es técnicamente viable"). | construido |
-| 2 | `footer.html` | Pie institucional. | construido |
+| 2 | `footer.html` y pie de las cinco páginas nuevas | Decisión del usuario (2026-12-18): el pie es copia fiel del pie de la página maestra de mincultura.gov.co (`<footer class="bg-secondary-cultura">`), idéntico en las cinco páginas, con las rutas del portal sin cambios (raíz del servidor). Se descartó el componente GOV.CO `portales-pie-pagina-govco` (queda como referencia en `recursos/referencia-pie-govco.md`). Las reglas de estilo del pie se copiaron acotadas a `footer.bg-secondary-cultura` (de `pruebamenu2.css` del portal). Cambios de accesibilidad: se quitó `alt` de los `<a>`, se añadió `title` a los enlaces de redes, foco visible, enlaces subrayados y los `<h5>` pasaron a `<h2>` con el mismo estilo (lint: salto de encabezados). `partials/footer.html` no se actualizó. | construido |
 | 3 | `head.html` y `styles-base.html` | Identidad visual: línea del mockup frente a GOV.CO v5 (D6 del acta). | pendiente |
 | 4 | Franja de cierre "Continúa explorando el Observatorio" y banda "Información que inspira decisiones" | Hoy cada página repite su propio bloque. Candidatos a componente común. | pendiente |
 
@@ -205,14 +206,14 @@ Leyenda de estado: pendiente / construido / validado. Todos los componentes part
 | # | Pregunta | Efecto |
 |---|---|---|
 | DA-1 | ¿Cuál es la base de cada página? Inicio: `observatorio-antiguo.html` o `index-nuevo-antiguo.html`. Mediciones: `mediciones-antiguo.html`, v2 o v3 (todas con sufijo `-antiguo`). ¿Se reutiliza el código de la propuesta nueva o se rehace sobre el estilo `*-obs`? | Define dónde se construye y evita estilos mezclados. |
-| DA-2 | Retiro del apartado de la Red Nacional de Observatorios y de "artículos, diagnósticos, entrevistas": ¿se refiere a los bloques "Trabajo en red" e "Investigaciones" de la hoja Repositorio? ¿Se retira también la Red Internacional? | Deja a Estímulos como único contenido del Repositorio o conserva parte. |
+| DA-2 | **RESUELTA (decisión 1).** "Trabajo en red" (Red Nacional e Internacional) NO se toca: sigue retirado. Queda como punto a explicar al usuario, que no entendió de qué se trata. | Sin cambio en `repositorio.html`. |
 | DA-3 | Las 4 fichas de fiestas (Afrocolombianidad, mar y volcán, mango, Virgen del Carmen) de la hoja Call to action: ¿se publican dentro de Economías de la fiesta (por ejemplo como "cuatro estudios de caso"), como fichas aparte o no se publican? | Define el cuerpo de la ficha destacada y la aplicación de C4. |
-| DA-4 | Mapas: ¿se retiran los 4 indicados y quedan 2 en Publicaciones, se mueven a Cartografía de saberes en Investigaciones, o se elimina toda la sección? | Define la estructura de Publicaciones y la ficha de Cartografía de saberes. |
-| DA-5 | FARO "sin portadas": ¿una sola tarjeta de FARO sin galería de ediciones con portada, o galería sin imágenes? | Define el componente de FARO. |
+| DA-4 | **RESUELTA (decisión 1).** Los 6 mapas (Story Maps) van en Publicaciones, con los textos cortos de la v2, el botón "Ver todos los mapas" (sin URL) y las URL de StoryMaps de la matriz. | `publicaciones.html` con sección de mapas. Cartografía de saberes sigue mencionando "seis mapas", ahora coherente. |
+| DA-5 | **RESUELTA (decisión 2).** FARO carga todas las ediciones (4 a 15, de la más reciente a la más antigua). | `publicaciones.html`. Faltan portadas de la 15 y la 4 a 10, años de esas ediciones y todas las URL. |
 | DA-6 | ¿"Cuadernillo de financiación" y "Cuadernillo de propiedad intelectual" son las guías Fuentes de Financiación y Propiedad Intelectual de la hoja? ¿Hay ficha de call to action para ellas? | Nombres y ganchos de esas dos tarjetas. |
 | DA-7 | Estímulos: ¿se mantiene el rótulo 2022–2023 de la hoja o 2022–2026 de la página actual? ¿Se presenta como sección dentro del Repositorio o sus documentos se integran sin apartado propio? | Título de la sección y estructura. |
 | DA-8 | Encuesta de Consumo Cultural: ¿el cuadernillo vive en Mediciones y la "Actualización" en Investigaciones como piezas distintas, o es el mismo contenido? | Evita duplicado. |
-| DA-9 | Grafía final: "Churo cósmico" (correo y Call to action) frente a "Churu cósmico" (hoja Investigaciones). Título completo de Territorios Bioculturales ("Territorios Bioculturales" en la hoja). | Títulos exactos. |
+| DA-9 | **RESUELTA.** "Churo cósmico" y "Territorios Bioculturales" son la grafía final (matriz v2). No se copia "Empredimientos". | Sin cambio pendiente. |
 | DA-10 | Cifras grandes e infografías: ¿qué cifras, con qué fuente y año? Las del inicio actual (2.256; $825.584 M; 32) siguen sin validar. ¿Se incluye Power BI y se espera el enlace de la DEDE? ¿Hay pósteres o códigos QR para cargar? | Define los componentes nuevos de inicio y Mediciones. Sin esto no se construyen. |
 | DA-11 | Título del banner del inicio: "Observatorio de las economías en la cultura" (hoja) o "…en las culturas, las artes y los saberes" (actual). | Título de la marca. |
 | DA-12 | Textos de las fichas de Emprendimientos culturales y Actualización de la ECC: la hoja Investigaciones no trae cuerpo y la hoja Call to action no trae ficha. ¿Quién los entrega? Para las demás fichas, ¿se usa el gancho de Call to action como texto visible, la reseña, o ambos? | Evita publicar texto inventado. |
@@ -221,6 +222,20 @@ Leyenda de estado: pendiente / construido / validado. Todos los componentes part
 | DA-15 | Páginas Herramientas y Otras publicaciones: eliminar, ocultar o conservar (D2 del acta, sin marcar). | Define la depuración al final. |
 
 Dependencias externas sin resolver (no son decisiones de este plan): URLs públicas de PDF, portadas, tablero y banners (hoy son carpetas internas de SharePoint); línea del Manual de identidad para los banners inferiores; portadas de Economías de la fiesta, Tierra de aguas, y de las dos guías.
+
+## 5.1 Decisiones del usuario tras la matriz v2 (2026-12-09)
+
+Fuente de textos: matriz v2 + hoja Call to action. Donde la v2 recorta o cambia frases sin respaldo en Call to action, se conserva lo construido.
+
+1. **Repositorio.** La Revista La Abundancia se conserva con presencia reservada (bloque pequeño al final de Documentos de estímulos, texto de la v2, sin URL aún). Los 6 mapas van en Publicaciones. Los botones "Consulta más sobre…" de Investigaciones apuntan a `repositorio.html` (destino provisional por confirmar). "Trabajo en red" no se toca (retirado; punto a explicar al usuario). Territorios Bioculturales se deja solo en Investigaciones (pregunta abierta).
+2. **FARO.** Todas las ediciones (4 a 15), de la más reciente a la más antigua. URL pendientes, sin inventar.
+3. **Propiedad Intelectual.** Se mantiene el enlace al PDF de SharePoint (no `herramientas.aspx`).
+4. **Banner de Investigaciones.** Solo baja el Documento de Escuelas Taller (ya retirado). Los botones "Conoce los contenidos" y "Volver al inicio" se quedan. Punto a consultar con el área (la v2 solo trae "Economías de la Fiesta").
+5. **Textos.** Base: Call to action. No se aplican los recortes de la v2 sin respaldo: "y de los saberes", "creativas, populares y comunitarias", texto largo de la ECC, "edición 15" como única portada, "Libros" sin encabezado en Publicaciones, texto nuevo de Tierra de aguas, "Aquí" y "Ver" en Repositorio, "Conoce más sobre" en Mediciones.
+
+Cambios menores aplicados: "Esta sección", "Guía" con mayúscula, botón "Consulta mediciones", comentarios SUPUESTO/PENDIENTE sin objeto retirados. No se copian "Empredimientos" ni "Cartografía de Saberes".
+
+Preguntas abiertas nuevas: qué es "Trabajo en red" y si se repone; dónde vive Territorios Bioculturales (Investigaciones, Publicaciones, Repositorio); banner de Investigaciones con el área; destino definitivo de "Consulta más"; URL de "Ver todos los mapas", de La Abundancia y de las ediciones de FARO; portadas y años de FARO 15 y 4 a 10; "cinco" frente a "cuatro" cuadernillos; corrección de "conomías" en el texto de La Abundancia (corregido a "economías").
 
 ## 6. Orden de construcción propuesto
 
@@ -257,7 +272,7 @@ Consolidado por página tras la revisión de conjunto. Los marcadores `PENDIENTE
 
 ### Todas las páginas
 - Buscador del banner (la matriz lo deja "si es técnicamente viable"; no se construyó).
-- Pie: Glosario, Política de privacidad y Términos y condiciones apuntan a `#`. Falta la URL de cada uno.
+- Pie (copia del portal): el enlace "Glosario" queda con `href="#"` porque el portal mismo lo tiene así; falta la URL. Términos y condiciones y Política de privacidad apuntan al mismo PDF, como en el portal. `partials/footer.html` conserva el pie anterior (sin actualizar).
 - Identidad visual (D6) y componente común de cierre.
 - DA-1, DA-14 y DA-15 siguen abiertas.
 - Enlaces a SharePoint en Mediciones, Publicaciones, Investigaciones y Repositorio: son carpetas o visores internos. Hay que confirmar que sean públicos antes de publicar.
@@ -270,7 +285,7 @@ Consolidado por página tras la revisión de conjunto. Los marcadores `PENDIENTE
 
 ### Mediciones
 - URL del tablero CSECC (hoy "Tablero próximamente").
-- Portada del cuadernillo de la ECC.
+- Portada del cuadernillo de la ECC: entregada (`assets/img/mediciones-portada-cuadernillo-ecc.webp`, tomada del PDF `2026_10_23_Cuadernillo_Encuesta_Consumo_Cultural.pdf`). A confirmar con el área: la matriz dice «Cuadernillo Encuesta de Consumo Cultural 2025» y la portada del PDF dice 2026.
 - DA-8 y DA-12: descripción larga de la ECC.
 - DA-10: cifras y mapa del banner.
 - Banda inferior "Información que inspira decisiones".

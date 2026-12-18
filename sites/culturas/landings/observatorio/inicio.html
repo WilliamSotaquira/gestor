@@ -119,15 +119,18 @@
         .ob-banner .ob-btn { margin-top: 1.1rem; }
 
         /* ---------- Pie ---------- */
-        .ob-footer { background: var(--ob-navy); color: #fff; padding: 2.5rem max(20px, calc(66 * var(--m))); font-size: .9rem; }
-        .ob-footer__grid { display: grid; gap: 1.75rem; }
-        .ob-footer__logo { width: 64px; height: auto; }
-        .ob-footer h2 { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; color: #fff; }
-        .ob-footer p { margin: 0 0 .8rem; color: var(--ob-link); line-height: 1.35; }
-        .ob-footer ul { list-style: none; margin: 0 0 1.1rem; padding: 0; }
-        .ob-footer li { margin: 0 0 .15rem; }
-        .ob-footer a { color: var(--ob-link); text-decoration: none; }
-        .ob-footer a:hover { color: #fff; text-decoration: underline; }
+        /* ---------- Pie (copia del pie de la página maestra de mincultura.gov.co; reglas de pruebamenu2.css acotadas a este pie) ---------- */
+        footer.bg-secondary-cultura { background-color: #4b3c8c !important; display: flex; padding: 40px; gap: 25px; word-wrap: break-word; font-family: "Nunito Sans", sans-serif; }
+        footer.bg-secondary-cultura .footer-column { padding: 40px 10px; border-bottom: 1px solid #FFFFFF; }
+        footer.bg-secondary-cultura h2 { font-family: 'Nunito Sans'; font-size: 19px; font-weight: 700; line-height: 23px; }
+        footer.bg-secondary-cultura .caption-box { font-family: 'Nunito Sans'; font-size: 18px; font-weight: 400; line-height: 22px; }
+        footer.bg-secondary-cultura .social-links a { padding-right: 20px; }
+        footer.bg-secondary-cultura a.link-footer, footer.bg-secondary-cultura a.link-footer:visited { color: #fff !important; text-decoration: underline; }
+        footer.bg-secondary-cultura a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+        @media (min-width: 1280px) {
+            footer.bg-secondary-cultura .footer-column:nth-child(n+2) { border-left: 1px solid; border-bottom: 0px solid; }
+            footer.bg-secondary-cultura .footer-column { border-bottom: 0px solid; padding: 0px 20px; }
+        }
         .ob-main { display: flex; flex-direction: column; }
         .ob-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ob-violet); color: #fff; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
         .ob-top:hover { color: #fff; background: #3a2e6b; }
@@ -175,17 +178,6 @@
             .ob-banner h2 { font-size: calc(53 * var(--u)); line-height: calc(54 * var(--u)); }
             .ob-banner p { margin-top: calc(14 * var(--u)); font-size: calc(33 * var(--u)); line-height: calc(34 * var(--u)); }
             .ob-banner .ob-btn { margin-top: calc(34 * var(--u)); }
-            .ob-footer { padding: calc(98 * var(--u)) calc(108 * var(--u)) calc(100 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
-            .ob-footer__grid { grid-template-columns: calc(176 * var(--u)) calc(582 * var(--u)) calc(576 * var(--u)) 1fr; gap: 0; }
-            .ob-footer__logo { width: calc(90 * var(--u)); margin-top: calc(6 * var(--u)); }
-            .ob-footer h2 { font-size: max(14px, calc(19 * var(--u))); margin-bottom: calc(28 * var(--u)); }
-            .ob-footer p { margin-bottom: calc(29 * var(--u)); }
-            .ob-footer li { margin: 0; line-height: calc(27 * var(--u)); }
-            .ob-footer ul { margin-bottom: calc(27 * var(--u)); }
-        }
-        @media (min-width: 576px) and (max-width: 1199.98px) {
-            .ob-footer__grid { grid-template-columns: repeat(3, 1fr); }
-            .ob-footer__logo { grid-column: 1 / -1; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -264,7 +256,7 @@
                 <a class="ob-card ob-card--sand" href="investigaciones.html">
                     <span class="ob-card__top"><h3>Investigaciones</h3>
                         <span class="ob-card__arrow"><svg viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg><span class="visually-hidden">Ir a Investigaciones</span></span></span>
-                    <img class="ob-card__ico" src="assets/img/inicio-icono-investigaciones.png" width="200" height="200" alt="" loading="lazy">
+                    <img class="ob-card__ico" src="assets/img/inicio-icono-investigaciones.png" width="200" height="201" alt="" loading="lazy">
                     <p>Explora estudios, análisis y trabajos de investigación.</p>
                 </a>
                 <a class="ob-card ob-card--blue" href="repositorio.html">
@@ -291,50 +283,101 @@
                 <!-- Destino por confirmar. Provisional: Investigaciones. -->
                 <a class="ob-btn ob-btn--white" href="investigaciones.html">Explora&nbsp;<strong>contenido</strong></a>
             </div>
-            <img class="ob-banner__img" src="assets/img/inicio-banner-decisiones.webp" width="1600" height="646" alt="Jóvenes con trajes tradicionales sonríen a la cámara." loading="lazy">
+            <img class="ob-banner__img" src="assets/img/inicio-banner-decisiones.webp" width="1600" height="645" alt="Jóvenes con trajes tradicionales sonríen a la cámara." loading="lazy">
         </section>
 
     </main>
-
-        <!-- PIE (visualización: tres columnas, sin redes sociales) -->
-        <footer class="ob-footer" aria-label="Pie de página del Ministerio de las Culturas">
-            <div class="ob-footer__grid">
-                <div><img class="ob-footer__logo" src="assets/img/inicio-logo-colombia.png" width="71" height="70" alt="Logo Colombia" loading="lazy"></div>
-                <div>
-                    <h2>Ministerio de las Culturas,<br>las Artes y los Saberes</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
-                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
-                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
-                </div>
-                <div>
-                    <h2>Contacto Correspondencia:</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
-                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a><br>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
-                    <p>Registro de denuncias de corrupción:<br><a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
-                </div>
-                <div>
-                    <h2>Servicios a la Ciudadanía</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a></li>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a></li>
-                        <li><a href="#">Glosario</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a></li>
-                    </ul>
-                    <h2>Acerca del sitio</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas">Políticas</a></li>
-                        <li><a href="#">Política de privacidad y protección de datos</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a></li>
-                        <li><a href="#">Términos y condiciones</a></li><!-- PENDIENTE: URL -->
-                    </ul>
-                </div>
-            </div>
-            <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
-        </footer>
-
-
+        <!-- PIE: copia del pie de la página maestra de mincultura.gov.co (idéntico en las cinco páginas). Rutas del portal sin cambios. -->
+        <footer class="bg-secondary-cultura text-white ">
+<div>
+<div class="row">
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column text-center">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/logo-gov.co.png" height="28" width="146" class="mx-3" alt="Logo gov.co" />
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/gov.co_co-footer.png" class="mx-3" width="54" height="51" alt="Logo Colombia" />
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Ministerio de las Culturas,<br />las Artes y los Saberes
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+<p class="caption-box">Teléfono: +57 (601) 3424100</p>
+<p class="caption-box">Línea gratuita: 018000 938081</p>
+<div class="social-links">
+<a href="http://www.youtube.com/user/Mincultura?feature=mhw4" target="_blank" title="Ir a YouTube del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-youtube-blanco-relleno.png" class="nav-medium-svg" alt="Youtube Ministerio de Cultura" />
+</a>
+<a href="http://www.instagram.com/mincultura/" target="_blank" title="Ir a Instagram del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-instagram-blanco-relleno.png" class="nav-medium-svg" alt="Instagram Ministerio de Cultura" />
+</a>
+<a href="https://www.facebook.com/MinisterioCultura/" target="_blank" title="Ir a Facebook del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-facebook-blanco-relleno.png" class="nav-medium-svg" alt="Facebook Ministerio de Cultura" />
+</a>
+<a href="http://www.twitter.com/mincultura" target="_blank" title="Ir a X (antes Twitter) del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-twitter-blanco.png" class="nav-medium-svg" alt="X" />
+</a>
+<a href="https://www.whatsapp.com/channel/0029VaAuobXJ93wQ0CBRV040" target="_blank" title="Ir al canal de WhatsApp del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-wa-blanco-relleno.png" class="nav-medium-svg" alt="Whatsapp Ministerio de Cultura" />
+</a>
+<a href="https://www.tiktok.com/@minculturas" target="_blank" title="Ir a TikTok del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-tiktok-blanco-relleno.png" class="nav-medium-svg" alt="tiktok Ministerio de Cultura" />
+</a>
+</div>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Contacto Correspondencia:
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+<p class="caption-box">
+                                    Correo:
+<a class="link-footer" href="mailto:servicioalciudadano@mincultura.gov.co" target="_blank">servicioalciudadano@mincultura.gov.co</a>
+<br />(Los correos que se reciban después de las 5:00&nbsp;p.&nbsp;m., se radicarán el siguiente día hábil)
+</p>
+ 								<p class="caption-box">
+ 									<b>Registro de denuncias de corrupción:</b>
+ 									<a class="link-footer" href="mailto:soytransparente@mincultura.gov.co" target="_blank">soytransparente@mincultura.gov.co</a>
+<br />
+<b>Línea Exclusiva de Denuncias:</b>
+<a class="link-footer" href="tel:+576013816290">(601) 381 6290</a>
+<br />
+<b>Notificaciones judiciales:</b>
+<br />
+ 									<a class="link-footer" href="mailto:notificaciones@mincultura.gov.co" target="_blank">notificaciones@mincultura.gov.co</a>
+ 								</p>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Servicios a la Ciudadanía
+</h2>
+<p class="caption-box">
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a>
+<br />
+<a class="link-footer" href="/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a>
+<br />
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a>
+</p>
+<h2>Acerca del sitio
+</h2>
+<p class="caption-box">
+<a href="/transparencia/Paginas/transparencia.aspx#politicas" class="link-footer">Políticas</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Política de privacidad y protección de datos</a>
+<br />
+<a class="link-footer" href="/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Términos y condiciones</a>
+<br />
+<a class="link-footer" href="/Paginas/guia-del-usuario.aspx">Accesibilidad</a>
+<br />
+                                    
+</p>
+<br />
+<p class="caption-box">Copyright © 2026
+</p>
+</div>
+</div>
+</div>
+        <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -100,15 +100,18 @@
 
 
         /* ---------- Pie ---------- */
-        .ob-footer { background: var(--ob-navy); color: #fff; padding: 2.5rem max(20px, calc(66 * var(--m))); font-size: .9rem; }
-        .ob-footer__grid { display: grid; gap: 1.75rem; }
-        .ob-footer__logo { width: 64px; height: auto; }
-        .ob-footer h2 { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; color: #fff; }
-        .ob-footer p { margin: 0 0 .8rem; color: var(--ob-link); line-height: 1.35; }
-        .ob-footer ul { list-style: none; margin: 0 0 1.1rem; padding: 0; }
-        .ob-footer li { margin: 0 0 .15rem; }
-        .ob-footer a { color: var(--ob-link); text-decoration: none; }
-        .ob-footer a:hover { color: #fff; text-decoration: underline; }
+        /* ---------- Pie (copia del pie de la página maestra de mincultura.gov.co; reglas de pruebamenu2.css acotadas a este pie) ---------- */
+        footer.bg-secondary-cultura { background-color: #4b3c8c !important; display: flex; padding: 40px; gap: 25px; word-wrap: break-word; font-family: "Nunito Sans", sans-serif; }
+        footer.bg-secondary-cultura .footer-column { padding: 40px 10px; border-bottom: 1px solid #FFFFFF; }
+        footer.bg-secondary-cultura h2 { font-family: 'Nunito Sans'; font-size: 19px; font-weight: 700; line-height: 23px; }
+        footer.bg-secondary-cultura .caption-box { font-family: 'Nunito Sans'; font-size: 18px; font-weight: 400; line-height: 22px; }
+        footer.bg-secondary-cultura .social-links a { padding-right: 20px; }
+        footer.bg-secondary-cultura a.link-footer, footer.bg-secondary-cultura a.link-footer:visited { color: #fff !important; text-decoration: underline; }
+        footer.bg-secondary-cultura a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+        @media (min-width: 1280px) {
+            footer.bg-secondary-cultura .footer-column:nth-child(n+2) { border-left: 1px solid; border-bottom: 0px solid; }
+            footer.bg-secondary-cultura .footer-column { border-bottom: 0px solid; padding: 0px 20px; }
+        }
         .ob-main { display: block; }
         .ob-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ob-violet); color: #fff; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
         .ob-top:hover { color: #fff; background: #3a2e6b; }
@@ -139,17 +142,6 @@
             .ob-fran--hero h2 { font-size: calc(78 * var(--u)); }
             .ob-link { font-size: calc(26 * var(--u)); }
             .ob-hero__lead { width: calc(660 * var(--u)); }
-            .ob-footer { padding: calc(98 * var(--u)) calc(108 * var(--u)) calc(100 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
-            .ob-footer__grid { grid-template-columns: calc(176 * var(--u)) calc(582 * var(--u)) calc(576 * var(--u)) 1fr; gap: 0; }
-            .ob-footer__logo { width: calc(90 * var(--u)); margin-top: calc(6 * var(--u)); }
-            .ob-footer h2 { font-size: max(14px, calc(19 * var(--u))); margin-bottom: calc(28 * var(--u)); }
-            .ob-footer p { margin-bottom: calc(29 * var(--u)); }
-            .ob-footer li { margin: 0; line-height: calc(27 * var(--u)); }
-            .ob-footer ul { margin-bottom: calc(27 * var(--u)); }
-        }
-        @media (min-width: 576px) and (max-width: 1199.98px) {
-            .ob-footer__grid { grid-template-columns: repeat(3, 1fr); }
-            .ob-footer__logo { grid-column: 1 / -1; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -187,12 +179,22 @@
         .ob-docs__grp { padding: max(14px, calc(26 * var(--m))) 0; border-top: 2px solid var(--ob-sand); scroll-margin-top: 1rem; }
         .ob-docs h3 { margin: 0 0 max(8px, calc(16 * var(--m))); font-size: max(18px, calc(36 * var(--m))); font-weight: 800; text-transform: uppercase; }
         .ob-docs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: max(8px, calc(14 * var(--m))); }
+        .ob-docs__grp--menor { padding: max(10px, calc(18 * var(--m))) 0 0; }
+        .ob-docs__grp--menor h3 { font-size: max(15px, calc(26 * var(--m))); margin-bottom: max(4px, calc(8 * var(--m))); }
+        .ob-docs__grp--menor p { margin: 0; font-size: max(13px, calc(21 * var(--m))); line-height: 1.25; }
+        .ob-docs__pend { margin-top: .25rem !important; }
         .ob-docs li a { display: flex; align-items: flex-start; gap: .6rem; min-height: 44px; font-size: max(15px, calc(26 * var(--m))); line-height: 1.25; color: var(--ob-violet); text-decoration: underline; text-underline-offset: 3px; }
         .ob-docs li a:hover { color: var(--ob-navy); }
         .ob-docs li a i { flex: none; margin-top: .1em; }
-        .ob-nota { display: flex; align-items: center; justify-content: center; gap: max(14px, calc(30 * var(--m))); padding: max(16px, calc(36 * var(--m))) max(20px, calc(66 * var(--m))); background: #fff; border-top: 1px solid rgba(0,0,0,.12); }
-        .ob-nota img { flex: none; width: max(34px, calc(84 * var(--m))); height: auto; }
-        .ob-nota p { margin: 0; max-width: 40em; font-size: max(14px, calc(25 * var(--m))); line-height: 1.2; }
+        .ob-docs h4 { margin: 0; font-size: max(15px, calc(26 * var(--m))); line-height: 1.25; font-weight: 800; color: var(--ob-navy); }
+        .ob-docs__item { display: grid; gap: .5rem; padding: max(10px, calc(18 * var(--m))); border: 2px solid var(--ob-sand); border-radius: 12px; }
+        .ob-docs__datos { margin: 0; display: grid; gap: .25rem; font-size: max(13px, calc(21 * var(--m))); line-height: 1.3; }
+        .ob-docs__datos div { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
+        .ob-docs__datos dt { font-weight: 800; color: var(--ob-violet); }
+        .ob-docs__datos dt::after { content: ":"; }
+        .ob-docs__datos dd { margin: 0; flex: 1 1 14rem; }
+        .ob-docs__item .ob-link { justify-self: start; text-align: left; }
+        .ob-docs__meta { margin-top: .25rem !important; color: #3a3a3a; }
 
         @media (min-width: 1200px) {
             .ob-hero h1 { font-size: calc(138 * var(--u)); }
@@ -217,9 +219,10 @@
             .ob-docs h2 { font-size: calc(70 * var(--u)); margin-bottom: calc(30 * var(--u)); }
             .ob-docs h3 { font-size: calc(32 * var(--u)); }
             .ob-docs li a { font-size: calc(24 * var(--u)); }
-            .ob-nota { padding: calc(36 * var(--u)) calc(166 * var(--u)); gap: calc(40 * var(--u)); }
-            .ob-nota img { width: calc(84 * var(--u)); }
-            .ob-nota p { font-size: calc(24 * var(--u)); line-height: calc(28 * var(--u)); }
+            .ob-docs h4 { font-size: calc(24 * var(--u)); }
+            .ob-docs__datos { font-size: calc(19 * var(--u)); }
+            .ob-docs__grp--menor h3 { font-size: calc(24 * var(--u)); }
+            .ob-docs__grp--menor p { font-size: calc(19 * var(--u)); }
         }
         </style>
 </head>
@@ -324,83 +327,183 @@
             <p class="ob-card__pend ob-inv__pend" id="est-pend" style="margin:0;padding:.75rem 1.25rem;font-size:.85rem">Resultados de los estímulos: los documentos se publicarán próximamente.</p>
         </section>
 
-        <!-- 4. DOCUMENTOS (matriz filas 22 a 33). Títulos literales de la matriz; verificar contra cada PDF (indicación de la matriz). Enlaces de la matriz, a validar como públicos. -->
+        <!-- 4. DOCUMENTOS (matriz filas 22 a 33). Datos de cada tarjeta extraídos literalmente de los PDF normalizados; lo que no se pudo extraer queda fuera con comentario PENDIENTE y se lista en recursos-a-cargar.md ("Novedades de datos de Estímulos"). Botones sin URL hasta que el usuario cargue los PDF. -->
         <section class="ob-docs" aria-labelledby="docs-titulo">
             <h2 class="ob-cond" id="docs-titulo">Documentos de Estímulos</h2>
             <div class="ob-docs__grp" id="est-practicas">
                 <h3>Prácticas y saberes ancestrales</h3>
                 <ul>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/14_Repositorio_Micrositio/04_Est%C3%ADmulos%202022%E2%80%932023/DE-JUTES-Y-SABERES-ANCESTRALES-Rescate-de-una-Tecnica-de-Fermentacion-de-Alimentos.pdf?d=wb9f77118e3c0458dbc22559325831c9d&amp;csf=1&amp;web=1&amp;e=qhzXBt" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>De ‘jutes’ y saberes ancestrales: rescate de una técnica de fermentación de alimentos<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/14_Repositorio_Micrositio/04_Est%C3%ADmulos%202022%E2%80%932023/KIRIGAI-MI_Conocimientos-ancestrales-en-tejidos-y-cesteria-aplicados-a-sistemas-modulares-ligeros-para-construccion.pdf?d=we1fe507641184dc5b1e5ca1fa1d3c94c&amp;csf=1&amp;web=1&amp;e=vzEscU" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>KIRIGAI – MI: conocimientos ancestrales en tejidos y cestería aplicados a sistemas modulares ligeros para construcción<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/14_Repositorio_Micrositio/04_Est%C3%ADmulos%202022%E2%80%932023/Las-dulces-historias-del-bocadillo_NARRATIVAS-1_11_2023.pdf?d=wb4ecb594ea554438a090d006a6f9e119&amp;csf=1&amp;web=1&amp;e=enTbyE" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Las dulces historias del bocadillo<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
+                    <li class="ob-docs__item">
+                        <h4>De ‘jutes’ y saberes ancestrales: rescate de una técnica de fermentación de alimentos</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>Andrea del Pilar Castillo Monroy. Una producción de Café Turmequé</dd></div><div><dt>Territorio</dt><dd>Municipios de Aquitania, Mongua y Ramiriquí</dd></div><div><dt>Programa</dt><dd>Proyecto ganador en la convocatoria “PROYECTOS DE INVESTIGACIÓN Y APROPIACIÓN SOCIAL DE CONOCIMIENTO PARA LAS ARTES, LAS CULTURAS Y LOS SABERES”, Ministerio de las Culturas, las Artes y los Saberes, Colombia - 2023</dd></div><div><dt>Páginas</dt><dd>48</dd></div><div><dt>Formato y peso</dt><dd>PDF, 3,9 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-jutes-saberes-ancestrales-fermentacion.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;3,9&nbsp;MB<span class="visually-hidden">: De ‘jutes’ y saberes ancestrales: rescate de una técnica de fermentación de alimentos. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: la portada y el resumen del PDF no nombran autoría (solo aparece en los metadatos del archivo, no visible); no se muestra. Tampoco menciona programa de estímulos ni año. -->
+                        <h4>KIRIGAI – MI: conocimientos ancestrales en tejidos y cestería aplicados a sistemas modulares ligeros para construcción</h4>
+                        <dl class="ob-docs__datos"><div><dt>Territorio</dt><dd>Gachantivá y Ráquira</dd></div><div><dt>Páginas</dt><dd>26</dd></div><div><dt>Formato y peso</dt><dd>PDF, 0,5 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-kirigai.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;0,5&nbsp;MB<span class="visually-hidden">: KIRIGAI – MI: conocimientos ancestrales en tejidos y cestería aplicados a sistemas modulares ligeros para construcción. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: las páginas 3 a 12 del PDF no nombran autoría ni programa de estímulos ni año; no se muestran. Las páginas 1 y 2 son imagen sin texto. El PDF titula "Las dulces historias del bocadillo. Desde las Provincias de Ricaurte y Vélez hasta el Valle del Cauca"; diferencia con la matriz, se conserva el título de la matriz. -->
+                        <h4>Las dulces historias del bocadillo</h4>
+                        <dl class="ob-docs__datos"><div><dt>Territorio</dt><dd>Provincias de Ricaurte y Vélez hasta el Valle del Cauca</dd></div><div><dt>Páginas</dt><dd>98</dd></div><div><dt>Formato y peso</dt><dd>PDF, 14,7 MB (versión web)</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-historias-bocadillo-web.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;14,7&nbsp;MB<span class="visually-hidden">: Las dulces historias del bocadillo. Se abre en una pestaña nueva</span></a>
+                    </li>
                 </ul>
             </div>
             <div class="ob-docs__grp" id="est-participacion">
                 <h3>Participación, género y territorio</h3>
                 <ul>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FDestejer%5FSilencio%5FParticipacion%5FFemenina%5FAntioquia%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQqicPpgC4R0Q4k62wSGkXIzEgUD7jPAL8leDmw%2DPZ34xNY9Dw" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Destejer el silencio: participación femenina y arte textil en Antioquia<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FPermitame%5FMaria%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQqr1ALYWGS8RrvLNIoXs01kEgUDMy5iy8hXlbkH4e4EvrnZkA" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Permítame María: arte y género en Ariguaní – Magdalena y San Jacinto Bolívar<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FPaisaje%5FCultural%5FGuajiro%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQqJcTHgnqNySoICceEBKxpgEgUDLJHsLaR88kEbW%2DbthZFjVw" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Paisaje Cultural Guajiro. Construcción de identidad territorial desde el reconocimiento de las artes, la cultura y el patrimonio en La Guajira<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: el PDF no menciona el programa de estímulos ni el año en sus primeras páginas; no se muestra. -->
+                        <h4>Destejer el silencio: participación femenina y arte textil en Antioquia</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>María Alejandra Rincón Bedoya y Liliana Múnera Benthan</dd></div><div><dt>Territorio</dt><dd>Antioquia</dd></div><div><dt>Páginas</dt><dd>25</dd></div><div><dt>Formato y peso</dt><dd>PDF, 0,9 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-destejer-silencio-participacion-femenina-antioquia.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;0,9&nbsp;MB<span class="visually-hidden">: Destejer el silencio: participación femenina y arte textil en Antioquia. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <h4>Permítame María: arte y género en Ariguaní- Magdalena y San Jacinto Bolívar</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>Aura Aguilar Caro; co-investigadores: Numas Armando Gil Olivera, Angélica Orozco Idarraga, Linda Palacio, Ivonne Romero Pérez y Wendy Almendrales</dd></div><div><dt>Territorio</dt><dd>Ariguaní, Magdalena, y San Jacinto, Bolívar</dd></div><div><dt>Programa</dt><dd>Ganadora del Programa Nacional Estímulo</dd></div><div><dt>Fecha del documento</dt><dd>Barranquilla, 20 Noviembre 2023</dd></div><div><dt>Páginas</dt><dd>21</dd></div><div><dt>Formato y peso</dt><dd>PDF, 0,3 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-permitame-maria.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;0,3&nbsp;MB<span class="visually-hidden">: Permítame María: arte y género en Ariguaní- Magdalena y San Jacinto Bolívar. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: el PDF no nombra el programa de estímulos en sus primeras páginas; solo trae el código E6926-2023. -->
+                        <h4>Paisaje Cultural Guajiro. Construcción de identidad territorial desde el reconocimiento de las artes, la cultura y el patrimonio en La Guajira</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>Pablo López Garnica (investigador principal) y María Camila Higuita Loaiza (investigadora auxiliar)</dd></div><div><dt>Territorio</dt><dd>La Guajira</dd></div><div><dt>Código</dt><dd>E6926-2023</dd></div><div><dt>Páginas</dt><dd>20</dd></div><div><dt>Formato y peso</dt><dd>PDF, 1,4 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-paisaje-cultural-guajiro.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;1,4&nbsp;MB<span class="visually-hidden">: Paisaje Cultural Guajiro. Construcción de identidad territorial desde el reconocimiento de las artes, la cultura y el patrimonio en La Guajira. Se abre en una pestaña nueva</span></a>
+                    </li>
                 </ul>
             </div>
             <div class="ob-docs__grp" id="est-relatos">
                 <h3>Relatos y memorias territoriales</h3>
                 <ul>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FBailes%5FPalenque%5FUre%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQrWI30tiIzkR5hO17SfOTjUEgUDrnb20gCKY1bwc6AK340Nlg" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Bailes cantaos del palenque de Uré: estrategias para la dinamización y reactivación de la tuna de San José de Uré, Córdoba<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FRaices%5FVivas%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQoqDV9V4KNcSLyrgTicliO8EgUDrK9ZDWYbN0DSlNTsVq%5FcFA" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Raíces vivas: cultivando el presente, la memoria y los saberes de Potosí<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FRelatos%5FEntre%5FMonta%C3%B1as%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQpiFM98biOLQoqLxL2KEXpyEgUDlx9ebsWcncGUrOV5%2D9SAvg" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Relatos entre montañas<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
-                    <li><a href="https://mcultura.sharepoint.com/:b:/r/sites/EQUIPOOBSERVATORIO/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023%2F2026%5F10%5F08%5FPreservacion%5FCarnaval%5FGuapi%2Epdf&amp;parent=%2Fsites%2FEQUIPOOBSERVATORIO%2FDocumentos%20compartidos%2F2026%2F10%5FMicrositio%2F13%5FRepositorio%5FMicrositio%2F04%5FEst%C3%ADmulos%5F2022%5F2023&amp;p=true&amp;share=cQp7Rdq%2DwV40SoxeuTXNmwUJEgUDr5sM2gOYOXMM%5FToNhyFo0w" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Todos por la preservación del carnaval de los matachines en el municipio de Guapi, Costa Pacífica del Cauca<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></span></a></li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: el PDF no menciona el programa de estímulos ni el año en sus primeras páginas; no se muestra. -->
+                        <h4>Bailes cantaos del palenque de Uré: estrategias para la dinamización y reactivación de la tuna de San José de Uré, Córdoba</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>María José Alviar Cerón, Nicolás Marchena Díaz, Iván López Martínez, Angie Castro Herrera, Dayana Clímaco Ortiz y Nelsi Chavez Otero</dd></div><div><dt>Territorio</dt><dd>San José de Uré, Córdoba</dd></div><div><dt>Páginas</dt><dd>25</dd></div><div><dt>Formato y peso</dt><dd>PDF, 0,3 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-bailes-palenque-ure.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;0,3&nbsp;MB<span class="visually-hidden">: Bailes cantaos del palenque de Uré: estrategias para la dinamización y reactivación de la tuna de San José de Uré, Córdoba. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: la primera página del PDF es una imagen sin texto; el título y la autoría se tomaron de la página 2. El PDF no menciona el programa de estímulos ni el año. -->
+                        <h4>Raíces vivas: cultivando el presente, la memoria y los saberes de Potosí</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>Colectivo Juventud Necesaria</dd></div><div><dt>Territorio</dt><dd>Potosí</dd></div><div><dt>Páginas</dt><dd>17</dd></div><div><dt>Formato y peso</dt><dd>PDF, 0,6 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-raices-vivas.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;0,6&nbsp;MB<span class="visually-hidden">: Raíces vivas: cultivando el presente, la memoria y los saberes de Potosí. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <!-- PENDIENTE: el título en la portada del PDF es una imagen; el texto completo aparece en los créditos: "Relatos entre montañas: co-creación transmedia sobre los saberes tradicionales de las mujeres rurales del Municipio de Génova- Quindío". Diferencia de fondo con la matriz; se conserva el título de la matriz. -->
+                        <h4>Relatos entre montañas</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>Carlos Alberto Castaño Aguirre (investigador principal) y María Del Mar Cancino Zapata (co-investigadora)</dd></div><div><dt>Territorio</dt><dd>Municipio de Génova- Quindío</dd></div><div><dt>Programa</dt><dd>Programa Nacional de Estímulos 2023</dd></div><div><dt>Código</dt><dd>M4993</dd></div><div><dt>Páginas</dt><dd>18</dd></div><div><dt>Formato y peso</dt><dd>PDF, 3,2 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-relatos-entre-montanas.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;3,2&nbsp;MB<span class="visually-hidden">: Relatos entre montañas. Se abre en una pestaña nueva</span></a>
+                    </li>
+                    <li class="ob-docs__item">
+                        <h4>Todos por la preservación del carnaval de los matachines en el municipio de Guapi, Costa Pacífica del Cauca</h4>
+                        <dl class="ob-docs__datos"><div><dt>Autoría</dt><dd>Faiber Essiober Banguera Góngora, Sindy Dayana Ruiz Segura y Yissid Yomali Torres Mina</dd></div><div><dt>Territorio</dt><dd>Guapi, Costa Pacífica del Cauca</dd></div><div><dt>Programa</dt><dd>Beca de Investigación y apropiación social del conocimiento del Programa Nacional de Estímulos del Ministerio de las Culturas, las Artes y los Saberes</dd></div><div><dt>Páginas</dt><dd>21</dd></div><div><dt>Formato y peso</dt><dd>PDF, 1,8 MB</dd></div></dl>
+                        <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-preservacion-carnaval-guapi.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;1,8&nbsp;MB<span class="visually-hidden">: Todos por la preservación del carnaval de los matachines en el municipio de Guapi, Costa Pacífica del Cauca. Se abre en una pestaña nueva</span></a>
+                    </li>
                 </ul>
+            </div>
+            <!-- DECISIÓN (usuario): la Revista La Abundancia se conserva, con presencia reservada (matriz v2, fila 17: "queda pero chiquito como sin tanto protagonismo"). Texto de la matriz con "conomías" corregido a "economías". Datos del PDF 2026-07-14-revista-abundancia.pdf (portada: "ISNN 3028-7839", Edición número 1, Año 2025). -->
+            <div class="ob-docs__grp ob-docs__grp--menor" id="revista-abundancia">
+                <h3>Revista La Abundancia</h3>
+                <p>Tres investigaciones colaborativas sobre economías anfibias; asociaciones de mujeres piangüeras en San Andrés de Tumaco; Corredor Afroalimentario del Norte del Cauca.</p>
+                <p class="ob-docs__meta">ISSN 3028-7839 · Edición número 1 · 128 páginas · PDF, 22,4 MB</p>
+                <p class="ob-docs__pend"><a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-05-repositorio-revista-abundancia/2026-07-14-revista-abundancia.pdf" target="_blank" rel="noopener noreferrer">PDF,&nbsp;22,4&nbsp;MB<span class="visually-hidden">: Revista La Abundancia. Se abre en una pestaña nueva</span></a></p>
             </div>
         </section>
 
-        <!-- 5. NOTA (matriz fila 34, estado "Por validar"; el acta D9 recomienda ocultarla). La visualización la dibuja. -->
-        <aside class="ob-nota" aria-label="Nota editorial">
-            <img src="assets/img/repositorio-icono-aviso.png" width="245" height="224" alt="" loading="lazy">
-            <p>Nota: Los contenidos de esta sección se habilitarán progresivamente a medida que se validen los recursos documentales.</p>
-        </aside>
-
         <!-- 6. CIERRE "Continúa explorando el Observatorio" (matriz fila 35): la visualización no lo dibuja; se omite por ahora. -->
     </main>
-        <!-- PIE (visualización: tres columnas, sin redes sociales) -->
-        <footer class="ob-footer" aria-label="Pie de página del Ministerio de las Culturas">
-            <div class="ob-footer__grid">
-                <div><img class="ob-footer__logo" src="assets/img/inicio-logo-colombia.png" width="71" height="70" alt="Logo Colombia" loading="lazy"></div>
-                <div>
-                    <h2>Ministerio de las Culturas,<br>las Artes y los Saberes</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
-                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
-                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
-                </div>
-                <div>
-                    <h2>Contacto Correspondencia:</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
-                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a><br>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
-                    <p>Registro de denuncias de corrupción:<br><a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
-                </div>
-                <div>
-                    <h2>Servicios a la Ciudadanía</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a></li>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a></li>
-                        <li><a href="#">Glosario</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a></li>
-                    </ul>
-                    <h2>Acerca del sitio</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas">Políticas</a></li>
-                        <li><a href="#">Política de privacidad y protección de datos</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a></li>
-                        <li><a href="#">Términos y condiciones</a></li><!-- PENDIENTE: URL -->
-                    </ul>
-                </div>
-            </div>
-            <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
-        </footer>
-
-
+        <!-- PIE: copia del pie de la página maestra de mincultura.gov.co (idéntico en las cinco páginas). Rutas del portal sin cambios. -->
+        <footer class="bg-secondary-cultura text-white ">
+<div>
+<div class="row">
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column text-center">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/logo-gov.co.png" height="28" width="146" class="mx-3" alt="Logo gov.co" />
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/gov.co_co-footer.png" class="mx-3" width="54" height="51" alt="Logo Colombia" />
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Ministerio de las Culturas,<br />las Artes y los Saberes
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+<p class="caption-box">Teléfono: +57 (601) 3424100</p>
+<p class="caption-box">Línea gratuita: 018000 938081</p>
+<div class="social-links">
+<a href="http://www.youtube.com/user/Mincultura?feature=mhw4" target="_blank" title="Ir a YouTube del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-youtube-blanco-relleno.png" class="nav-medium-svg" alt="Youtube Ministerio de Cultura" />
+</a>
+<a href="http://www.instagram.com/mincultura/" target="_blank" title="Ir a Instagram del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-instagram-blanco-relleno.png" class="nav-medium-svg" alt="Instagram Ministerio de Cultura" />
+</a>
+<a href="https://www.facebook.com/MinisterioCultura/" target="_blank" title="Ir a Facebook del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-facebook-blanco-relleno.png" class="nav-medium-svg" alt="Facebook Ministerio de Cultura" />
+</a>
+<a href="http://www.twitter.com/mincultura" target="_blank" title="Ir a X (antes Twitter) del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-twitter-blanco.png" class="nav-medium-svg" alt="X" />
+</a>
+<a href="https://www.whatsapp.com/channel/0029VaAuobXJ93wQ0CBRV040" target="_blank" title="Ir al canal de WhatsApp del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-wa-blanco-relleno.png" class="nav-medium-svg" alt="Whatsapp Ministerio de Cultura" />
+</a>
+<a href="https://www.tiktok.com/@minculturas" target="_blank" title="Ir a TikTok del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-tiktok-blanco-relleno.png" class="nav-medium-svg" alt="tiktok Ministerio de Cultura" />
+</a>
+</div>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Contacto Correspondencia:
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+<p class="caption-box">
+                                    Correo:
+<a class="link-footer" href="mailto:servicioalciudadano@mincultura.gov.co" target="_blank">servicioalciudadano@mincultura.gov.co</a>
+<br />(Los correos que se reciban después de las 5:00&nbsp;p.&nbsp;m., se radicarán el siguiente día hábil)
+</p>
+ 								<p class="caption-box">
+ 									<b>Registro de denuncias de corrupción:</b>
+ 									<a class="link-footer" href="mailto:soytransparente@mincultura.gov.co" target="_blank">soytransparente@mincultura.gov.co</a>
+<br />
+<b>Línea Exclusiva de Denuncias:</b>
+<a class="link-footer" href="tel:+576013816290">(601) 381 6290</a>
+<br />
+<b>Notificaciones judiciales:</b>
+<br />
+ 									<a class="link-footer" href="mailto:notificaciones@mincultura.gov.co" target="_blank">notificaciones@mincultura.gov.co</a>
+ 								</p>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Servicios a la Ciudadanía
+</h2>
+<p class="caption-box">
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a>
+<br />
+<a class="link-footer" href="/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a>
+<br />
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a>
+</p>
+<h2>Acerca del sitio
+</h2>
+<p class="caption-box">
+<a href="/transparencia/Paginas/transparencia.aspx#politicas" class="link-footer">Políticas</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Política de privacidad y protección de datos</a>
+<br />
+<a class="link-footer" href="/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Términos y condiciones</a>
+<br />
+<a class="link-footer" href="/Paginas/guia-del-usuario.aspx">Accesibilidad</a>
+<br />
+                                    
+</p>
+<br />
+<p class="caption-box">Copyright © 2026
+</p>
+</div>
+</div>
+</div>
+        <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

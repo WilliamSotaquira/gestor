@@ -1,0 +1,20 @@
+﻿INVESTIGACIONES  |  MATRIZ DE MONTAJE WEB;;;;;;;;;;
+Orden de arriba hacia abajo según mockup. Editar celdas de texto y enlaces pendientes antes de entregar al webmaster.;;;;;;;;;;
+;;;;;;;;;;
+Orden;Bloque / ubicación;Elemento;Título / etiqueta EXACTA;Texto para copiar y pegar;Botón / CTA;URL de destino (completar);Imagen / recurso (ruta o enlace);Instrucción de montaje para webmaster;Estado del texto;Validación / observaciones
+1;01 Encabezado;Menú y búsqueda;Investigaciones y Estudios;;;;;Activar Investigaciones y buscador si es técnicamente viable.;Según mockup;
+2;02 Banner;Título y descripción;Investigaciones y Estudios;Documentos técnicos, diagnósticos, evaluaciones y producción de conocimiento del Grupo de Gestión del Conocimiento de la Dirección de Estrategia, Desarrollo y Emprendimiento (DEDE).; Economías de la Fiesta;;Fotografía de mujer señalando territorio;Los botones llevan a anclas internas correspondientes.;Según mockup;
+3;03 ¿Qué es?;Descripción;¿Qué es?;"Organizamos, consolidamos y visibilizamos estudios, investigaciones y otros productos de conocimiento desarrollados por el Grupo de Gestión del Conocimiento de la Dirección de Estrategia, Desarrollo y Emprendimiento (DEDE).
+
+Esta sección facilita la consulta, el análisis y la apropiación de información rigurosa y pertinente sobre las dinámicas culturales y creativas del país, contribuyendo a la toma de decisiones, la formulación de políticas públicas y el fortalecimiento del sector cultural.";;;;Mostrar en bloque simple sin recuadro azul de objetivo.;Según mockup;
+4;04 Investigación destacada;Tarjeta principal;"Economías culturales de la Fiesta 
+";"Investigación sobre las prácticas económicas vinculadas a las fiestas y carnavales en Colombia.
+
+Este estudio analiza el impacto económico, social y cultural de las fiestas y carnavales en el país, reconociendo su valor como motores de desarrollo local, identidad y cohesión social. A través de un enfoque territorial y participativo, se identifican dinámicas productivas, cadenas de valor y oportunidades de fortalecimiento para la sostenibilidad de estas expresiones culturales.";Consulta el documento | Autodiagnóstico para Fiestas;2026_07_14_Cultura_Festiva.pdf;Portada de la cartilla;"PRIMERA tarjeta destacada; autodiagnóstico requiere enlace independiente.";Según mockup;
+;04 Investigación destacada;;Actualización de la Encuesta de Consumo Cultural ;;Consulta más ;;;;;
+;04 Investigación destacada;;Empredimientos culturales;;Consulta más ;;;;;
+;04 Investigación destacada;;Territorios Bioculturales ;;Consulta más ;;;;;
+;04 Investigación destacada;;Churo cósmico;;Consulta más ;;;;;
+;04 Investigación destacada;;Cartografía de Saberes;;Consulta más ;;;;;
+5;05 Cierre;Franja navegación;Continúa explorando el Observatorio;Consulta mediciones, publicaciones y herramientas de gestión cultural.;Ir a Mediciones | Ir a Publicaciones;;;Conservar cierre.;Según mockup;
+;;;;;;;;;;

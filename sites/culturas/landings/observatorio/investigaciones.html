@@ -100,15 +100,18 @@
 
 
         /* ---------- Pie ---------- */
-        .ob-footer { background: var(--ob-navy); color: #fff; padding: 2.5rem max(20px, calc(66 * var(--m))); font-size: .9rem; }
-        .ob-footer__grid { display: grid; gap: 1.75rem; }
-        .ob-footer__logo { width: 64px; height: auto; }
-        .ob-footer h2 { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; color: #fff; }
-        .ob-footer p { margin: 0 0 .8rem; color: var(--ob-link); line-height: 1.35; }
-        .ob-footer ul { list-style: none; margin: 0 0 1.1rem; padding: 0; }
-        .ob-footer li { margin: 0 0 .15rem; }
-        .ob-footer a { color: var(--ob-link); text-decoration: none; }
-        .ob-footer a:hover { color: #fff; text-decoration: underline; }
+        /* ---------- Pie (copia del pie de la página maestra de mincultura.gov.co; reglas de pruebamenu2.css acotadas a este pie) ---------- */
+        footer.bg-secondary-cultura { background-color: #4b3c8c !important; display: flex; padding: 40px; gap: 25px; word-wrap: break-word; font-family: "Nunito Sans", sans-serif; }
+        footer.bg-secondary-cultura .footer-column { padding: 40px 10px; border-bottom: 1px solid #FFFFFF; }
+        footer.bg-secondary-cultura h2 { font-family: 'Nunito Sans'; font-size: 19px; font-weight: 700; line-height: 23px; }
+        footer.bg-secondary-cultura .caption-box { font-family: 'Nunito Sans'; font-size: 18px; font-weight: 400; line-height: 22px; }
+        footer.bg-secondary-cultura .social-links a { padding-right: 20px; }
+        footer.bg-secondary-cultura a.link-footer, footer.bg-secondary-cultura a.link-footer:visited { color: #fff !important; text-decoration: underline; }
+        footer.bg-secondary-cultura a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+        @media (min-width: 1280px) {
+            footer.bg-secondary-cultura .footer-column:nth-child(n+2) { border-left: 1px solid; border-bottom: 0px solid; }
+            footer.bg-secondary-cultura .footer-column { border-bottom: 0px solid; padding: 0px 20px; }
+        }
         .ob-main { display: block; }
         .ob-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ob-violet); color: #fff; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
         .ob-top:hover { color: #fff; background: #3a2e6b; }
@@ -139,17 +142,6 @@
             .ob-fran--hero h2 { font-size: calc(78 * var(--u)); }
             .ob-link { font-size: calc(26 * var(--u)); }
             .ob-hero__lead { width: calc(660 * var(--u)); }
-            .ob-footer { padding: calc(98 * var(--u)) calc(108 * var(--u)) calc(100 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
-            .ob-footer__grid { grid-template-columns: calc(176 * var(--u)) calc(582 * var(--u)) calc(576 * var(--u)) 1fr; gap: 0; }
-            .ob-footer__logo { width: calc(90 * var(--u)); margin-top: calc(6 * var(--u)); }
-            .ob-footer h2 { font-size: max(14px, calc(19 * var(--u))); margin-bottom: calc(28 * var(--u)); }
-            .ob-footer p { margin-bottom: calc(29 * var(--u)); }
-            .ob-footer li { margin: 0; line-height: calc(27 * var(--u)); }
-            .ob-footer ul { margin-bottom: calc(27 * var(--u)); }
-        }
-        @media (min-width: 576px) and (max-width: 1199.98px) {
-            .ob-footer__grid { grid-template-columns: repeat(3, 1fr); }
-            .ob-footer__logo { grid-column: 1 / -1; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -167,8 +159,10 @@
         .ob-dest__body { margin: max(14px, calc(40 * var(--m))) 0 0; font-size: max(13px, calc(21 * var(--m))); line-height: 1.22; }
         .ob-dest__gancho { margin: max(14px, calc(30 * var(--m))) 0 0; font-size: max(15px, calc(28 * var(--m))); font-weight: 800; line-height: 1.15; }
         .ob-dest__fig { margin: max(36px, calc(80 * var(--m))) 0 0; align-self: start; }
-        .ob-dest__fig img { display: block; width: 100%; max-width: calc(400 * var(--m)); height: auto; margin-left: auto; }
-        .ob-dest__btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: max(10px, calc(20 * var(--m))); margin-top: max(18px, calc(40 * var(--m))); }
+        .ob-dest__fig img { display: block; width: 100%; max-width: min(388px, calc(400 * var(--m))); height: auto; margin-left: auto; }
+        .ob-dest__btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: flex-start; gap: max(10px, calc(20 * var(--m))); min-width: 0; margin-top: max(18px, calc(40 * var(--m))); }
+        .ob-dest__btns .ob-btn { flex: 0 1 auto; justify-content: center; max-width: 100%; padding-top: 8px; padding-bottom: 8px; text-align: center; line-height: 1.15; }
+        .ob-dest__nota { grid-column: 1 / -1; margin: .6rem 0 0; font-size: max(12px, calc(20 * var(--m))); line-height: 1.3; }
         .ob-btn--white { background: #fff; }
         .ob-btn--sm { font-size: max(13px, calc(21 * var(--m))); }
         .ob-dest__arrow { position: absolute; top: max(22px, calc(48 * var(--m))); right: max(20px, calc(66 * var(--m))); width: max(22px, calc(44 * var(--m))); }
@@ -200,10 +194,10 @@
             .ob-dest__lead { font-size: calc(35 * var(--u)); line-height: calc(37 * var(--u)); max-width: calc(700 * var(--u)); }
             .ob-dest__body { margin-top: calc(48 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); max-width: calc(760 * var(--u)); }
             .ob-dest__gancho { font-size: calc(28 * var(--u)); line-height: calc(33 * var(--u)); max-width: calc(760 * var(--u)); }
-            .ob-dest__fig img { width: calc(404 * var(--u)); max-width: none; margin-left: 0; }
+            .ob-dest__fig img { width: min(388px, calc(404 * var(--u))); max-width: none; margin-left: 0; }
             .ob-dest__fig { margin-top: 0; }
-            .ob-dest__btns { justify-content: flex-start; gap: 0; margin-top: calc(60 * var(--u)); }
-            .ob-dest__btns > :first-child { width: calc(880 * var(--u)); }
+            .ob-dest__btns { gap: calc(30 * var(--u)); margin-top: calc(60 * var(--u)); }
+            .ob-dest__nota { margin-top: calc(14 * var(--u)); font-size: max(12px, calc(18 * var(--u))); }
             .ob-btn--sm { min-height: calc(53 * var(--u)); padding: 0 calc(30 * var(--u)); font-size: calc(24 * var(--u)); }
             .ob-dest__arrow { top: calc(72 * var(--u)); right: calc(110 * var(--u)); width: calc(52 * var(--u)); }
             .ob-inv__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -264,7 +258,6 @@
 
     <main id="contenido-principal" class="ob-main" tabindex="-1">
         <!-- 2. ¿QUÉ ES? (matriz fila 3). Bloque simple, sin recuadro de objetivo. -->
-        <!-- SUPUESTO: la matriz dice "Este sección facilita"; se corrige a "Esta sección". La visualización trae otro texto ("Esta línea estratégica…"); se usa el de la matriz. -->
         <section class="ob-que" id="que-es" aria-labelledby="que-es-titulo">
             <p>Organizamos, consolidamos y visibilizamos estudios, investigaciones y otros productos de conocimiento desarrollados por el Grupo de Gestión del Conocimiento de la Dirección de Estrategia, Desarrollo y Emprendimiento (DEDE).</p>
             <p>Esta sección facilita la consulta, el análisis y la apropiación de información rigurosa y pertinente sobre las dinámicas culturales, creativas, populares y comunitarias del país, contribuyendo a la toma de decisiones, la formulación de políticas públicas y el fortalecimiento del sector cultural.</p>
@@ -272,6 +265,8 @@
 
         <!-- 3. INVESTIGACIÓN DESTACADA: Economías culturales de la Fiesta (matriz fila 4; hoja Call to action) -->
         <!-- PENDIENTE (DA-3): el gancho de la hoja Call to action sigue con "Explora cuatro casos y una herramienta de autodiagnóstico…"; el correo elimina los casos de estudio piloto. Se publica solo la pregunta inicial. -->
+        <!-- PENDIENTE: URL definitiva y peso del PDF del botón "Consulta el documento" (aún no está cargado). Al tenerlos, el texto accesible debe decir "PDF, N MB". -->
+        <!-- PENDIENTE: portada de mayor resolución. La actual (388x508 px) viene así de la visualización; hay una candidata por confirmar en .tmp-recursos y no se usa aún. -->
         <!-- PENDIENTE: URL del botón "Autodiagnóstico para Fiestas" (la matriz pide enlace independiente y no lo trae). -->
         <section class="ob-dest" id="investigaciones" aria-labelledby="dest-titulo">
             <div class="ob-dest__txt">
@@ -281,18 +276,18 @@
                 <p class="ob-dest__gancho">Cuando la fiesta termina y los visitantes se van, ¿qué queda en el territorio?</p>
             </div>
             <svg class="ob-dest__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-            <figure class="ob-dest__fig"><img src="assets/img/investigaciones-economias-fiesta.webp" width="388" height="508" alt="Portada de la investigación Economías culturales de la fiesta" loading="lazy"></figure>
+            <figure class="ob-dest__fig"><img src="assets/img/investigaciones-economias-fiesta.webp" width="800" height="1257" alt="Portada de la investigación Economías culturales de la fiesta" loading="lazy"></figure>
             <div class="ob-dest__btns">
-                <a class="ob-btn ob-btn--white ob-btn--sm" href="https://mcultura.sharepoint.com/:b:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/08_Contenido_Cultura_Festiva_Imagenes_Videos/Cultura%20festiva_online.pdf?d=w993cc72afa8d437ab03e4e254ed379bf&amp;csf=1&amp;web=1&amp;e=tybA5h" target="_blank" rel="noopener"><strong>Consulta</strong>&nbsp;el documento<span class="visually-hidden"> Economías culturales de la Fiesta (se abre en una pestaña nueva)</span></a>
+                <a class="ob-btn ob-btn--white ob-btn--sm" href="https://mcultura.sharepoint.com/:b:/r/sites/dir.emprendimiento/Documentos%20compartidos/Emprendimiento%20cultural/EMPRENDIMIENTO%202026/02_Gestion_Conocimiento_Economia_Popular/11_Micrositio/08_Contenido_Cultura_Festiva_Imagenes_Videos/Cultura%20festiva_online.pdf?d=w993cc72afa8d437ab03e4e254ed379bf&amp;csf=1&amp;web=1&amp;e=tybA5h" target="_blank" rel="noopener"><strong>Consulta</strong>&nbsp;el documento<span class="visually-hidden"> Economías culturales de la Fiesta (PDF, se abre en una pestaña nueva)</span></a>
                 <button type="button" class="ob-btn ob-btn--pink ob-btn--sm" aria-disabled="true" aria-describedby="autodiagnostico-pend"><strong>Autodiagnóstico</strong>&nbsp;para Fiestas</button>
             </div>
-            <p class="ob-inv__pend" id="autodiagnostico-pend" style="grid-column:1/-1;padding:0;margin-top:.5rem">Enlace del autodiagnóstico próximamente.</p>
+            <p class="ob-dest__nota" id="autodiagnostico-pend">Enlace del autodiagnóstico próximamente.</p>
         </section>
 
         <!-- 4. OTRAS INVESTIGACIONES: fichas del correo (matriz filas 8 a 12; hoja Call to action) -->
         <!-- SUPUESTO: se conserva el rótulo "Otras investigaciones asociadas" de la visualización para agrupar las cinco fichas. -->
         <!-- PENDIENTE (DA-12): sin texto en ninguna hoja para "Actualización de la encuesta de consumo cultural" y "Emprendimientos culturales". -->
-        <!-- PENDIENTE: URL de cada ficha (la matriz no trae destino). Los botones quedan inactivos. -->
+        <!-- DECISIÓN (usuario): los botones "Consulta más sobre…" apuntan a repositorio.html, donde se conserva esta información. DESTINO PROVISIONAL por confirmar: la matriz no trae URL por ficha. -->
         <section class="ob-inv" aria-labelledby="otras-titulo">
             <div class="ob-fran ob-fran--rev">
                 <div>
@@ -304,76 +299,127 @@
                 <article class="ob-ficha">
                     <h3>Actualización de la encuesta de consumo cultural</h3>
                     <svg class="ob-ficha__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="inv-pend">Consulta más<span class="visually-hidden"> sobre Actualización de la encuesta de consumo cultural</span></button>
+                    <a class="ob-link" href="repositorio.html">Consulta más<span class="visually-hidden"> sobre Actualización de la encuesta de consumo cultural</span></a>
                 </article>
                 <article class="ob-ficha">
                     <h3>Emprendimientos culturales</h3>
                     <svg class="ob-ficha__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="inv-pend">Consulta más<span class="visually-hidden"> sobre Emprendimientos culturales</span></button>
+                    <a class="ob-link" href="repositorio.html">Consulta más<span class="visually-hidden"> sobre Emprendimientos culturales</span></a>
                 </article>
                 <article class="ob-ficha">
                     <h3>Territorios Bioculturales</h3>
                     <p class="ob-ficha__gancho">¿Qué tiene que ver la deuda externa de un país con el cuidado de su biodiversidad? En la COP16, en Cali, comunidades, sabedores e investigadores le dieron respuesta en cuatro cuadernillos y una «casa grande». Descárgalos y súmate a la conversación.</p>
                     <svg class="ob-ficha__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="inv-pend">Consulta más<span class="visually-hidden"> sobre Territorios Bioculturales</span></button>
+                    <a class="ob-link" href="repositorio.html">Consulta más<span class="visually-hidden"> sobre Territorios Bioculturales</span></a>
                 </article>
                 <article class="ob-ficha">
                     <h3>Churo cósmico</h3>
                     <p class="ob-ficha__gancho">¿Qué trabajos sostienen el carnaval? ¿Quiénes deciden su futuro? Desde el Nariño serrano, una espiral ancestral ayuda a responderlas. Atrévete a descubrir más.</p>
                     <svg class="ob-ficha__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="inv-pend">Consulta más<span class="visually-hidden"> sobre Churo cósmico</span></button>
+                    <a class="ob-link" href="repositorio.html">Consulta más<span class="visually-hidden"> sobre Churo cósmico</span></a>
                 </article>
                 <article class="ob-ficha">
                     <h3>Cartografía de saberes</h3>
                     <p class="ob-ficha__gancho">¿Qué puede contar un mapa? Mucho más que rutas: oficios, memorias y saberes de cada territorio. Desliza y recorre seis mapas digitales, de la vida anfibia del Magdalena al turismo cultural en el Darién y el norte del Tolima.</p>
                     <svg class="ob-ficha__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <button type="button" class="ob-link" aria-disabled="true" aria-describedby="inv-pend">Consulta más<span class="visually-hidden"> sobre Cartografía de saberes</span></button>
+                    <a class="ob-link" href="repositorio.html">Consulta más<span class="visually-hidden"> sobre Cartografía de saberes</span></a>
                 </article>
             </div>
-            <p class="ob-inv__pend" id="inv-pend">Enlaces próximamente.</p>
         </section>
 
         <!-- 5. CIERRE "Continúa explorando el Observatorio" (matriz fila 16): la visualización no lo dibuja; se omite por ahora. -->
     </main>
-        <!-- PIE (visualización: tres columnas, sin redes sociales) -->
-        <footer class="ob-footer" aria-label="Pie de página del Ministerio de las Culturas">
-            <div class="ob-footer__grid">
-                <div><img class="ob-footer__logo" src="assets/img/inicio-logo-colombia.png" width="71" height="70" alt="Logo Colombia" loading="lazy"></div>
-                <div>
-                    <h2>Ministerio de las Culturas,<br>las Artes y los Saberes</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
-                    <p>Teléfono: <a href="tel:+576013424100">+57 (601) 3424100</a></p>
-                    <p>Línea gratuita: <a href="tel:018000938081">018000 938081</a></p>
-                </div>
-                <div>
-                    <h2>Contacto Correspondencia:</h2>
-                    <p>Dirección: Calle 9 No. 8 - 31 Bogotá</p>
-                    <p>Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
-                    <p>Correo: <a href="mailto:servicioalciudadano@mincultura.gov.co">servicioalciudadano@mincultura.gov.co</a><br>(Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)</p>
-                    <p>Registro de denuncias de corrupción:<br><a href="mailto:soytransparente@mincultura.gov.co">soytransparente@mincultura.gov.co</a></p>
-                </div>
-                <div>
-                    <h2>Servicios a la Ciudadanía</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a></li>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a></li>
-                        <li><a href="#">Glosario</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a></li>
-                    </ul>
-                    <h2>Acerca del sitio</h2>
-                    <ul>
-                        <li><a href="https://www.mincultura.gov.co/transparencia/Paginas/transparencia.aspx#politicas">Políticas</a></li>
-                        <li><a href="#">Política de privacidad y protección de datos</a></li><!-- PENDIENTE: URL -->
-                        <li><a href="https://www.mincultura.gov.co/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a></li>
-                        <li><a href="#">Términos y condiciones</a></li><!-- PENDIENTE: URL -->
-                    </ul>
-                </div>
-            </div>
-            <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
-        </footer>
-
-
+        <!-- PIE: copia del pie de la página maestra de mincultura.gov.co (idéntico en las cinco páginas). Rutas del portal sin cambios. -->
+        <footer class="bg-secondary-cultura text-white ">
+<div>
+<div class="row">
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column text-center">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/logo-gov.co.png" height="28" width="146" class="mx-3" alt="Logo gov.co" />
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/gov.co_co-footer.png" class="mx-3" width="54" height="51" alt="Logo Colombia" />
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Ministerio de las Culturas,<br />las Artes y los Saberes
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.</p>
+<p class="caption-box">Teléfono: +57 (601) 3424100</p>
+<p class="caption-box">Línea gratuita: 018000 938081</p>
+<div class="social-links">
+<a href="http://www.youtube.com/user/Mincultura?feature=mhw4" target="_blank" title="Ir a YouTube del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-youtube-blanco-relleno.png" class="nav-medium-svg" alt="Youtube Ministerio de Cultura" />
+</a>
+<a href="http://www.instagram.com/mincultura/" target="_blank" title="Ir a Instagram del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-instagram-blanco-relleno.png" class="nav-medium-svg" alt="Instagram Ministerio de Cultura" />
+</a>
+<a href="https://www.facebook.com/MinisterioCultura/" target="_blank" title="Ir a Facebook del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-facebook-blanco-relleno.png" class="nav-medium-svg" alt="Facebook Ministerio de Cultura" />
+</a>
+<a href="http://www.twitter.com/mincultura" target="_blank" title="Ir a X (antes Twitter) del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-twitter-blanco.png" class="nav-medium-svg" alt="X" />
+</a>
+<a href="https://www.whatsapp.com/channel/0029VaAuobXJ93wQ0CBRV040" target="_blank" title="Ir al canal de WhatsApp del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-wa-blanco-relleno.png" class="nav-medium-svg" alt="Whatsapp Ministerio de Cultura" />
+</a>
+<a href="https://www.tiktok.com/@minculturas" target="_blank" title="Ir a TikTok del Ministerio de las Culturas, las Artes y los Saberes">
+<img src="https://www.mincultura.gov.co/_catalogs/masterpage/Gobierno/img/icons/icon-tiktok-blanco-relleno.png" class="nav-medium-svg" alt="tiktok Ministerio de Cultura" />
+</a>
+</div>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Contacto Correspondencia:
+</h2>
+<p class="caption-box">Dirección: Calle 9 No. 8 - 31 Bogotá</p>
+<p class="caption-box">Lunes a viernes de 8:00 a.m. a 4:00 p.m. jornada continua</p>
+<p class="caption-box">
+                                    Correo:
+<a class="link-footer" href="mailto:servicioalciudadano@mincultura.gov.co" target="_blank">servicioalciudadano@mincultura.gov.co</a>
+<br />(Los correos que se reciban después de las 5:00&nbsp;p.&nbsp;m., se radicarán el siguiente día hábil)
+</p>
+ 								<p class="caption-box">
+ 									<b>Registro de denuncias de corrupción:</b>
+ 									<a class="link-footer" href="mailto:soytransparente@mincultura.gov.co" target="_blank">soytransparente@mincultura.gov.co</a>
+<br />
+<b>Línea Exclusiva de Denuncias:</b>
+<a class="link-footer" href="tel:+576013816290">(601) 381 6290</a>
+<br />
+<b>Notificaciones judiciales:</b>
+<br />
+ 									<a class="link-footer" href="mailto:notificaciones@mincultura.gov.co" target="_blank">notificaciones@mincultura.gov.co</a>
+ 								</p>
+</div>
+<div class="col-md-12 col-lg-6 col-xl-3 footer-column">
+<h2>Servicios a la Ciudadanía
+</h2>
+<p class="caption-box">
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/atencion-pqrs.aspx">PQRSD</a>
+<br />
+<a class="link-footer" href="/transparencia/Paginas/tramites/preguntas-frecuentes.aspx">Preguntas Frecuentes</a>
+<br />
+<a class="link-footer" href="/atencion-y-servicio-a-la-ciudadania/Paginas/tramites-y-servicios.aspx">Trámites y servicios</a>
+</p>
+<h2>Acerca del sitio
+</h2>
+<p class="caption-box">
+<a href="/transparencia/Paginas/transparencia.aspx#politicas" class="link-footer">Políticas</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Política de privacidad y protección de datos</a>
+<br />
+<a class="link-footer" href="/Paginas/mapa-del-sitio.aspx">Mapa del sitio</a>
+<br />
+<a class="link-footer" href="/transparencia/Documents/2-normativa/politicas-y-lineamientos/PL-GSI-001_PoliticaGeneraldeSeguridadyPrivacidaddelaInformacion.pdf">Términos y condiciones</a>
+<br />
+<a class="link-footer" href="/Paginas/guia-del-usuario.aspx">Accesibilidad</a>
+<br />
+                                    
+</p>
+<br />
+<p class="caption-box">Copyright © 2026
+</p>
+</div>
+</div>
+</div>
+        <a href="#top" class="ob-top" aria-label="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
