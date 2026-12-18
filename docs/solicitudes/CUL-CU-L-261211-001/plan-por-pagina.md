@@ -30,7 +30,7 @@ Dos hechos que condicionan todo el plan:
 | `index.html` | Inicio DEDE, descartado | Referencia histórica. No se renombró a `index-antiguo.html` porque `vite.config.js` (`discoverPages`) toma `index.html` de cada carpeta de landing como punto de entrada del build. Solo se actualizaron sus enlaces a `inicio.html`. |
 | `mediciones-antiguo.html` (antes `mediciones.html`) | Mediciones con estructura antigua | Incluye CSECC, ECC con tablero, "Otras mediciones", "Acceso rápido". |
 | `mediciones-v2-antiguo.html`, `mediciones-v3-antiguo.html` (antes `mediciones-v2.html`, `mediciones-v3.html`) | Variantes anteriores de Mediciones (otra solicitud) | v3 es la más limpia: hero, ¿Qué es?, 2 tarjetas. v3 no trae banda inferior ni cuadernillo. |
-| `publicaciones.html` | Revista Faro, ediciones, otros recursos | Ediciones 4.ª a 15.ª con contenido pendiente. |
+| `publicaciones.html` | Revista Faro, ediciones, otros recursos | Ediciones 4.ª a 15.ª con contenido pendiente. Edición 15 validada por el usuario (2026-12-18). |
 | `investigaciones.html` | Escuelas Taller, Economías de la Fiesta, casos piloto, otras investigaciones | Churo Cósmico y Territorios Bioculturales dentro de "Otras investigaciones asociadas". |
 | `repositorio.html` | Anuarios, informes sectoriales, Informe Estímulos 2022–2026, indicadores, reportes | No coincide con la hoja Repositorio. |
 | `herramientas.html` | Fuentes de Financiación, Propiedad Intelectual | Fuera del menú de la matriz (D1/D2 del acta). |
@@ -235,7 +235,7 @@ Fuente de textos: matriz v2 + hoja Call to action. Donde la v2 recorta o cambia 
 
 Cambios menores aplicados: "Esta sección", "Guía" con mayúscula, botón "Consulta mediciones", comentarios SUPUESTO/PENDIENTE sin objeto retirados. No se copian "Empredimientos" ni "Cartografía de Saberes".
 
-Preguntas abiertas nuevas: qué es "Trabajo en red" y si se repone; dónde vive Territorios Bioculturales (Investigaciones, Publicaciones, Repositorio); banner de Investigaciones con el área; destino definitivo de "Consulta más"; URL de "Ver todos los mapas", de La Abundancia y de las ediciones de FARO; portadas y años de FARO 15 y 4 a 10; "cinco" frente a "cuatro" cuadernillos; corrección de "conomías" en el texto de La Abundancia (corregido a "economías").
+Preguntas abiertas nuevas: qué es "Trabajo en red" y si se repone; banner de Investigaciones con el área; destino definitivo de "Consulta más"; URL de "Ver todos los mapas", de La Abundancia y de las ediciones de FARO; portadas y años de FARO 4 a 10 (la edición 15 fue validada por el usuario el 2026-12-18); "cinco" frente a "cuatro" cuadernillos; corrección de "conomías" en el texto de La Abundancia (corregido a "economías").
 
 ## 6. Orden de construcción propuesto
 
@@ -331,3 +331,7 @@ Consolidado por página tras la revisión de conjunto. Los marcadores `PENDIENTE
 
 Sin renombrar todavía: investigaciones, publicaciones, 
 repositorio, herramientas, otras-publicaciones.
+
+## Decisión: Territorios Bioculturales (2026-12-18)
+Se deja como en la matriz nueva, en las tres páginas. Investigaciones: ficha con 'Consulta más' hacia repositorio.html#territorios-bioculturales. Publicaciones: tarjeta editorial en la sección 'Revistas' (sin portada; la matriz propone 'Libros', no se renombra), botón 'Ver publicación' hacia el ancla del Repositorio. Repositorio: bloque 'Territorios Bioculturales' (id territorios-bioculturales) con el cuadernillo 5 activo; cuadernillos 1 a 4 pendientes (comentario HTML PENDIENTE). Queda resuelta la pregunta abierta sobre dónde vive Territorios.
+

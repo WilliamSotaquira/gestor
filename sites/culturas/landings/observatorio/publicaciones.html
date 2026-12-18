@@ -93,7 +93,7 @@
         .ob-fran--rev h2 { color: var(--ob-rose); }
 
         /* ---------- Revista Faro (4 ediciones) ---------- */
-        .ob-faro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #fff; }
+        .ob-faro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #fff; padding-right: 1px; }
         .ob-ed { position: relative; display: flex; flex-direction: column; min-height: max(230px, calc(320 * var(--m))); padding: max(14px, calc(30 * var(--m))) max(14px, calc(34 * var(--m))) max(16px, calc(34 * var(--m))); border: 1px solid #6f6f6f; margin: 0 -1px -1px 0; }
         .ob-ed h3 { margin: 0; max-width: 78%; font-size: max(17px, calc(37 * var(--m))); font-weight: 800; line-height: 1.02; text-transform: uppercase; }
         .ob-ed__no { margin: 2px 0 0; font-size: max(14px, calc(27 * var(--m))); line-height: 1.1; }
@@ -157,6 +157,7 @@
         footer.bg-secondary-cultura .social-links a { padding-right: 20px; }
         footer.bg-secondary-cultura a.link-footer, footer.bg-secondary-cultura a.link-footer:visited { color: #fff !important; text-decoration: underline; }
         footer.bg-secondary-cultura a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+            footer.bg-secondary-cultura > div { min-width: 0; }
         @media (min-width: 1280px) {
             footer.bg-secondary-cultura .footer-column:nth-child(n+2) { border-left: 1px solid; border-bottom: 0px solid; }
             footer.bg-secondary-cultura .footer-column { border-bottom: 0px solid; padding: 0px 20px; }
@@ -284,7 +285,6 @@
                     <h3>Revista Faro</h3>
                     <p class="ob-ed__no">No. 15</p>
                     <svg class="ob-ed__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
-                    <!-- PENDIENTE: validar con el área que este PDF sea la edición 15 (la portada dice ISSN 3028-676X, julio de 2025; la edición 14 dice noviembre de 2025). No es visible. -->
                     <img class="ob-ed__cover" src="assets/img/publicaciones-faro-15.webp" width="800" height="1035" alt="Portada de la Revista Faro número 15" loading="lazy">
                     <a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-03-publicaciones-faro/2026-02-23-revista-faro-15.pdf" target="_blank" rel="noopener noreferrer">Consultar la edición<span class="visually-hidden"> número 15</span> (PDF,&nbsp;23,9&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a>
                 </article>
@@ -387,6 +387,14 @@
                 <p class="ob-rev__txt">Exploración de la relación entre agua, territorio y comunidades.</p>
                 <img class="ob-rev__cover" src="assets/img/publicaciones-portada-tierra-aguas.webp" width="800" height="561" alt="Portada del libro Tierra de aguas, bioculturalidades en La Mojana" loading="lazy">
                 <div class="ob-rev__go"><a class="ob-link" href="https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-02-publicaciones-guias-tierra-aguas/2026-07-03-tierra-aguas-web.pdf" target="_blank" rel="noopener noreferrer">Ver publicación<span class="visually-hidden"> Tierra de aguas</span> (PDF,&nbsp;35,2&nbsp;MB)<span class="visually-hidden">, se abre en una pestaña nueva</span></a></div>
+            </article>
+            <!-- DECISIÓN (usuario, 2026-12-18): tarjeta editorial de Territorios Bioculturales como en la matriz (hoja Publicaciones, filas 18-19). La matriz la propone en la sección 'Libros'; se mantiene 'Revistas'. PENDIENTE: la matriz no trae portada; la tarjeta va sin imagen. -->
+            <article class="ob-rev" id="territorios-bioculturales">
+                <p class="ob-rev__tag">Cuadernillos</p>
+                <h3>Territorios Bioculturales</h3>
+                <svg class="ob-rev__arrow" viewBox="0 0 46 20" fill="none" stroke="#000" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M0 10h43M34 1l9 9-9 9"/></svg>
+                <p class="ob-rev__gancho">Descubre cinco cuadernillos, los cuatro primeros recogen las conversaciones de la COP16 en Cali sobre desarrollo, paz, soberanía alimentaria y economías culturales. Y el último, que relata cómo se construyó la programación cultural de la cumbre.</p>
+                <div class="ob-rev__go"><a class="ob-link" href="repositorio.html#territorios-bioculturales">Ver publicación<span class="visually-hidden">: ver los cuadernillos de Territorios Bioculturales en el Repositorio</span></a></div>
             </article>
         </section>
 

@@ -20,7 +20,6 @@ Buenas tardes. Avanzamos en el montaje de las cinco vistas de la landing del Obs
 
 - Investigaciones: confirmar que los PDF recibidos son los vigentes, en particular el documento de Economías de la fiesta. Publicamos los que tenemos mientras llega la confirmación.
 - Inicio: las cifras destacadas (1M+, 3,1 % y 700+) no traen fuente ni año. Si la información llega, la incluimos con su fuente. Si no, las retiramos antes de publicar.
-- Revista FARO: confirmar que la edición 15 que recibimos es la correcta. Su portada dice "julio de 2025" y la edición 14 dice "noviembre de 2025". En la página no mostramos años de las ediciones.
 - Cuadernillo de la Encuesta de Consumo Cultural: la matriz dice 2025 y la portada del PDF dice 2026. Lo dejamos sin año en la página, a la espera de su indicación.
 - Guía de Propiedad Intelectual ("Caja de herramientas para un creador"): sus créditos de la página 3 traen una ministra distinta a la de la guía de financiación. Se los dejamos como consulta, sin que detenga la publicación.
 - Repositorio: confirmar si "Trabajo en red" (Red Nacional e Internacional) se repone. Hoy está retirado, según el correo del 7 de diciembre, aunque la matriz nueva lo conserva.

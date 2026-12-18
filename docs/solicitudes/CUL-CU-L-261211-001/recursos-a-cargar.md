@@ -54,16 +54,16 @@ Los 12 PDF se copiaron a `.tmp-recursos/CUL-CU-L-261211-001/faro/` con el nombre
 | 12 | `2026-02-23-revista-faro-12.pdf` | 28 | **11,3 MB** | 60 KB | "Una mirada estadística del 2023" | es-ES / **sí** / 3 / vacío |
 | 13 | `2026-02-23-revista-faro-13.pdf` | 52 | **15,3 MB** | 116 KB | "Septiembre de 2025" (portada) | en-US / no / 0 / vacío |
 | 14 | `2026-02-23-revista-faro-14.pdf` | 27 | 7,6 MB | 118 KB | "Noviembre de 2025" (ISSN 3028-676X) | en-US / no / 0 / vacío |
-| 15 | `2026-02-23-revista-faro-15.pdf` | 52 | **23,9 MB** | 89 KB | "Julio de 2025" según el texto. **Incoherencia:** la primera página del archivo dice "14" y la fecha es anterior a la de la edición 14 (noviembre de 2025). Puede ser el archivo equivocado o una edición mal numerada | en-US / no / 0 / vacío |
+| 15 | `2026-02-23-revista-faro-15.pdf` | 52 | **23,9 MB** | 89 KB | "Julio de 2025" según el texto. **Incoherencia:** la primera página del archivo dice "14" y la fecha es anterior a la de la edición 14 (noviembre de 2025). Validada por el usuario el 2026-12-18 como la edición 15 correcta | en-US / no / 0 / vacío |
 
 Observaciones de FARO:
-- **Edición 15 por confirmar:** el archivo `2026_02_23_Revista_FARO_15.pdf` muestra el número 14 en su primera página y la fecha de julio de 2025, anterior a la edición 14 (noviembre de 2025). Hay que confirmar con el área si es la edición 15 o hay otro archivo.`n- **Años por confirmar con el área.** La página construida hoy muestra FARO 11 a 14 con años 2023, 2024, 2025 y 2026, tomados de la visualización. Los documentos muestran otros años (11: 2021, 12: 2023, 13: septiembre de 2025, 14: noviembre de 2025). Hay que decidir si el año de cada tarjeta es el de la edición o el de publicación, y corregir los que no coincidan.
+- **Edición 15 validada por el usuario (2026-12-18):** el archivo `2026_02_23_Revista_FARO_15.pdf` muestra el número 14 en su primera página y la fecha de julio de 2025, anterior a la edición 14 (noviembre de 2025). Se confirmó que es la edición 15 correcta.- **Años por confirmar con el área.** La página construida hoy muestra FARO 11 a 14 con años 2023, 2024, 2025 y 2026, tomados de la visualización. Los documentos muestran otros años (11: 2021, 12: 2023, 13: septiembre de 2025, 14: noviembre de 2025). Hay que decidir si el año de cada tarjeta es el de la edición o el de publicación, y corregir los que no coincidan.
 - **Más de 10 MB (a consulta del usuario):** ediciones 7 (51,5 MB), 11 (38,4 MB), 15 (23,9 MB), 13 (15,3 MB) y 12 (11,3 MB).
 - **Accesibilidad:** solo la edición 12 está etiquetada y con idioma es-ES. Las ediciones 13, 14 y 15 tienen idioma en-US (incorrecto para un documento en español). Ninguna de las otras trae idioma. Ninguna trae título adecuado en los metadatos. Todo pendiente del área.
 - **Portadas de las ediciones 4, 5 y 6:** son páginas de texto de boletín, no portadas gráficas; la miniatura resulta poco legible. Decidir si se usa tal cual o se coloca una portada genérica de la serie.
 - Las portadas de las ediciones 4 a 15 están en `assets/img/` (800 px) y reemplazaron las de 11 a 14 (180×234 px), que se borraron junto con la portada vieja de Tierra de aguas, sin referencias en el repositorio. Estado de las portadas: en `assets/img/`.
 - FARO, años (decisión del usuario, 2026-12-18): se retiran los años de las tarjetas de todas las ediciones. Queda sin efecto la duda de los años 2023 a 2026 de las ediciones 11 a 14.
-- FARO 15: la portada del documento muestra el número 15 y "ISSN 3028-676X / JULIO DE 2025" (confirmado por el usuario con captura). Lo que se leyó como "14" al extraer el texto de la primera página no es la numeración de la edición. Persiste una duda de fechas: la edición 14 dice noviembre de 2025 y la 15 julio de 2025. Queda como punto a confirmar con el área, sin efecto en la página si no se muestra el año.
+- FARO 15: la portada del documento muestra el número 15 y "ISSN 3028-676X / JULIO DE 2025" (confirmado por el usuario con captura). Lo que se leyó como "14" al extraer el texto de la primera página no es la numeración de la edición. Persiste una duda de fechas: la edición 14 dice noviembre de 2025 y la 15 julio de 2025. Edición 15 validada por el usuario el 2026-12-18 como la correcta; la página no muestra el año.
 - FARO 4, 5 y 6: las portadas de texto de boletín se dejan así (decisión del usuario, 2026-12-18: son versiones primitivas).
 
 ## Estímulos 2022–2023 (Repositorio): recursos sin acceso
@@ -151,7 +151,7 @@ Datos de las tarjetas de `repositorio.html` extraídos de los PDF normalizados (
 
 Carpeta lista para subir: `.tmp-recursos/CUL-CU-L-261211-001/para-subir/`, con `lista-de-carga.csv` (carpeta, archivo, página, pieza, peso, estado, huella SHA-256, columna `url_definitiva` vacía y nota). 31 archivos: 25 para subir (unos 251 MB) y 6 retirados que no se suben mientras no se repongan. Los originales de `D:\` y las copias de trabajo no se tocaron. Cuando el usuario suba los archivos, entrega las URL definitivas y se rellena la columna `url_definitiva` para verificarlas y ponerlas en las páginas.
 
-Pendientes que afectan al paquete: tres PDF de Estímulos sin acceso, cuadernillos 1 a 4 de Territorios Bioculturales, validación de la edición 15 de FARO, cuadernillo 5 en espera de la decisión A/B, y los archivos a consulta por peso (más de 10 MB: ECC, FARO 7, 11, 12, 13 y 15, La Abundancia y Tierra de aguas en versión web).
+Pendientes que afectan al paquete: tres PDF de Estímulos sin acceso, cuadernillos 1 a 4 de Territorios Bioculturales, cuadernillos 1 a 4 de Territorios Bioculturales pendientes (el 5 ya está verificado), y los archivos a consulta por peso (más de 10 MB: ECC, FARO 7, 11, 12, 13 y 15, La Abundancia y Tierra de aguas en versión web).
 
 ## Actualización del 2026-12-18: llegaron los tres PDF de Estímulos que faltaban
 
@@ -584,7 +584,8 @@ Detalle completo en `.agents/tasks/auditoria-assets.md` (temporal; se limpia al 
 | `2026-10-08-historias-bocadillo-web.pdf` | Estímulos 2022–2023: Las dulces historias del bocadillo (versión web) | 14.70 | verificado | https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-historias-bocadillo-web.pdf |
 | `2026-07-14-revista-abundancia.pdf` | Revista La Abundancia (tarjeta discreta) | 22.39 | verificado | https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-05-repositorio-revista-abundancia/2026-07-14-revista-abundancia.pdf |
 
-No activos todavía: cuadernillo 5 de Territorios Bioculturales (2026-12-18-05-una-casa-grande-muy-grande.pdf, URL en la lista, estado n-espera-de-decision, decisión A/B del usuario) y la carpeta etirados-no-subir-aun. FARO 15 queda activo con un comentario HTML PENDIENTE de validación con el área.
+No activos todavía: cuadernillos 1 a 4 de Territorios Bioculturales (no entregados) y la carpeta 
+etirados-no-subir-aun. FARO 15 queda activo, validado por el usuario el 2026-12-18.
 
 
 ## URL definitivas (2026-12-18)
@@ -621,7 +622,7 @@ El usuario subió los PDF y confirmó el patrón de URL. Las 27 URL de abajo se 
 | `2026-10-08-historias-bocadillo-web.pdf` | Estímulos 2022–2023: Las dulces historias del bocadillo (versión web) | 14.70 | verificado | https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-04-repositorio-estimulos/2026-10-08-historias-bocadillo-web.pdf |
 | `2026-07-14-revista-abundancia.pdf` | Revista La Abundancia (tarjeta discreta) | 22.39 | verificado | https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-05-repositorio-revista-abundancia/2026-07-14-revista-abundancia.pdf |
 
-No activos todavía: cuadernillo 5 de Territorios Bioculturales (en espera de la decisión A/B del usuario) y la carpeta retirados-no-subir-aun. FARO 15 queda activo con un comentario HTML PENDIENTE de validación con el área (no visible).
+No activos todavía: cuadernillos 1 a 4 de Territorios Bioculturales (no entregados) y la carpeta retirados-no-subir-aun. FARO 15 queda activo, validado por el usuario el 2026-12-18.
 
 
 ## Pie de página (nota del 2026-12-18)
@@ -639,3 +640,7 @@ El pie de las cinco páginas es copia del pie de la página maestra de mincultur
 - **Portada:** la primera página del PDF es la portada amarilla con la bailarina que muestra el diseño. Se rasterizó a 160 ppp, se redujo a 800×1257 px y se guardó como WebP de 59 KB en `assets/img/investigaciones-economias-fiesta.webp`, que reemplaza a la de 388×508 px que se veía pixelada. La página muestra la portada a un máximo de 388 px, es decir, a más de 2x de resolución.
 - La candidata anterior (`investigaciones-economias-fiesta-candidata.webp`, turquesa, del PDF público) queda descartada.
 - Paquete de imágenes `observatorio-07-landing-imagenes.zip` regenerado con la portada nueva.
+- **Subido y verificado (2026-12-18):** $u responde HTTP 200, pplication/pdf, 17.458.332 bytes, igual al archivo local. Botón 'Consulta el documento' de Economías culturales de la fiesta activado en investigaciones.html con texto 'PDF, 17,5 MB'. El enlace de SharePoint de la v1 se retiró por ser privado e incorrecto.
+
+- **Territorios Bioculturales, cuadernillo 5 (2026-12-18): estado erificado.** URL: https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/observatorio-06-territorios-bioculturales-en-espera/2026-12-18-05-una-casa-grande-muy-grande.pdf (HTTP 200). Botón activo en repositorio.html (#territorios-bioculturales), con enlaces desde investigaciones.html y publicaciones.html. Cuadernillos 1 a 4 (desarrollo, paz, soberanía alimentaria, economías culturales): pendientes, sin botón ni aviso en la página; comentario HTML PENDIENTE en repositorio.html.
+

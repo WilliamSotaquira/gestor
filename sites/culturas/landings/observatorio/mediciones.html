@@ -72,7 +72,7 @@
         .ob-hero h1 { margin: max(4px, calc(10 * var(--m))) 0 0; font-size: max(48px, calc(138 * var(--m))); line-height: .95; }
         .ob-hero__lead { order: 3; max-width: 100%; margin: max(18px, calc(40 * var(--m))) 0 0; font-size: max(16px, calc(29 * var(--m))); line-height: 1.17; }
         .ob-btns { order: 2; display: flex; flex-wrap: wrap; gap: max(10px, calc(35 * var(--m))); margin-top: max(18px, calc(50 * var(--m))); text-shadow: none; }
-        .ob-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 max(18px, calc(30 * var(--m))); border: 0; border-radius: 999px; font-family: inherit; font-size: max(14px, calc(25 * var(--m))); text-transform: uppercase; text-decoration: none; color: #000; cursor: pointer; }
+        .ob-btn { display: inline-flex; max-width: 100%; align-items: center; min-height: 44px; padding: 0 max(18px, calc(30 * var(--m))); border: 0; border-radius: 999px; font-family: inherit; font-size: max(14px, calc(25 * var(--m))); text-transform: uppercase; text-decoration: none; color: #000; cursor: pointer; }
         .ob-btn--pink { background: var(--ob-pink); }
         .ob-btn--sand { background: var(--ob-sand); }
         .ob-btn strong { font-weight: 800; }
@@ -100,6 +100,7 @@
         .ob-card__gancho { margin: max(12px, calc(28 * var(--m))) 0 0; max-width: 90%; font-size: max(17px, calc(38 * var(--m))); font-weight: 800; line-height: 1.1; }
         .ob-card__txt { margin: max(10px, calc(20 * var(--m))) 0 0; max-width: 90%; font-size: max(14px, calc(30 * var(--m))); line-height: 1.07; }
         .ob-card__actions { margin-top: auto; padding-top: max(18px, calc(40 * var(--m))); }
+        @media (max-width: 359px) { .ob-card__actions .ob-btn { padding: 0 12px; font-size: 13px; } }
         .ob-card__cover { display: block; width: min(100%, 260px); height: auto; margin-top: max(20px, calc(40 * var(--m))); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
         .ob-card__pending { margin: max(8px, calc(14 * var(--m))) 0 0; font-size: max(12px, calc(20 * var(--m))); }
 
@@ -112,6 +113,7 @@
         footer.bg-secondary-cultura .social-links a { padding-right: 20px; }
         footer.bg-secondary-cultura a.link-footer, footer.bg-secondary-cultura a.link-footer:visited { color: #fff !important; text-decoration: underline; }
         footer.bg-secondary-cultura a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+            footer.bg-secondary-cultura > div { min-width: 0; }
         @media (min-width: 1280px) {
             footer.bg-secondary-cultura .footer-column:nth-child(n+2) { border-left: 1px solid; border-bottom: 0px solid; }
             footer.bg-secondary-cultura .footer-column { border-bottom: 0px solid; padding: 0px 20px; }
