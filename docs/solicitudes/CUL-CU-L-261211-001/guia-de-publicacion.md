@@ -68,3 +68,15 @@ El usuario subió el zip de imágenes con la convención de los PDF: la carpeta 
 ### Estado en producción (verificado el 2026-12-18)
 
 Las 5 páginas están publicadas en `…/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Paginas/` (`inicio`, `mediciones`, `publicaciones`, `investigaciones`, `repositorio`, `.aspx`). Verificación por HTTP: las 5 responden 200 con `charset=utf-8`, sin caracteres rotos; 45 imágenes y 29 PDF referenciados responden 200; los 25 enlaces entre páginas resuelven. En producción las imágenes quedaron en `/assets/img/` (no en la carpeta del zip), por lo que `RUTA_IMG` de `preparar-publicacion.py` se ajustó a `/assets/img/` para que una regeneración coincida con lo publicado.
+
+### Menú roto al abrir desde la raíz del sitio (2026-12-18)
+
+**Síntoma.** Al abrir `https://www.mincultura.gov.co/observatorio-de-las-economias-en-las-culturas-artes-y-saberes` (sin `/Paginas/` ni nombre de archivo), SharePoint muestra el contenido de `inicio.aspx` como página predeterminada pero **la dirección del navegador no cambia**. Los enlaces relativos del menú (`inicio.aspx`, `mediciones.aspx`, …) se resuelven contra esa dirección, que no termina en `/`, y apuntan a `https://www.mincultura.gov.co/inicio.aspx`, que no existe.
+
+**Causa.** Los enlaces entre páginas eran relativos al archivo (`href="mediciones.aspx"`). Un enlace relativo depende de la dirección con que se abrió la página, no de dónde está el archivo.
+
+**Corrección.** `preparar-publicacion.py` genera ahora los enlaces entre las cinco páginas con la ruta absoluta del sitio: `/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/Paginas/<página>.aspx` (y con ancla cuando la lleva). Funcionan igual desde la raíz, desde `/Paginas/` o desde `/Paginas/inicio.aspx`. Las imágenes ya usaban ruta absoluta, y los enlaces internos de la misma página (`#ancla`) no cambian. Verificado: 40 enlaces entre páginas en las 5 `.aspx`, todos con ruta absoluta, y ningún `href` relativo.
+
+**Pendiente del usuario.** Volver a subir las 5 `.aspx` de `observatorio-09-paginas-aspx.zip` a la biblioteca `Paginas`, reemplazando las actuales.
+
+**Nota.** Cloudflare (la capa del portal) reescribe los correos `mailto:` del pie en la respuesta del servidor (`/cdn-cgi/l/email-protection…`); es un comportamiento del portal, funciona con su propio script y no es un error del desarrollo.

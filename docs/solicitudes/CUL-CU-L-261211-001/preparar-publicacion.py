@@ -9,7 +9,9 @@ Qué hace (el HTML de origen NO se modifica):
    no dependan de la codificación con que el servidor lea o guarde el archivo.
 2. Rutas de imágenes locales (assets/img/...) -> ruta absoluta del sitio en el servidor, porque las
    páginas viven en /Paginas/ y las imágenes en /assets/img/.
-3. Enlaces entre las 5 páginas (.html) -> .aspx.
+3. Enlaces entre las 5 páginas (.html) -> .aspx con ruta absoluta del sitio (/.../Paginas/x.aspx). Así funcionan igual
+   cuando SharePoint muestra inicio.aspx desde la raíz del sitio (sin /Paginas/ ni nombre de archivo en la dirección),
+   donde un enlace relativo se resolvería contra la raíz del portal y se rompería.
 4. Informa de cualquier carácter no ASCII que quede dentro de <style>/<script>.
 
 Uso: python docs/solicitudes/CUL-CU-L-261211-001/preparar-publicacion.py
@@ -25,6 +27,7 @@ SALIDA = os.path.join(RAIZ, ".tmp-recursos", "CUL-CU-L-261211-001", "publicar")
 SITIO = "/observatorio-de-las-economias-en-las-culturas-artes-y-saberes"
 # Imágenes publicadas en /assets/img/ (así quedaron las páginas en producción el 2026-12-18; verificado con HTTP 200).
 RUTA_IMG = SITIO + "/assets/img/"
+RUTA_PAGINAS = SITIO + "/Paginas/"
 PAGINAS = ["inicio", "mediciones", "publicaciones", "investigaciones", "repositorio"]
 
 BLOQUE = re.compile(r"(<(style|script)\b[^>]*>)(.*?)(</\2>)", re.S | re.I)
@@ -73,7 +76,7 @@ def procesar(html):
     # enlaces entre las cinco páginas
     def enlace(m):
         informe["enlaces"] += 1
-        return m.group(1) + m.group(2) + ".aspx"
+        return m.group(1) + RUTA_PAGINAS + m.group(2) + ".aspx"
     salida = re.sub(r'(href\s*=\s*")(' + "|".join(PAGINAS) + r")\.html", enlace, salida)
     return salida, informe
 
