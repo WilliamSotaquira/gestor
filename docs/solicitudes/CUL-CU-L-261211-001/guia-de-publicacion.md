@@ -80,3 +80,13 @@ Las 5 páginas están publicadas en `…/observatorio-de-las-economias-en-las-cu
 **Pendiente del usuario.** Volver a subir las 5 `.aspx` de `observatorio-09-paginas-aspx.zip` a la biblioteca `Paginas`, reemplazando las actuales.
 
 **Nota.** Cloudflare (la capa del portal) reescribe los correos `mailto:` del pie en la respuesta del servidor (`/cdn-cgi/l/email-protection…`); es un comportamiento del portal, funciona con su propio script y no es un error del desarrollo.
+
+### Ajuste 1: fotografías de los banners (2026-12-19)
+
+Paquetes en `.tmp-recursos/ajuste-fotos/definitivos/` (mientras no se publiquen; luego se limpian):
+
+1. Subir los 11 archivos de `1-subir-a-assets-img/` (o `observatorio-10-fotos-banners.zip`) a `…/observatorio-de-las-economias-en-las-culturas-artes-y-saberes/assets/img/`, con el mismo nombre. Reemplazan los banners anteriores de Mediciones, Publicaciones, Investigaciones y Repositorio y agregan los de Inicio (escritorio y celular) y el icono blanco de Publicaciones.
+2. Subir las 5 `.aspx` de `2-subir-a-Paginas/` (o `observatorio-11-paginas-aspx.zip`) a la biblioteca `Paginas`, reemplazando las actuales. Subirlas como archivo, sin pegarlas en un editor.
+3. Verificar: tildes, imágenes (Inicio sin foto oscura, rostros completos en celular) y enlaces del menú.
+
+Caché: los banners de Publicaciones llevan `?v=2` en las `.aspx` (lo genera `preparar-publicacion.py`, constante `VERSIONES`). Los de Mediciones, Investigaciones y Repositorio conservan su nombre; si el navegador muestra la foto anterior, agregar una versión en `VERSIONES` y regenerar las páginas.

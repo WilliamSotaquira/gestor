@@ -50,7 +50,7 @@
         /* ---------- Banner principal ---------- */
         .ob-hero {
             position: relative; overflow: hidden; color: #fff;
-            background: var(--ob-blue) url("assets/img/repositorio-hero-movil.webp") no-repeat 50% 0 / cover;
+            background: linear-gradient(180deg, rgba(25,22,70,.6) 0%, rgba(25,22,70,.45) 30%, rgba(25,22,70,.3) 50%, rgba(25,22,70,.78) 100%) 0 0 / 100% 100% no-repeat, var(--ob-blue) url("assets/img/repositorio-hero-movil.webp") no-repeat 50% 0 / cover;
             padding: 0 max(20px, calc(66 * var(--m))) max(32px, calc(60 * var(--m)));
         }
         .ob-nav { position: relative; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; padding-top: max(16px, calc(45 * var(--m))); }
@@ -118,8 +118,16 @@
         .ob-top:hover { color: #fff; background: #3a2e6b; }
 
         /* ---------- Escritorio (composición 1920) ---------- */
+        /* Banner movil y tableta: foto encuadrada en los rostros y texto debajo (validacion de puntos focales). */
+        @media (max-width: 1199px) {
+            .ob-hero { background: linear-gradient(180deg, rgba(25,22,70,.6) 0, rgba(25,22,70,0) calc(24px + 16.09vw), rgba(25,22,70,0) calc(24px + 66.28vw), rgba(25,22,70,.85) calc(24px + 84.28vw), rgba(25,22,70,1) calc(24px + 100.28vw)) 0 0 / 100% 100% no-repeat, rgb(25,22,70) url("assets/img/repositorio-hero-movil.webp") no-repeat 70.99% calc(24px + 6.09vw) / 160% auto; }
+            .ob-nav { position: absolute; top: 0; left: max(20px, calc(66 * var(--m))); right: max(20px, calc(66 * var(--m))); }
+            .ob-hero { padding-top: calc(44px + 70.28vw); }
+            .ob-hero__txt { margin-top: 0; }
+            .ob-hero::before { content: ""; position: absolute; z-index: 0; left: -40px; right: -40px; top: -40px; height: calc(64px + 16.09vw); pointer-events: none; background: linear-gradient(180deg, rgba(25,22,70,.6) 0, rgba(25,22,70,.2) 100%), url("assets/img/repositorio-hero-movil.webp") no-repeat 70.99% 40px / 160% auto; filter: blur(14px); clip-path: inset(40px 40px 0 40px); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(40px + 24px + 6.09vw), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(40px + 24px + 6.09vw), transparent 100%); }
+        }
         @media (min-width: 1200px) {
-            .ob-hero { height: calc(1080 * var(--u)); padding: 0; background-image: url("assets/img/repositorio-hero-escritorio.webp"); background-size: 100% 100%; background-position: 0 0; }
+            .ob-hero { height: calc(1080 * var(--u)); padding: 0; background-image: linear-gradient(90deg, rgba(25,22,70,.78) 0%, rgba(25,22,70,.62) 26%, rgba(25,22,70,.3) 40%, rgba(25,22,70,0) 54%), url("assets/img/repositorio-hero-escritorio.webp"); background-size: cover; background-position: 50% 0; }
             .ob-nav { position: absolute; top: 0; left: 0; right: 0; padding: 0; }
             .ob-logo { position: absolute; left: calc(125 * var(--u)); top: calc(76 * var(--u)); width: calc(86 * var(--u)); }
             .ob-logo__bars { height: calc(3 * var(--u)); margin-top: calc(8 * var(--u)); }
@@ -143,6 +151,10 @@
             .ob-fran--hero h2 { font-size: calc(78 * var(--u)); }
             .ob-link { font-size: calc(26 * var(--u)); }
             .ob-hero__lead { width: calc(660 * var(--u)); }
+        }
+        /* Pantallas de mas de 1920 px: se baja el encuadre para que el rostro del hombre no quede bajo la franja negra. */
+        @media (min-width: 1921px) {
+            .ob-hero { background-position: 50% 15%; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }

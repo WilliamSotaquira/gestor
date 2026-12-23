@@ -48,7 +48,7 @@
         /* ---------- Banner principal (hero) ---------- */
         .ob-hero {
             position: relative; color: #fff;
-            background: var(--ob-blue) url("assets/img/inicio-hero.webp") no-repeat 47.5% 4% / auto 116%;
+            background: linear-gradient(180deg, rgba(25,22,70,.6) 0%, rgba(25,22,70,.4) 45%, rgba(25,22,70,.6) 100%), var(--ob-blue) url("assets/img/inicio-hero-movil.webp") no-repeat 50% 0 / cover;
             min-height: calc(1130 * var(--m));
             padding: 0 max(20px, calc(66 * var(--m))) max(32px, calc(60 * var(--m)));
         }
@@ -137,8 +137,17 @@
         .ob-top:hover { color: #fff; background: #3a2e6b; }
 
         /* ---------- Escritorio (composición 1920) ---------- */
+        /* Banner movil y tableta: foto encuadrada en los rostros y texto debajo (validacion de puntos focales). */
+        @media (max-width: 1199px) {
+            .ob-hero { background: linear-gradient(180deg, rgba(25,22,70,.6) 0, rgba(25,22,70,0) calc(24px + 15.54vw), rgba(25,22,70,0) calc(24px + 69.35vw), rgba(25,22,70,.85) calc(24px + 87.35vw), rgba(25,22,70,1) calc(24px + 103.35vw)) 0 0 / 100% 100% no-repeat, rgb(25,22,70) url("assets/img/inicio-hero-movil.webp") no-repeat 56.02% calc(24px + 5.54vw) / 130% auto; }
+            .ob-nav { position: absolute; top: 0; left: max(20px, calc(66 * var(--m))); right: max(20px, calc(66 * var(--m))); }
+            .ob-hero { padding-top: calc(44px + 73.35vw); }
+            .ob-hero__txt { margin-top: 0; }
+            .ob-hero::before { content: ""; position: absolute; z-index: 0; left: -40px; right: -40px; top: -40px; height: calc(64px + 15.54vw); pointer-events: none; background: linear-gradient(180deg, rgba(25,22,70,.6) 0, rgba(25,22,70,.2) 100%), url("assets/img/inicio-hero-movil.webp") no-repeat 56.02% 40px / 130% auto; filter: blur(14px); clip-path: inset(40px 40px 0 40px); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(40px + 24px + 5.54vw), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(40px + 24px + 5.54vw), transparent 100%); }
+            .ob-hero__lead { margin-top: max(20px, calc(40 * var(--m))); }
+        }
         @media (min-width: 1200px) {
-            .ob-hero { height: calc(1080 * var(--u)); min-height: 0; padding: 0; background-size: auto 161%; background-position: 45% 26%; }
+            .ob-hero { height: calc(1080 * var(--u)); min-height: 0; padding: 0; background: linear-gradient(90deg, rgba(25,22,70,.8) 0%, rgba(25,22,70,.72) 28%, rgba(25,22,70,.3) 42%, rgba(25,22,70,0) 54%), var(--ob-blue) url("assets/img/inicio-hero-escritorio.webp") no-repeat 0% 0% / 115% auto; }
             .ob-nav { position: absolute; top: 0; left: 0; right: 0; padding: 0; }
             .ob-logo { position: absolute; left: calc(125 * var(--u)); top: calc(76 * var(--u)); width: calc(86 * var(--u)); }
             .ob-logo__bars { height: calc(3 * var(--u)); margin-top: calc(8 * var(--u)); }
@@ -153,9 +162,10 @@
             .ob-btns { position: absolute; left: calc(116 * var(--u)); top: calc(936 * var(--u)); gap: calc(36 * var(--u)); margin: 0; }
             .ob-btn { min-height: calc(53 * var(--u)); padding: 0 calc(21 * var(--u)); font-size: calc(25 * var(--u)); }
             .ob-lineas { position: relative; }
-            .ob-lineas__head { position: absolute; left: 0; right: 0; top: calc(-178 * var(--u)); padding: 0; z-index: 3; pointer-events: none; }
-            .ob-lineas__head h2 { position: absolute; left: calc(1015 * var(--u)); top: 0; max-width: none; width: calc(600 * var(--u)); font-size: calc(60 * var(--u)); line-height: calc(52 * var(--u)); }
-            .ob-lineas__flecha { right: auto; left: calc(1548 * var(--u)); top: calc(27 * var(--u)); bottom: auto; width: calc(173 * var(--u)); }
+            .ob-lineas__head { position: absolute; left: 0; right: 0; top: calc(-195 * var(--u)); height: calc(195 * var(--u)); padding: 0; z-index: 3; pointer-events: none; }
+.ob-lineas__head::before { content: ""; position: absolute; left: calc(960 * var(--u)); right: 0; top: 0; bottom: 0; background: #000; }
+            .ob-lineas__head h2 { position: absolute; left: calc(1026 * var(--u)); top: calc(45 * var(--u)); max-width: none; width: calc(600 * var(--u)); font-size: calc(60 * var(--u)); line-height: calc(52 * var(--u)); }
+            .ob-lineas__flecha { right: auto; left: calc(1634 * var(--u)); top: calc(15 * var(--u)); bottom: auto; width: calc(164 * var(--u)); }
             .ob-lineas { order: 1; }
             .ob-objetivo { order: 2; }
             .ob-cifras { order: 3; }

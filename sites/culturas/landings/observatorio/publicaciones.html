@@ -50,7 +50,7 @@
         /* ---------- Banner principal ---------- */
         .ob-hero {
             position: relative; overflow: hidden; color: #fff;
-            background: var(--ob-blue) url("assets/img/publicaciones-hero-movil.webp") no-repeat 50% 0 / cover;
+            background: linear-gradient(180deg, rgba(25,22,70,.6) 0%, rgba(25,22,70,.45) 30%, rgba(25,22,70,.3) 50%, rgba(25,22,70,.78) 100%) 0 0 / 100% 100% no-repeat, var(--ob-blue) url("assets/img/publicaciones-hero-movil.webp") no-repeat 30% 0 / cover;
             padding: 0 max(20px, calc(66 * var(--m))) max(32px, calc(60 * var(--m)));
         }
         .ob-nav { position: relative; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; padding-top: max(16px, calc(45 * var(--m))); }
@@ -167,8 +167,16 @@
         .ob-top:hover { color: #fff; background: #3a2e6b; }
 
         /* ---------- Escritorio (composición 1920) ---------- */
+        /* Banner movil y tableta: foto encuadrada en los rostros y texto debajo (validacion de puntos focales). */
+        @media (max-width: 1199px) {
+            .ob-hero { background: linear-gradient(180deg, rgba(25,22,70,.6) 0, rgba(25,22,70,0) calc(24px + 23vw), rgba(25,22,70,0) calc(24px + 76.28vw), rgba(25,22,70,.85) calc(24px + 94.28vw), rgba(25,22,70,1) calc(24px + 110.28vw)) 0 0 / 100% 100% no-repeat, rgb(25,22,70) url("assets/img/publicaciones-hero-movil.webp") no-repeat 50% calc(24px + 13vw) / 100% auto; }
+            .ob-nav { position: absolute; top: 0; left: max(20px, calc(66 * var(--m))); right: max(20px, calc(66 * var(--m))); }
+            .ob-hero { padding-top: calc(44px + 80.28vw); }
+            .ob-hero__txt { margin-top: 0; }
+            .ob-hero::before { content: ""; position: absolute; z-index: 0; left: -40px; right: -40px; top: -40px; height: calc(64px + 23vw); pointer-events: none; background: linear-gradient(180deg, rgba(25,22,70,.6) 0, rgba(25,22,70,.2) 100%), url("assets/img/publicaciones-hero-movil.webp") no-repeat 50% 40px / 100% auto; filter: blur(14px); clip-path: inset(40px 40px 0 40px); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(40px + 24px + 13vw), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(40px + 24px + 13vw), transparent 100%); }
+        }
         @media (min-width: 1200px) {
-            .ob-hero { height: calc(1080 * var(--u)); padding: 0; background-image: url("assets/img/publicaciones-hero-escritorio.webp"); background-size: 100% 100%; background-position: 0 0; }
+            .ob-hero { height: calc(1080 * var(--u)); padding: 0; background-image: linear-gradient(90deg, rgba(25,22,70,.78) 0%, rgba(25,22,70,.62) 26%, rgba(25,22,70,.3) 40%, rgba(25,22,70,0) 54%), url("assets/img/publicaciones-hero-escritorio.webp"); background-size: cover; background-position: 50% 0; }
             .ob-nav { position: absolute; top: 0; left: 0; right: 0; padding: 0; }
             .ob-logo { position: absolute; left: calc(125 * var(--u)); top: calc(76 * var(--u)); width: calc(86 * var(--u)); }
             .ob-logo__bars { height: calc(3 * var(--u)); margin-top: calc(8 * var(--u)); }
@@ -226,6 +234,10 @@
             .ob-guia__cover { width: calc(220 * var(--u)); margin-top: calc(20 * var(--u)); }
             .ob-guia p { max-width: calc(760 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(31 * var(--u)); }
         }
+        /* Pantallas de mas de 1920 px: la foto se limita al alto del banner (alineada a la derecha) para que la revista no quede bajo la franja negra; detras, la misma imagen en cover. */
+        @media (min-width: 1921px) {
+            .ob-hero { background-image: linear-gradient(90deg, rgba(25,22,70,.78) 0%, rgba(25,22,70,.62) 26%, rgba(25,22,70,.3) 40%, rgba(25,22,70,0) 54%), url("assets/img/publicaciones-hero-escritorio.webp"), url("assets/img/publicaciones-hero-escritorio.webp"); background-size: cover, auto 100%, cover; background-position: 0 0, 100% 0, 50% 0; background-repeat: no-repeat; }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
         }
@@ -256,7 +268,7 @@
         </nav>
         <div class="ob-hero__txt">
             <!-- Rótulo de la visualización (no figura en la matriz; se conserva por diseño). -->
-            <p class="ob-kicker"><img src="assets/img/publicaciones-icono-publicaciones.png" width="124" height="106" alt=""><span>Documentos, ediciones<br>y recursos de conocimiento</span></p>
+            <p class="ob-kicker"><img src="assets/img/publicaciones-icono-publicaciones-blanco.png" width="200" height="198" alt=""><span>Documentos, ediciones<br>y recursos de conocimiento</span></p>
             <h1 class="ob-cond">Publicaciones</h1>
             <!-- PENDIENTE: la visualización dibuja aquí un buscador (pastilla blanca con lupa). La matriz lo deja "si es técnicamente viable" y no hay destino de búsqueda definido; no se construye un campo que no funcione. -->
             <p class="ob-hero__lead">Consulta documentos, publicaciones y recursos que reúnen análisis, experiencias y datos clave sobre las economías culturales, creativas y de los saberes en Colombia.</p>

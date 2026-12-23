@@ -28,6 +28,8 @@ SITIO = "/observatorio-de-las-economias-en-las-culturas-artes-y-saberes"
 # Imágenes publicadas en /assets/img/ (así quedaron las páginas en producción el 2026-12-18; verificado con HTTP 200).
 RUTA_IMG = SITIO + "/assets/img/"
 RUTA_PAGINAS = SITIO + "/Paginas/"
+# Imágenes reemplazadas con el mismo nombre ya publicado: se les agrega ?v=N para evitar la caché del navegador y del portal.
+VERSIONES = {"publicaciones-hero-escritorio.webp": "2", "publicaciones-hero-movil.webp": "2"}
 PAGINAS = ["inicio", "mediciones", "publicaciones", "investigaciones", "repositorio"]
 
 BLOQUE = re.compile(r"(<(style|script)\b[^>]*>)(.*?)(</\2>)", re.S | re.I)
@@ -72,6 +74,9 @@ def procesar(html):
         informe["imagenes"] += 1
         return m.group(1) + RUTA_IMG
     salida = re.sub(r'((?:src|srcset|href|data-src|poster)\s*=\s*"|url\(\s*[\'"]?)assets/img/', img, salida)
+
+    for nombre, v in VERSIONES.items():
+        salida = re.sub(re.escape(RUTA_IMG + nombre) + r"(?![?\w])", RUTA_IMG + nombre + "?v=" + v, salida)
 
     # enlaces entre las cinco páginas
     def enlace(m):
