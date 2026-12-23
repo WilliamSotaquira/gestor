@@ -97,6 +97,7 @@ Los recursos confirmados se consideran definitivos. El agente los tiene bajo con
 - No se le pide al usuario que suba un recurso mientras se trabaja. Los botones y enlaces de recursos aún no cargados quedan con la URL pendiente, marcada en un comentario, y no salen a producción.
 - Cuando el usuario cargue los recursos, dará las URL definitivas. El agente las pone en las páginas, verifica que abran sin sesión y pasa el estado a `verificado`.
 - No inventes ni deduzcas URL definitivas.
+- **Servidor de pruebas de Movilidad.** Si una URL que entrega el usuario contiene el host `ovprdnwportwebapp01.movilidadbogota.gov.co`, es del servidor interno. Antes de ponerla en una página, reemplaza ese host por el de producción, `www.movilidadbogota.gov.co`, y conserva el resto de la ruta igual (por ejemplo `https://ovprdnwportwebapp01.movilidadbogota.gov.co/sites/default/files/2026-12-23/x.pdf` pasa a `https://www.movilidadbogota.gov.co/sites/default/files/2026-12-23/x.pdf`). Verifica que la URL de producción abra sin sesión (código 200) antes de pasar el recurso a `verificado`. Si no abre, informa al usuario y no la publiques. En `recursos-a-cargar.md` anota la URL de producción y que se reemplazó el host.
 
 ## Qué se le pide al usuario
 
