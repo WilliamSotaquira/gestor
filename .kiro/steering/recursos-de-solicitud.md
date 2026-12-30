@@ -49,6 +49,8 @@ Todo recurso que se publique se normaliza antes de cargarse. El nombre original 
 - Documentos: `aaaa-mm-dd-tema-corto.ext`. La fecha es la que trae el nombre original (por ejemplo `2026_10_23_` pasa a `2026-10-23-`) y, si no trae, la de la publicación. Ejemplo: `2026-10-23-cuadernillo-encuesta-consumo-cultural.pdf`.
 - Imágenes de las páginas: `pagina-componente-detalle.ext`, como ya se usa en `assets/img/`. Ejemplos: `mediciones-portada-cuadernillo-ecc.webp`, `publicaciones-faro-14-2026.webp`.
 - Se omiten artículos y conectores (de, la, el, y) cuando el nombre queda claro sin ellos.
+- **El prefijo de fecha es obligatorio en todo documento (PDF, Word, Excel, CSV descargable).** Un nombre sin `aaaa-mm-dd-` al inicio no está normalizado. Si el nombre original solo trae mes y año, usa la fecha de la solicitud (o la de publicación, si el usuario la indica) y dilo en el mensaje.
+- **Verifica el nombre antes de entregar el archivo.** El nombre se revisa contra esta lista (prefijo de fecha, solo `a-z`, `0-9` y `-`, un solo punto, máximo 80 caracteres) antes de decirle al usuario que el archivo está listo para cargar. La copia que se entrega ya lleva el nombre final: no entregues una copia con nombre provisional ni la corrijas después.
 
 **Optimización por tipo**
 - Imágenes: WebP (o JPG si es foto sin transparencia y WebP no sirve), ancho máximo 1600 px, idealmente menos de 300 KB; las portadas pequeñas, 800 px de ancho. Sin metadatos EXIF. PNG solo para iconos o transparencias necesarias. Siempre con texto alternativo y atributos `width` y `height` en la página.
