@@ -7,7 +7,7 @@
 - Solicitud: revisar el memorando MC05808I2026 de la Oficina de Control Interno de Gestión (seguimiento a la Ley 1712 de 2014 y al ITA, vigencia 2026), decir si las cinco respuestas son de responsabilidad del equipo del portal y redactarlas en el formato de memorando, con la pregunta y la respuesta de cada punto, para radicarlas por AZ Digital. Plazo de Control Interno: jueves 17 de diciembre de 2026, 5:00 p. m.
 - Respuesta: se entregó el borrador del memorando de respuesta en la plantilla FORMATOMEMORANDOV1 (D:\Respuesta_MC05808I2026.docx, fuera del repositorio), con tres anexos, y un correo de envío a José Yesid Bernal Díaz, Juan Martín Martín Camargo y Andrés, con copia a Laura Camila Cerón Bonell. Detalle más abajo.
 - Cambios en archivos: ninguno en el portal. Solo este registro y sus recursos.
-- Pendientes: ver sección Pendientes.
+- Pendientes: ninguno. El usuario cerró el caso en la plataforma de servicio.
 - Recursos: recursos/respuesta-memorando.md (texto del memorando de respuesta), recursos/relacion-publicaciones.csv (Anexo 2, 42 publicaciones de julio a diciembre de 2026)
 
 ## Respuesta (decisiones y datos usados)
