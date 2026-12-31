@@ -3,14 +3,14 @@
 - Servicio: INF-PU-M-261231-001
 - Entidad: Movilidad
 - Ruta: E
-- Observación de ruta: la solicitud pedía publicar dos adjuntos que no llegaron a la conversación ni a Descargas, y el correo no indica ubicación ni enlace de la encuesta. Se cerró sin procesar.
+- Observación de ruta: ninguna. La solicitud ya estaba resuelta cuando se cerró, por eso no se procesó desde el repositorio. Los dos adjuntos no llegaron a la conversación ni a Descargas, y el correo no indica ubicación ni enlace de la encuesta.
 - Solicitante: Lady Carolina Cardenas Perez (Oficina Asesora de Planeación Institucional)
 - Fecha: 2026-12-07 (correo original de Angie Catherine Rojas Ariza); reenviado por la solicitante el mismo día de la conversación
 - Tipo de solicitud: correo reenviado
 - Solicitud: publicar el banner y la pieza gráfica de participación en los Planes Institucionales y Estratégicos 2027, con código QR vinculado a la encuesta. Los diseños los entregó el área de comunicaciones (Angie Catherine Rojas Ariza) a la solicitante para aprobación, y ella los reenvió con el texto "PSI" y 2 adjuntos.
-- Respuesta: se generó la ITIL (subservicio: Publicacion de Banner en el Home Principal; supuesto: el banner va en el home). Se pidieron los dos adjuntos, el enlace de la encuesta y la ubicación (slider del home u otra página). No se recibieron. El usuario indicó cerrar la solicitud sin procesar.
+- Respuesta: se generó la ITIL (subservicio: Publicacion de Banner en el Home Principal; supuesto: el banner va en el home). Se pidieron los dos adjuntos, el enlace de la encuesta y la ubicación (slider del home u otra página). No se recibieron. El usuario indicó cerrar la solicitud porque ya estaba resuelta.
 - Cambios en archivos: ninguno
-- Pendientes: ninguno en el repositorio. Si se retoma, hacen falta los dos adjuntos, el enlace de la encuesta y la ubicación de publicación.
+- Pendientes: ninguno
 - Recursos: ninguno
 
 ## Solicitud original
