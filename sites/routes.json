@@ -103,6 +103,13 @@
           "description": "Planes de las Artes - Dirección de Artes, Programas y Proyectos"
         },
         {
+          "slug": "programa-de-transparencia-de-etica-publica-ptep",
+          "type": "cms",
+          "localPath": "sites/culturas/cms/transparencia/programa-de-transparencia-de-etica-publica-ptep.html",
+          "publicPath": "/transparencia/Paginas/programa-de-transparencia-de-etica-publica-ptep",
+          "description": "Programa de Transparencia y Ética Pública (PTEP) - Documentos y seguimientos por año"
+        },
+        {
           "slug": "ejemplo-landing",
           "type": "landings",
           "localPath": "sites/culturas/landings/ejemplo-landing/index.html",
