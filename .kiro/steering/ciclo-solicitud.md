@@ -19,6 +19,28 @@ Toda solicitud (correo, llamada, WhatsApp) sigue el mismo ciclo. Cambia la compl
 8. **Cierre en la plataforma de servicio.** Lo hace el usuario (evidencia y respuesta del caso).
 9. **Versionar.** Solo cuando el usuario indique de forma explícita cerrar la solicitud (por ejemplo "cierra la solicitud"). Que el caso esté publicado, confirmado o cerrado en la plataforma de servicio no basta: no hagas registro, limpieza, commit ni push por tu cuenta ni los ofrezcas como paso automático. Una vez el usuario da esa indicación, **sin pedir confirmaciones intermedias** (ni para la limpieza, ni para el commit, ni para el push): crea el registro de la solicitud (ver "Registro de la solicitud"), limpia los archivos temporales (`limpieza-temporales`), haz commit y haz push. El commit incluye siempre ese registro, además de los archivos modificados. El mensaje del commit sigue la convención del repositorio e incluye el número de servicio al final: `<tipo>: <descripción> (<número de servicio>)`. El push se hace directamente a la rama actual (por ejemplo `git push origin main`), **sin pedir confirmación**, y nunca con `--force`. Informa en un solo mensaje lo limpiado, el commit y el resultado del push, con la lista de commits subidos (`git log origin/<rama>..<rama> --oneline` antes del push). Si un push queda mal, se corrige después con un commit nuevo o, si el usuario lo pide, revirtiéndolo. Si el entorno bloquea el push, muestra el mensaje y deja el comando para que el usuario lo ejecute.
 
+## Clasificación de la solicitud (ruta)
+
+Al interpretar, y antes de generar la ITIL, declara la ruta en una línea:
+`Ruta: <letra> — hará: <fases>; omite: <fases>.`
+Las rutas y sus fases son una guía, no un guion fijo.
+
+| Ruta | Cuándo | Corre | Omite |
+|---|---|---|---|
+| A. Sin acción en el portal | Consulta, reunión, respuesta, trámite o informativa. No nombra página ni archivo. | ITIL, número, respuesta, registro | Ubicar, código, historial, recursos, verificación |
+| B. Directa en el gestor | Cambio puntual de texto que el usuario pega en el gestor. Sin archivo ni estructura nueva. | ITIL, número, texto ajustado listo para pegar, texto del historial, registro | Archivos del repositorio, recursos, validadores |
+| C. Página o código | Vista nueva, landing, o cambio de estructura de una página. | Ciclo completo | Fase de recursos si no hay archivos |
+| D. Recurso en página existente | Adjunto (PDF, Excel, imagen) más una página y una posición. | Ciclo completo, con insumos y verificación de URL | Nada |
+| E. Sin procesamiento | Solo enterado, copia, ya resuelta o sin insumos para atenderla. | ITIL, número, registro con el motivo | Todo lo demás |
+
+Cómo clasificar: ¿hay adjunto y de qué tipo real?, ¿nombra una página y existe en el repositorio?, ¿el cambio es de texto, estructura o archivo?, ¿lo resuelve el usuario directo en el gestor?
+
+Reglas:
+- La ruta se informa siempre. Se pide confirmación solo si las señales son ambiguas (por ejemplo, el correo y una captura dicen cosas distintas).
+- Si en el camino la solicitud cambia de ruta (una B que exige estructura pasa a C), avisa en una línea y retoma las fases que falten.
+- En B, el texto ajustado se entrega para pegar en el gestor y, si el cambio afecta el historial, se entrega el texto del historial de cada registro afectado.
+- El registro anota la ruta aplicada (`Ruta:`).
+- Las rutas se validan en solicitudes reales: si una no cuadra, se anota en el registro (`Observación de ruta:`) para ajustarla después.
 ## Solicitudes sin desarrollo
 
 Si la solicitud se resuelve sin cambiar archivos del repositorio (una consulta, una aclaración, una respuesta, un trámite), el ciclo se acorta:
@@ -56,6 +78,7 @@ Toda solicitud deja un archivo de texto que conserva la solicitud completa y un 
   - `Servicio:` número de servicio.
   - `Estado:` solo si la solicitud está pausada (ver "Solicitudes pausadas"); se quita o actualiza al cerrar.
   - `Entidad:` Movilidad o Culturas.
+  - `Ruta:` letra de la ruta aplicada (ver "Clasificación de la solicitud"), y `Observación de ruta:` solo si la ruta no cuadró.
   - `Solicitante:` nombre y dependencia.
   - `Fecha:` fecha de la solicitud.
   - `Tipo de solicitud:` correo, cadena de correos, chat, llamada, mensaje reenviado, invitación o texto libre.
