@@ -6,7 +6,7 @@
 - Fecha: diciembre de 2026 (el correo no trae fecha de envío; la publicación debía hacerse antes del 31 de diciembre)
 - Tipo de solicitud: cadena de correos
 - Solicitud: publicar el documento adjunto de seguimiento del segundo semestre de 2026 del Plan de Transparencia y Ética Pública en la página del Programa de Transparencia y Ética Pública (PTEP), debajo de la resolución, con el nombre "Seguimiento segundo semestre de 2026 – Plan de Transparencia y Ética Pública". Es un tema de ley, con límite el 31 de diciembre.
-- Respuesta: se publicó el enlace al documento (hoja de cálculo Excel, 153 KB) en el acordeón "2026" de la página PTEP, entre la Resolución 0627 y el Seguimiento primer semestre de 2026, con el icono de Excel y el nombre solicitado. Se entregó el texto del historial y el código del ítem. El usuario cargó el archivo al servidor y la URL definitiva abrió sin sesión (código 200). Canal: plataforma de servicio.
+- Respuesta: se publicó el enlace al documento (hoja de cálculo Excel, 153 KB) en el acordeón "2026" de la página PTEP, inmediatamente debajo del Seguimiento primer semestre de 2026, con el icono de Excel y el nombre solicitado. Se entregó el texto del historial y el código del ítem. El usuario cargó el archivo al servidor y la URL definitiva abrió sin sesión (código 200). Canal: plataforma de servicio.
 - Cambios en archivos:
   - sites/culturas/cms/transparencia/programa-de-transparencia-de-etica-publica-ptep.html (nuevo; migración del contenido vigente de la página PTEP más el ítem nuevo)
   - sites/routes.json (entrada de la página PTEP)
@@ -20,6 +20,7 @@
 - Fuente del documento: D:\Seguimiento_Plan_de_seguimiento_y_monitoreo_PTEP segundo semestre.xlsx (hoja de cálculo, no PDF; confirmado por el usuario al compartirlo para esta pieza). Peso original 156.478 bytes.
 - Nombre normalizado con la regla ajustada en esta solicitud (guion bajo entre palabras, fecha con guiones): 2026-12-31_seguimiento_plan_transparencia_etica_publica_segundo_semestre.xlsx. El prefijo de fecha es el 31 de diciembre de 2026, porque el nombre original no traía fecha.
 - URL definitiva dada por el usuario: https://www.mincultura.gov.co/transparencia/Documents/4-planeacion-presupuesto-e-informes/programa-de-transparencia-y-etica-publica/2026/2026-12-31_seguimiento_plan_transparencia_etica_publica_segundo_semestre.xlsx. Respondió 200 sin sesión. El peso publicado fue de 156.482 bytes, 4 bytes más que la copia local.
+- Posición del ítem: la primera versión lo puso entre la Resolución 0627 y el Seguimiento primer semestre. El usuario aclaró que en este caso va debajo del Seguimiento primer semestre, y se corrigió antes de publicar.
 - Los enlaces del contenido usan ruta relativa, como el resto de la página.
 - Observación (sin corregir por decisión del usuario): la página publicada carga Bootstrap dos veces (una en el contenido y otra en la plantilla del sitio). El desplegable se abre pero no vuelve a su estado inicial al hacer clic de nuevo. La falla ya existía en la página publicada. Se dejó el código igual al publicado y queda para tratarla aparte, quitando del contenido la línea del script de Bootstrap (hipótesis no probada en navegador).
 - No se ejecutó el validador de accesibilidad sobre el archivo nuevo, porque el script solo acepta carpetas. Se validó el balance de etiquetas y que el contenido coincida con el publicado.
