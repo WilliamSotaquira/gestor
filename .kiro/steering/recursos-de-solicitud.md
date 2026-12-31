@@ -22,7 +22,7 @@ Cuando el usuario comparte un recurso para una solicitud, el agente puede tomarl
 ## Libertad para manipular
 
 El agente puede, sin consultar:
-- Redimensionar, recortar márgenes evidentes, convertir de formato y comprimir imágenes (WebP o JPG, ancho máximo 1600 px, idealmente menos de 300 KB, nombres en minúsculas con guiones).
+- Redimensionar, recortar márgenes evidentes, convertir de formato y comprimir imágenes (WebP o JPG, ancho máximo 1600 px, idealmente menos de 300 KB, nombres en minúsculas con guiones bajos entre palabras).
 - Extraer texto de PDF, Word o Excel y convertir hojas a CSV.
 - Comprimir un PDF o dividirlo cuando haga falta, y rasterizar páginas a miniaturas para revisarlas.
 - Renombrar la copia con la convención del proyecto.
@@ -43,14 +43,14 @@ El agente solicita los recursos y confirma su fuente con el usuario. El usuario 
 Todo recurso que se publique se normaliza antes de cargarse. El nombre original se conserva solo como referencia en `recursos-a-cargar.md`.
 
 **Nombre**
-- Solo minúsculas, números y guiones medios (`a-z`, `0-9`, `-`). Sin espacios, tildes, eñes, paréntesis, comas, puntos intermedios, guiones bajos ni otros caracteres especiales. La `ñ` pasa a `n` y las vocales con tilde pierden la tilde.
+- Solo minúsculas, números y guiones bajos (`a-z`, `0-9`, `_`) entre palabras: los espacios y guiones del nombre original pasan a `_`. El único guion medio permitido está dentro de la fecha (`aaaa-mm-dd`). Sin espacios, tildes, eñes, paréntesis, comas, puntos intermedios ni otros caracteres especiales. Aplica a todos los recursos, documentos e imágenes, de Culturas y de Movilidad. La `ñ` pasa a `n` y las vocales con tilde pierden la tilde.
 - Un solo punto, antes de la extensión, que va en minúsculas (`.pdf`, `.webp`, `.jpg`, `.png`, `.csv`).
 - Máximo 80 caracteres en total. Sin palabras como `final`, `nuevo`, `copia`, `v2`, ni sufijos de descarga como `(1)`. Si se necesita versionar, se usa la fecha.
-- Documentos: `aaaa-mm-dd-tema-corto.ext`. La fecha es la que trae el nombre original (por ejemplo `2026_10_23_` pasa a `2026-10-23-`) y, si no trae, la de la publicación. Ejemplo: `2026-10-23-cuadernillo-encuesta-consumo-cultural.pdf`.
-- Imágenes de las páginas: `pagina-componente-detalle.ext`, como ya se usa en `assets/img/`. Ejemplos: `mediciones-portada-cuadernillo-ecc.webp`, `publicaciones-faro-14-2026.webp`.
+- Documentos: `aaaa-mm-dd_tema_corto.ext`. La fecha es la que trae el nombre original (por ejemplo `2026_10_23_` pasa a `2026-10-23_`) y, si no trae, la de la publicación. Ejemplo: `2026-10-23_cuadernillo_encuesta_consumo_cultural.pdf`.
+- Imágenes de las páginas: `pagina_componente_detalle.ext`. Ejemplos: `mediciones_portada_cuadernillo_ecc.webp`, `publicaciones_faro_14_2026.webp`. Las imágenes que ya están en `assets/img/` con guiones medios no se renombran.
 - Se omiten artículos y conectores (de, la, el, y) cuando el nombre queda claro sin ellos.
-- **El prefijo de fecha es obligatorio en todo documento (PDF, Word, Excel, CSV descargable).** Un nombre sin `aaaa-mm-dd-` al inicio no está normalizado. Si el nombre original solo trae mes y año, usa la fecha de la solicitud (o la de publicación, si el usuario la indica) y dilo en el mensaje.
-- **Verifica el nombre antes de entregar el archivo.** El nombre se revisa contra esta lista (prefijo de fecha, solo `a-z`, `0-9` y `-`, un solo punto, máximo 80 caracteres) antes de decirle al usuario que el archivo está listo para cargar. La copia que se entrega ya lleva el nombre final: no entregues una copia con nombre provisional ni la corrijas después.
+- **El prefijo de fecha es obligatorio en todo documento (PDF, Word, Excel, CSV descargable).** Un nombre sin `aaaa-mm-dd_` al inicio no está normalizado. Si el nombre original solo trae mes y año, usa la fecha de la solicitud (o la de publicación, si el usuario la indica) y dilo en el mensaje.
+- **Verifica el nombre antes de entregar el archivo.** El nombre se revisa contra esta lista (prefijo de fecha, solo `a-z`, `0-9` y `_`, guion medio solo en la fecha, un solo punto, máximo 80 caracteres) antes de decirle al usuario que el archivo está listo para cargar. La copia que se entrega ya lleva el nombre final: no entregues una copia con nombre provisional ni la corrijas después.
 
 **Optimización por tipo**
 - Imágenes: WebP (o JPG si es foto sin transparencia y WebP no sirve), ancho máximo 1600 px, idealmente menos de 300 KB; las portadas pequeñas, 800 px de ancho. Sin metadatos EXIF. PNG solo para iconos o transparencias necesarias. Siempre con texto alternativo y atributos `width` y `height` en la página.
@@ -100,6 +100,15 @@ Los recursos confirmados se consideran definitivos. El agente los tiene bajo con
 - Cuando el usuario cargue los recursos, dará las URL definitivas. El agente las pone en las páginas, verifica que abran sin sesión y pasa el estado a `verificado`.
 - No inventes ni deduzcas URL definitivas.
 - **Servidor de pruebas de Movilidad.** Si una URL que entrega el usuario contiene el host `ovprdnwportwebapp01.movilidadbogota.gov.co`, es del servidor interno. Antes de ponerla en una página, reemplaza ese host por el de producción, `www.movilidadbogota.gov.co`, y conserva el resto de la ruta igual (por ejemplo `https://ovprdnwportwebapp01.movilidadbogota.gov.co/sites/default/files/2026-12-23/x.pdf` pasa a `https://www.movilidadbogota.gov.co/sites/default/files/2026-12-23/x.pdf`). Verifica que la URL de producción abra sin sesión (código 200) antes de pasar el recurso a `verificado`. Si no abre, informa al usuario y no la publiques. En `recursos-a-cargar.md` anota la URL de producción y que se reemplazó el host.
+
+## Acceso rápido a lo que se entrega
+
+Al entregar el código (fase 5 de ciclo-solicitud), el usuario no debe buscar archivos:
+
+- **Ruta completa en el mensaje.** Lista cada recurso listo para cargar y cada archivo de código o página ajustado, con su ruta absoluta, nombre final y peso.
+- **Abrir en el Explorador solo los recursos.** Los archivos de código o páginas ajustados no se abren fuera de Kiro: basta con la ruta, porque el usuario los abre desde el editor. Para los recursos (PDF, imágenes, hojas de cálculo), abre el Explorador de Windows con esos archivos seleccionados (`explorer.exe /select,<ruta>`). Si son varios en carpetas distintas, abre una ventana por carpeta. Si el archivo solo existe en el mensaje (código para pegar), no hay nada que abrir.
+- **No dupliques el código en el chat.** Si el cambio quedó en un archivo del repositorio, no pegues su contenido en el mensaje: indica qué archivo editaste (ruta completa), sin abrirlo fuera de Kiro. El código solo se muestra en el chat cuando no existe archivo que lo contenga (por ejemplo, un fragmento para pegar en una página que no está en el repositorio).
+- Esto se hace sin pedir permiso y en el mismo mensaje en que se entrega el código.
 
 ## Qué se le pide al usuario
 
